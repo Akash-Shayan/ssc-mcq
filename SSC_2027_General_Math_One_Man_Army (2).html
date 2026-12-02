@@ -101,9 +101,32 @@ th{background:var(--bg-subtle);font-weight:700}
 .fs-md .qtext{font-size:16px;line-height:1.78}
 .fs-lg .qtext{font-size:18px;line-height:1.82}
 .hidden{display:none!important}
+/* Practice-mode diagram clarity & color-blinking highlights (disabled in Exam mode) */
+.practice-only{display:none}
+.practice-mode .practice-only{display:inline}
+.practice-mode .anim-blink-area{fill:#F59E0B;fill-opacity:0.26;animation:diagBlinkArea 1.65s ease-in-out infinite;pointer-events:none}
+.practice-mode .anim-blink-area-alt{fill:#10B981;fill-opacity:0.22;animation:diagBlinkAreaAlt 1.65s ease-in-out infinite;pointer-events:none}
+.dark .practice-mode .anim-blink-area{fill:#FBBF24}
+.dark .practice-mode .anim-blink-area-alt{fill:#34D399}
+.practice-mode .anim-blink-stroke{animation:diagBlinkStroke 1.5s ease-in-out infinite;pointer-events:none}
+.practice-mode .anim-blink-angle{fill:#F59E0B;fill-opacity:0.24;stroke:#F59E0B;animation:diagBlinkAngle 1.55s ease-in-out infinite;pointer-events:none}
+.practice-mode .anim-trace{stroke-dasharray:320;stroke-dashoffset:320;animation:diagTrace 2.2s cubic-bezier(.22,1,.36,1) infinite alternate;pointer-events:none}
+.practice-mode .anim-pulse-dot{transform-box:fill-box;transform-origin:center;animation:diagPulseDot 1.45s ease-in-out infinite}
+.practice-mode .anim-bar{transform-box:fill-box;transform-origin:bottom center;animation:diagBarGrow .85s cubic-bezier(.22,1,.36,1) both}
+.practice-mode .anim-rot-1{animation:diagRotGlow 2.4s ease-in-out infinite}
+.practice-mode .anim-rot-2{animation:diagRotGlow 2.4s ease-in-out .8s infinite}
+@keyframes diagBlinkArea{0%,100%{fill:#F59E0B;fill-opacity:0.15}50%{fill:#EF4444;fill-opacity:0.46}}
+@keyframes diagBlinkAreaAlt{0%,100%{fill:var(--accent);fill-opacity:0.14}50%{fill:#10B981;fill-opacity:0.38}}
+@keyframes diagBlinkStroke{0%,100%{stroke:var(--accent);stroke-opacity:0.65}50%{stroke:#EF4444;stroke-opacity:1;stroke-width:2.8}}
+@keyframes diagBlinkAngle{0%,100%{fill:#F59E0B;fill-opacity:0.14;stroke:var(--accent)}50%{fill:#EF4444;fill-opacity:0.40;stroke:#EF4444}}
+@keyframes diagTrace{0%,12%{stroke-dashoffset:320}78%,100%{stroke-dashoffset:0}}
+@keyframes diagPulseDot{0%,100%{transform:scale(1);opacity:0.88}50%{transform:scale(1.55);opacity:1}}
+@keyframes diagBarGrow{0%{transform:scaleY(0.2);opacity:0.45}100%{transform:scaleY(1);opacity:1}}
+@keyframes diagRotGlow{0%,100%{opacity:0.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.practice-mode .anim-blink-area,.practice-mode .anim-blink-area-alt,.practice-mode .anim-blink-stroke,.practice-mode .anim-blink-angle,.practice-mode .anim-trace,.practice-mode .anim-pulse-dot,.practice-mode .anim-bar,.practice-mode .anim-rot-1,.practice-mode .anim-rot-2{animation:none!important;stroke-dashoffset:0!important}}
 @media print{.no-print{display:none!important}body{padding-bottom:0}}
 </style>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+</head>
 <body class="fs-md">
 <header class="header no-print">
   <div class="header-inner">
@@ -322,22 +345,22 @@ function svgBox(w, h, maxW, body, defs){
 function hatchDef(uid){
   return '<pattern id="pat_'+uid+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--accent)" stroke-width="1.5" stroke-opacity="0.45"/></pattern>';
 }
-function gLine(x1,y1,x2,y2,dash,col,sw){
-  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||'var(--text-primary)')+'" stroke-width="'+(sw||1.8)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' stroke-linecap="round"/>';
+function gLine(x1,y1,x2,y2,dash,col,sw,cls){
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||'var(--text-primary)')+'" stroke-width="'+(sw||1.8)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+(cls?' class="'+cls+'"':'')+' stroke-linecap="round"/>';
 }
 function gRay(x1,y1,x2,y2,col,sw){
   var dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1, ux=dx/len, uy=dy/len;
   var ax=x2-ux*7, ay=y2-uy*7, px=-uy*3.5, py=ux*3.5;
   return gLine(x1,y1,x2,y2,0,col,sw) + '<polygon points="'+x2+','+y2+' '+(ax+px).toFixed(1)+','+(ay+py).toFixed(1)+' '+(ax-px).toFixed(1)+','+(ay-py).toFixed(1)+'" fill="'+(col||'var(--text-primary)')+'"/>';
 }
-function gDot(x,y,r,col){
-  return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||2.6)+'" fill="'+(col||'var(--text-primary)')+'"/>';
+function gDot(x,y,r,col,cls){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||2.6)+'" fill="'+(col||'var(--text-primary)')+'"'+(cls?' class="'+cls+'"':'')+'/>';
 }
 function gLbl(x,y,txt,anc,col,sz,wt){
   return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anc||'middle')+'" font-size="'+(sz||12)+'" font-weight="'+(wt||700)+'" fill="'+(col||'var(--text-primary)')+'">'+esc(txt)+'</text>';
 }
-function gPoly(pts,fill,stroke,sw,dash){
-  return '<polygon points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--text-primary)')+'" stroke-width="'+(sw||1.8)+'" stroke-linejoin="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+function gPoly(pts,fill,stroke,sw,dash,cls){
+  return '<polygon points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--text-primary)')+'" stroke-width="'+(sw||1.8)+'" stroke-linejoin="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+(cls?' class="'+cls+'"':'')+'/>';
 }
 function gRight(vx,vy,ax,ay,bx,by,sz){
   var s=sz||10;
@@ -345,13 +368,27 @@ function gRight(vx,vy,ax,ay,bx,by,sz){
   var d2=Math.hypot(bx-vx,by-vy)||1, u2x=(bx-vx)/d2*s, u2y=(by-vy)/d2*s;
   return '<polyline points="'+(vx+u1x).toFixed(1)+','+(vy+u1y).toFixed(1)+' '+(vx+u1x+u2x).toFixed(1)+','+(vy+u1y+u2y).toFixed(1)+' '+(vx+u2x).toFixed(1)+','+(vy+u2y).toFixed(1)+'" fill="none" stroke="var(--accent)" stroke-width="1.5"/>';
 }
-function gArc(cx,cy,r,a1Deg,a2Deg,col,sw,dash){
+function gArc(cx,cy,r,a1Deg,a2Deg,col,sw,dash,cls){
   var a1=a1Deg*Math.PI/180, a2=a2Deg*Math.PI/180;
   var x1=(cx+r*Math.cos(a1)).toFixed(1), y1=(cy+r*Math.sin(a1)).toFixed(1);
   var x2=(cx+r*Math.cos(a2)).toFixed(1), y2=(cy+r*Math.sin(a2)).toFixed(1);
   var diff=a2Deg-a1Deg; while(diff<0)diff+=360;
   var laf=diff>180?1:0;
-  return '<path d="M '+x1+' '+y1+' A '+r+' '+r+' 0 '+laf+' 1 '+x2+' '+y2+'" fill="none" stroke="'+(col||'var(--accent)')+'" stroke-width="'+(sw||1.4)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  return '<path d="M '+x1+' '+y1+' A '+r+' '+r+' 0 '+laf+' 1 '+x2+' '+y2+'" fill="none" stroke="'+(col||'var(--accent)')+'" stroke-width="'+(sw||1.4)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+(cls?' class="'+cls+'"':'')+'/>';
+}
+function gSectorFill(cx,cy,r,a1Deg,a2Deg,cls){
+  var a1=a1Deg*Math.PI/180, a2=a2Deg*Math.PI/180;
+  var x1=(cx+r*Math.cos(a1)).toFixed(1), y1=(cy+r*Math.sin(a1)).toFixed(1);
+  var x2=(cx+r*Math.cos(a2)).toFixed(1), y2=(cy+r*Math.sin(a2)).toFixed(1);
+  var diff=a2Deg-a1Deg; while(diff<0)diff+=360;
+  var laf=diff>180?1:0;
+  return '<path d="M '+cx+' '+cy+' L '+x1+' '+y1+' A '+r+' '+r+' 0 '+laf+' 1 '+x2+' '+y2+' Z" class="practice-only '+(cls||'anim-blink-angle')+'" stroke-width="1.4"/>';
+}
+function gAreaBlink(pts,cls){
+  return '<polygon points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" class="practice-only '+(cls||'anim-blink-area')+'" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="4 2"/>';
+}
+function gLineBlink(x1,y1,x2,y2,sw){
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="practice-only anim-blink-stroke" stroke="var(--accent)" stroke-width="'+(sw||2.2)+'" stroke-linecap="round"/>';
 }
 function gTick(x1,y1,x2,y2,cnt,col){
   var mx=(x1+x2)/2, my=(y1+y2)/2, dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
@@ -365,29 +402,37 @@ function gTick(x1,y1,x2,y2,cnt,col){
   return out;
 }
 function gCompass(cx,cy,r,deg,span,col){
-  return gArc(cx,cy,r,deg-(span||24),deg+(span||24),col||'var(--accent)',1.3,'3 2');
+  return gArc(cx,cy,r,deg-(span||24),deg+(span||24),col||'var(--accent)',1.3,'3 2')
+    + gArc(cx,cy,r,deg-(span||24),deg+(span||24),col||'var(--accent)',1.6,'3 2','practice-only anim-blink-stroke');
 }
 
 // Helper for right triangles (Ch 9, 10, 11, 15, 16)
 function svgRightTri(opts){
   var ax=opts.ax||82, ay=opts.ay||28, bx=opts.bx||82, by=opts.by||142, cx=opts.cx||232, cy=opts.cy||142;
-  var s = gPoly([[ax,ay],[bx,by],[cx,cy]], opts.fill||'none') + gRight(bx,by,ax,ay,cx,cy,11);
+  var s = gPoly([[ax,ay],[bx,by],[cx,cy]], opts.fill||'none');
+  if(opts.blinkArea) s += gAreaBlink([[ax,ay],[bx,by],[cx,cy]]);
+  s += gRight(bx,by,ax,ay,cx,cy,11);
+  if(opts.blinkSide==='left') s += gLineBlink(ax,ay,bx,by,2.6);
+  if(opts.blinkSide==='base') s += gLineBlink(bx,by,cx,cy,2.6);
+  if(opts.blinkSide==='hyp') s += gLineBlink(ax,ay,cx,cy,2.6);
+  if(opts.angC){
+    var ang = Math.atan2(ay-cy, ax-cx)*180/Math.PI;
+    s += gSectorFill(cx,cy,26,180,360+ang);
+    s += gArc(cx,cy,26,180,360+ang,'var(--accent)',1.5);
+    s += gLbl(cx-34, cy-7, opts.angC, 'end', 'var(--accent)', 11);
+  }
+  if(opts.angA){
+    var ang2 = Math.atan2(cy-ay, cx-ax)*180/Math.PI;
+    s += gSectorFill(ax,ay,24,ang2,90);
+    s += gArc(ax,ay,24,ang2,90,'var(--accent)',1.5);
+    s += gLbl(ax+14, ay+36, opts.angA, 'start', 'var(--accent)', 11);
+  }
   if(opts.lblA) s += gLbl(ax, ay-9, opts.lblA);
   if(opts.lblB) s += gLbl(bx-11, by+13, opts.lblB);
   if(opts.lblC) s += gLbl(cx+11, cy+13, opts.lblC);
   if(opts.sideLeft) s += gLbl((ax+bx)/2 - 12, (ay+by)/2 + 4, opts.sideLeft, 'end', 'var(--accent-ink)', 11.5);
   if(opts.sideBase) s += gLbl((bx+cx)/2, by + 16, opts.sideBase, 'middle', 'var(--accent-ink)', 11.5);
   if(opts.sideHyp) s += gLbl((ax+cx)/2 + 12, (ay+cy)/2 - 4, opts.sideHyp, 'start', 'var(--accent-ink)', 11.5);
-  if(opts.angC){
-    var ang = Math.atan2(ay-cy, ax-cx)*180/Math.PI;
-    s += gArc(cx,cy,26,180,360+ang,'var(--accent)',1.5);
-    s += gLbl(cx-34, cy-7, opts.angC, 'end', 'var(--accent)', 11);
-  }
-  if(opts.angA){
-    var ang2 = Math.atan2(cy-ay, cx-ax)*180/Math.PI;
-    s += gArc(ax,ay,24,ang2,90,'var(--accent)',1.5);
-    s += gLbl(ax+14, ay+36, opts.angA, 'start', 'var(--accent)', 11);
-  }
   if(opts.extra) s += opts.extra;
   return svgBox(300, 175, 330, s);
 }
@@ -406,7 +451,9 @@ function svgCoordGraph(opts){
     s += gLine(18, ty(gy), W-18, ty(gy), 0, 'var(--border-subtle)', gy===0?0:0.8);
   }
   if(opts.shadePts){
-    s += '<polygon points="'+opts.shadePts.map(function(p){return tx(p[0])+','+ty(p[1]);}).join(' ')+'" fill="url(#pat_'+opts.id+')" stroke="none"/>';
+    var pStr = opts.shadePts.map(function(p){return tx(p[0])+','+ty(p[1]);}).join(' ');
+    s += '<polygon points="'+pStr+'" fill="url(#pat_'+opts.id+')" stroke="none"/>';
+    s += '<polygon points="'+pStr+'" class="practice-only anim-blink-area" stroke="#F59E0B" stroke-width="1.8"/>';
   }
   s += gRay(16, oy, W-14, oy, 'var(--text-primary)', 1.6);
   s += gRay(ox, H-16, ox, 14, 'var(--text-primary)', 1.6);
@@ -421,9 +468,11 @@ function svgCoordGraph(opts){
     s += gLine(tx(p1[0]), ty(p1[1]), tx(p2[0]), ty(p2[1]), 0, col, 2.1);
     if(ln.lbl) s += gLbl(tx(ln.lx), ty(ln.ly), ln.lbl, ln.anc||'start', col, 10);
   });
-  opts.pts.forEach(function(pt){
-    s += gDot(tx(pt[0]), ty(pt[1]), 3.5, pt[3]||'var(--accent)');
-    if(pt[2]) s += gLbl(Number(tx(pt[0]))+(pt[4]||6), Number(ty(pt[1]))+(pt[5]||-6), pt[2], pt[6]||'start', pt[3]||'var(--accent-ink)', 10.5);
+  opts.pts.forEach(function(pt, pi){
+    var px = tx(pt[0]), py = ty(pt[1]);
+    s += gDot(px, py, 3.5, pt[3]||'var(--accent)');
+    if(pi===0) s += '<circle cx="'+px+'" cy="'+py+'" r="6" fill="none" stroke="#EF4444" stroke-width="1.6" class="practice-only anim-pulse-dot"/>';
+    if(pt[2]) s += gLbl(Number(px)+(pt[4]||6), Number(py)+(pt[5]||-6), pt[2], pt[6]||'start', pt[3]||'var(--accent-ink)', 10.5);
   });
   return svgBox(W, H, 360, s, defs);
 }
@@ -446,7 +495,6 @@ function renderStatsSvg(id){
   if(!c) return '';
   var W=390, H=240, L=48, R=370, T=20, B=195, pw=R-L, ph=B-T;
   var s = '';
-  // Grid
   for(var gi=0;gi<=5;gi++){
     var gy = B - (gi/5)*ph;
     s += gLine(L, gy.toFixed(1), R, gy.toFixed(1), 0, 'var(--border-subtle)', 0.9);
@@ -455,7 +503,6 @@ function renderStatsSvg(id){
   }
   s += gRay(L, B, R+10, B, 'var(--text-primary)', 1.7);
   s += gRay(L, B, L, T-10, 'var(--text-primary)', 1.7);
-  // Broken-axis zig-zag near origin
   s += '<polyline points="'+(L+8)+','+B+' '+(L+12)+','+(B-4)+' '+(L+16)+','+(B+4)+' '+(L+20)+','+B+'" fill="none" stroke="var(--text-primary)" stroke-width="1.6"/>';
   s += gLbl(L-6, B+13, 'O', 'end', 'var(--text-secondary)', 10);
   s += gLbl((L+R)/2, H-6, c.xLbl, 'middle', 'var(--text-primary)', 10.5, 700);
@@ -474,9 +521,11 @@ function renderStatsSvg(id){
       dStr += (i===0?'M ':'L ') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
     });
     s += '<path d="'+dStr+'" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>';
+    s += '<path d="'+dStr+'" fill="none" stroke="#F59E0B" stroke-width="2.8" stroke-linejoin="round" class="practice-only anim-trace"/>';
     allPts.forEach(function(p, i){
       var px = mapX(i), py = mapY(p[1]);
       s += gDot(px.toFixed(1), py.toFixed(1), 3.3, 'var(--accent)');
+      s += '<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4.5" fill="none" stroke="#F59E0B" stroke-width="1.3" class="practice-only anim-pulse-dot"/>';
       if(i>0 && (allPts.length<=8 || i%2===1 || i===n)){
         s += gLbl(px.toFixed(1), (py-7).toFixed(1), String(p[1]), 'middle', 'var(--accent-ink)', 9, 700);
       }
@@ -495,16 +544,22 @@ function renderStatsSvg(id){
       }
     });
     s += '<polygon points="'+polyPts.join(' ')+'" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>';
+    s += '<polygon points="'+polyPts.join(' ')+'" class="practice-only anim-blink-area-alt" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>';
     c.pts.forEach(function(p, i){
       var px = mapX2(i), py = mapY2(p[1]);
       s += gDot(px.toFixed(1), py.toFixed(1), 3.2, 'var(--accent)');
-      if(p[1]>0) s += gLbl(px.toFixed(1), (py-7).toFixed(1), String(p[1]), 'middle', 'var(--accent-ink)', 9, 700);
+      if(p[1]>0){
+        s += '<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4.5" fill="none" stroke="#F59E0B" stroke-width="1.3" class="practice-only anim-pulse-dot"/>';
+        s += gLbl(px.toFixed(1), (py-7).toFixed(1), String(p[1]), 'middle', 'var(--accent-ink)', 9, 700);
+      }
     });
   } else if(c.kind==='hist'){
     var m = c.freqs.length, bw = (pw - 42)/m, xStart = L + 28;
+    var maxF = Math.max.apply(null, c.freqs);
     for(var k=0;k<m;k++){
       var bx = xStart + k*bw, bh = (c.freqs[k]/c.yMax)*ph, by = B - bh;
       s += '<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="url(#pat_'+id+')" stroke="var(--text-primary)" stroke-width="1.6"/>';
+      s += '<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" class="practice-only anim-bar '+(c.freqs[k]===maxF?'anim-blink-area':'anim-blink-area-alt')+'" stroke="var(--accent)" stroke-width="1.4" style="animation-delay:'+(k*90)+'ms"/>';
       s += gLbl((bx+bw/2).toFixed(1), (by-6).toFixed(1), String(c.freqs[k]), 'middle', 'var(--accent-ink)', 10, 700);
       s += gLbl(bx.toFixed(1), B+13, String(c.edges[k]), 'middle', 'var(--text-secondary)', 9.5, 600);
     }
@@ -522,52 +577,58 @@ function renderDiagram(id){
       var s = '<rect x="35" y="18" width="230" height="132" rx="6" fill="url(#pat_venn)" stroke="var(--text-primary)" stroke-width="1.8"/>';
       s += '<circle cx="122" cy="86" r="42" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.8"/>';
       s += '<circle cx="178" cy="86" r="42" fill="var(--bg-surface)" fill-opacity="0.55" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      // Practice-only: blink U \ B (everything inside U except circle B) to visualize complement B'
+      s += '<path d="M 35 18 H 265 V 150 H 35 Z M 178 44 A 42 42 0 1 0 178 128 A 42 42 0 1 0 178 44 Z" fill-rule="evenodd" class="practice-only anim-blink-area"/>';
       s += '<circle cx="122" cy="86" r="42" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += '<circle cx="178" cy="86" r="42" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
       s += gLbl(47, 34, 'U', 'start', 'var(--accent-ink)', 13) + gLbl(106, 89, 'A', 'middle', 'var(--text-primary)', 13) + gLbl(194, 89, 'B', 'middle', 'var(--text-primary)', 13);
       return svgBox(300, 165, 320, s, hatchDef('venn'));
     }
 
     // ===== CHAPTER 6 (21) =====
     case 'ch6-cq1': {
-      var s = gRay(60,135,245,135) + gRay(60,135,60,22) + gRay(60,135,148,38,'var(--accent)',1.8);
+      var s = gSectorFill(60,135,44,-90,-60) + gSectorFill(60,135,34,-60,0,'anim-blink-area-alt');
+      s += gRay(60,135,245,135) + gRay(60,135,60,22) + gRay(60,135,148,38,'var(--accent)',1.8) + gLineBlink(60,135,148,38,2.4);
       s += gRight(60,135,60,22,245,135,11) + gArc(60,135,34,-60,0,'var(--accent)',1.4) + gArc(60,135,44,-90,-60,'var(--accent-ink)',1.3);
       s += gLbl(50,149,'O') + gLbl(245,151,'A') + gLbl(48,26,'C') + gLbl(156,36,'B');
       s += gLbl(108,120,'60°','start','var(--accent)',11) + gLbl(78,80,'30°','start','var(--accent-ink)',11);
       return svgBox(280,165,300,s);
     }
     case 'ch6-mcq4': {
-      var s = gLine(35,132,245,132) + gLine(140,132,140,26,'var(--text-primary)',1.7) + gRay(140,132,216,56,'var(--accent)',1.8);
+      var s = gSectorFill(140,132,34,-90,-45) + gSectorFill(140,132,30,-45,0,'anim-blink-area-alt');
+      s += gLine(35,132,245,132) + gLine(140,132,140,26,'var(--text-primary)',1.7) + gRay(140,132,216,56,'var(--accent)',1.8);
       s += gRight(140,132,140,26,245,132,10) + gDot(140,132,2.5);
       s += gLbl(30,147,'A') + gLbl(140,148,'O') + gLbl(248,147,'B') + gLbl(140,19,'D') + gLbl(223,53,'C');
       return svgBox(280,162,300,s);
     }
     case 'ch6-sq3': {
-      var s = gPoly([[135,26],[70,130],[200,130]]) + gLine(200,130,262,130);
+      var s = gSectorFill(200,130,22,-122,0) + gSectorFill(135,26,22,58,122,'anim-blink-area-alt');
+      s += gPoly([[135,26],[70,130],[200,130]]) + gLine(200,130,262,130);
       s += gTick(135,26,70,130,1) + gTick(135,26,200,130,1);
       s += gArc(135,26,22,58,122) + gArc(200,130,22,-180,0,'var(--accent)',1.3);
       s += gLbl(135,19,'P') + gLbl(60,142,'Q') + gLbl(200,145,'R') + gLbl(266,142,'M') + gLbl(135,62,'70°','middle','var(--accent)',11);
       return svgBox(290,162,310,s);
     }
     case 'ch6-sq5': {
-      var s = gPoly([[140,34],[75,132],[212,132]]) + gLine(140,34,140,132,'0','var(--accent)',1.6) + gLine(75,132,42,132);
-      s += gTick(140,34,75,132,1) + gTick(75,132,212,132,1);
+      var s = gSectorFill(75,132,22,-56,0) + gPoly([[140,34],[75,132],[212,132]]) + gLine(140,34,140,132,'0','var(--accent)',1.6) + gLine(75,132,42,132);
+      s += gLineBlink(140,34,140,132,2.2) + gTick(140,34,75,132,1) + gTick(75,132,212,132,1);
       s += gLbl(140,23,'P') + gLbl(70,146,'Q') + gLbl(218,144,'R') + gLbl(140,146,'O') + gLbl(38,144,'M');
       s += gLbl(122,74,'55°','end','var(--accent)',10.5) + gLbl(156,74,'55°','start','var(--accent)',10.5);
       return svgBox(270,162,290,s);
     }
     case 'ch6-sq6': {
-      var s = svgRightTri({ax:80,ay:30,bx:80,by:136,cx:205,cy:136,lblA:'P',lblB:'Q',lblC:'R',angA:'37°',extra:gLine(205,136,265,136)+gLbl(266,148,'S')});
-      return s;
+      return svgRightTri({ax:80,ay:30,bx:80,by:136,cx:205,cy:136,lblA:'P',lblB:'Q',lblC:'R',angA:'37°',extra:gSectorFill(205,136,22,-40,0)+gLine(205,136,265,136)+gLbl(266,148,'S')});
     }
     case 'ch6-sq7': {
-      var s = gPoly([[140,26],[65,138],[225,138]]) + gLine(102.5,82,182.5,82,'0','var(--accent)',1.7);
+      var s = gPoly([[140,26],[65,138],[225,138]]) + gLine(102.5,82,182.5,82,'0','var(--accent)',1.7) + gLineBlink(102.5,82,182.5,82,2.4);
+      s += gDot(102.5,82,2.8,'var(--accent)','practice-only anim-pulse-dot') + gDot(182.5,82,2.8,'var(--accent)','practice-only anim-pulse-dot');
       s += gDot(102.5,82) + gDot(182.5,82);
       s += gLbl(140,18,'P') + gLbl(56,148,'Q') + gLbl(232,148,'R') + gLbl(90,82,'S','end') + gLbl(195,82,'T','start');
       return svgBox(290,165,300,s);
     }
     case 'ch6-sq8':
     case 'ch8-mcq55': {
-      var s = gPoly([[135,28],[75,132],[195,132]]) + gLine(195,132,255,132);
+      var s = gSectorFill(195,132,22,-120,0) + gPoly([[135,28],[75,132],[195,132]]) + gLine(195,132,255,132);
       s += gTick(135,28,75,132,1) + gTick(75,132,195,132,1) + gTick(195,132,135,28,1);
       s += gArc(195,132,22,-120,0,'var(--accent)',1.5);
       s += gLbl(135,20,'A') + gLbl(66,144,'B') + gLbl(195,146,'C') + gLbl(258,144,'D');
@@ -576,79 +637,80 @@ function renderDiagram(id){
     }
     case 'ch6-sq9': {
       var s = gPoly([[140,24],[60,140],[230,140]]) + gLine(60,140,142,102,'0','var(--accent)',1.5) + gLine(230,140,142,102,'0','var(--accent)',1.5);
-      s += gDot(100,82) + gDot(185,82) + gDot(142,102,2.8,'var(--accent)') + gLine(100,82,185,82,'4 3','var(--text-secondary)',1.3);
+      s += gLineBlink(60,140,142,102,2) + gLineBlink(230,140,142,102,2);
+      s += gDot(100,82) + gDot(185,82) + gDot(142,102,2.8,'var(--accent)') + gDot(142,102,4,'#EF4444','practice-only anim-pulse-dot') + gLine(100,82,185,82,'4 3','var(--text-secondary)',1.3);
       s += gLbl(140,16,'A') + gLbl(52,148,'B') + gLbl(236,148,'C') + gLbl(88,80,'M','end') + gLbl(196,80,'N','start') + gLbl(142,93,'P','middle','var(--accent-ink)',11.5);
       return svgBox(290,165,300,s);
     }
     case 'ch6-cq2': {
-      var s = gPoly([[122,30],[65,134],[190,134]]) + gLine(190,134,255,134) + gRay(190,134,242,40,'var(--accent)',1.7);
+      var s = gSectorFill(190,134,24,-120,0) + gPoly([[122,30],[65,134],[190,134]]) + gLine(190,134,255,134) + gRay(190,134,242,40,'var(--accent)',1.7) + gLineBlink(190,134,242,40,2.2);
       s += gLbl(122,22,'A') + gLbl(56,146,'B') + gLbl(190,148,'C') + gLbl(258,146,'D') + gLbl(246,36,'E');
       return svgBox(290,162,300,s);
     }
     case 'ch6-cq3': {
-      var s = gPoly([[120,24],[55,134],[190,134]]) + gLine(87.5,79,222.5,79,'0','var(--accent)',1.6) + gLine(222.5,79,190,134,'4 3','var(--text-secondary)',1.5);
+      var s = gPoly([[120,24],[55,134],[190,134]]) + gLine(87.5,79,222.5,79,'0','var(--accent)',1.6) + gLineBlink(87.5,79,155,79,2.6) + gLineBlink(55,134,190,134,2.4) + gLine(222.5,79,190,134,'4 3','var(--text-secondary)',1.5);
       s += gDot(87.5,79) + gDot(155,79) + gDot(122.5,134) + gDot(222.5,79);
       s += gLbl(120,16,'M') + gLbl(48,146,'N') + gLbl(194,146,'F') + gLbl(75,78,'P','end') + gLbl(152,69,'Q') + gLbl(122.5,148,'R') + gLbl(230,78,'T','start');
       return svgBox(275,165,300,s);
     }
     case 'ch6-cq4': {
-      var s = gPoly([[120,24],[55,134],[190,134]]) + gLine(87.5,79,222.5,79,'0','var(--accent)',1.6) + gLine(222.5,79,190,134,'4 3','var(--text-secondary)',1.5);
+      var s = gPoly([[120,24],[55,134],[190,134]]) + gLine(87.5,79,222.5,79,'0','var(--accent)',1.6) + gLineBlink(87.5,79,155,79,2.6) + gLineBlink(55,134,190,134,2.4) + gLine(222.5,79,190,134,'4 3','var(--text-secondary)',1.5);
       s += gDot(87.5,79) + gDot(155,79) + gDot(222.5,79);
       s += gLbl(120,16,'A') + gLbl(48,146,'B') + gLbl(194,146,'C') + gLbl(75,78,'D','end') + gLbl(152,69,'E') + gLbl(230,78,'F','start');
       return svgBox(275,165,300,s);
     }
     case 'ch6-cq5': {
-      var s = gPoly([[125,24],[55,132],[190,132]]) + gLine(125,24,185,180,'0','var(--accent)',1.6) + gLine(190,132,185,180,'4 3','var(--text-secondary)',1.5) + gLine(55,132,185,180,'4 3','var(--text-secondary)',1.5);
+      var s = gPoly([[125,24],[55,132],[190,132]]) + gLine(125,24,185,180,'0','var(--accent)',1.6) + gLineBlink(125,24,122.5,132,2.4) + gLine(190,132,185,180,'4 3','var(--text-secondary)',1.5) + gLine(55,132,185,180,'4 3','var(--text-secondary)',1.5);
       s += gDot(90,78) + gDot(157.5,78) + gDot(122.5,132);
       s += gLbl(125,16,'M') + gLbl(47,142,'N') + gLbl(198,136,'F') + gLbl(78,76,'P','end') + gLbl(167,76,'Q','start') + gLbl(115,146,'R','end') + gLbl(192,184,'S','start');
       return svgBox(265,196,290,s);
     }
     case 'ch6-cq6':
     case 'ch6-cq8': {
-      var s = gPoly([[140,24],[55,138],[225,138]]) + gLine(55,138,140,98,'var(--accent)',1.7) + gLine(225,138,140,98,'var(--accent)',1.7);
-      s += gDot(140,98,2.8,'var(--accent)');
+      var s = gSectorFill(140,98,20,25,155) + gPoly([[140,24],[55,138],[225,138]]) + gLine(55,138,140,98,'var(--accent)',1.7) + gLine(225,138,140,98,'var(--accent)',1.7);
+      s += gDot(140,98,2.8,'var(--accent)') + gDot(140,98,4.2,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(140,16,'A') + gLbl(47,148,'B') + gLbl(232,148,'C') + gLbl(140,89,'O','middle','var(--accent-ink)');
       return svgBox(280,162,290,s);
     }
     case 'ch6-cq7': {
-      var s = gPoly([[140,22],[92,94],[188,94]]) + gLine(92,94,60,142) + gLine(188,94,220,142) + gLine(92,94,140,152,'0','var(--accent)',1.6) + gLine(188,94,140,152,'0','var(--accent)',1.6);
-      s += gDot(140,152,2.8,'var(--accent)');
+      var s = gSectorFill(140,152,20,-145,-35) + gPoly([[140,22],[92,94],[188,94]]) + gLine(92,94,60,142) + gLine(188,94,220,142) + gLine(92,94,140,152,'0','var(--accent)',1.6) + gLine(188,94,140,152,'0','var(--accent)',1.6);
+      s += gDot(140,152,2.8,'var(--accent)') + gDot(140,152,4.2,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(140,15,'A') + gLbl(80,96,'B','end') + gLbl(200,96,'C','start') + gLbl(52,150,'E') + gLbl(228,150,'F') + gLbl(140,166,"O'",'middle','var(--accent-ink)');
       return svgBox(280,178,290,s);
     }
     case 'ch6-mcq8': {
-      var s = gPoly([[145,28],[65,132],[195,132]]) + gLine(195,132,258,132);
+      var s = gSectorFill(195,132,20,-125,0) + gPoly([[145,28],[65,132],[195,132]]) + gLine(195,132,258,132);
       s += gArc(195,132,20,-125,0,'var(--accent)',1.4);
       s += gLbl(145,20,'M') + gLbl(56,144,'N') + gLbl(195,146,'O') + gLbl(262,144,'P');
       s += gLbl(139,58,'60°','middle','var(--accent)',10.5) + gLbl(86,125,'50°','start','var(--accent)',10.5);
       return svgBox(285,162,300,s);
     }
     case 'ch6-mcq10': {
-      var s = gPoly([[170,48],[55,132],[198,132]]) + gLine(170,48,225,18);
+      var s = gSectorFill(170,48,20,-28,72) + gPoly([[170,48],[55,132],[198,132]]) + gLine(170,48,225,18);
       s += gArc(170,48,20,-28,144,'var(--accent)',1.4);
       s += gLbl(166,40,'A') + gLbl(47,144,'B') + gLbl(202,146,'C') + gLbl(232,19,'D');
       s += gLbl(96,123,'30°','start','var(--accent)',10.5) + gLbl(175,123,'60°','end','var(--accent)',10.5);
       return svgBox(270,160,290,s);
     }
     case 'ch6-mcq12': {
-      var s = gPoly([[125,26],[65,132],[190,132]]) + gLine(190,132,252,132) + gArc(190,132,20,-125,0,'var(--accent)',1.4);
+      var s = gSectorFill(190,132,20,-125,0) + gPoly([[125,26],[65,132],[190,132]]) + gLine(190,132,252,132) + gArc(190,132,20,-125,0,'var(--accent)',1.4);
       s += gLbl(125,18,'A') + gLbl(56,144,'B') + gLbl(190,146,'C') + gLbl(256,144,'D');
       s += gLbl(125,58,'70°','middle','var(--accent)',10.5) + gLbl(84,124,'60°','start','var(--accent)',10.5);
       return svgBox(280,162,290,s);
     }
     case 'ch6-mcq13': {
-      var s = gPoly([[130,28],[65,132],[192,132]]) + gLine(192,132,255,132) + gArc(192,132,20,-125,0,'var(--accent)',1.4);
+      var s = gSectorFill(192,132,20,-125,0) + gPoly([[130,28],[65,132],[192,132]]) + gLine(192,132,255,132) + gArc(192,132,20,-125,0,'var(--accent)',1.4);
       s += gLbl(130,20,'A') + gLbl(56,144,'B') + gLbl(192,146,'C') + gLbl(258,144,'D');
       s += gLbl(129,60,'45°','middle','var(--accent)',10.5) + gLbl(84,124,'55°','start','var(--accent)',10.5);
       return svgBox(280,162,290,s);
     }
     case 'ch6-mcq14': {
-      var s = gPoly([[140,24],[58,138],[222,138]]) + gLine(58,138,140,96,'var(--accent)',1.7) + gLine(222,138,140,96,'var(--accent)',1.7) + gDot(140,96,2.8,'var(--accent)');
+      var s = gSectorFill(140,96,20,25,155) + gPoly([[140,24],[58,138],[222,138]]) + gLine(58,138,140,96,'var(--accent)',1.7) + gLine(222,138,140,96,'var(--accent)',1.7) + gDot(140,96,2.8,'var(--accent)') + gDot(140,96,4,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(140,16,'P') + gLbl(49,148,'Q') + gLbl(229,148,'R') + gLbl(140,86,'O','middle','var(--accent-ink)') + gLbl(140,56,'50°','middle','var(--accent)',11);
       return svgBox(280,162,290,s);
     }
     case 'ch6-mcq15': {
-      var s = gPoly([[140,24],[58,138],[222,138]]) + gLine(58,138,140,96,'var(--accent)',1.7) + gLine(222,138,140,96,'var(--accent)',1.7) + gDot(140,96,2.8,'var(--accent)');
+      var s = gSectorFill(140,96,20,25,155) + gPoly([[140,24],[58,138],[222,138]]) + gLine(58,138,140,96,'var(--accent)',1.7) + gLine(222,138,140,96,'var(--accent)',1.7) + gDot(140,96,2.8,'var(--accent)') + gDot(140,96,4,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(140,16,'R') + gLbl(49,148,'P') + gLbl(229,148,'Q') + gLbl(140,86,'O','middle','var(--accent-ink)') + gLbl(140,56,'40°','middle','var(--accent)',11);
       return svgBox(280,162,290,s);
     }
@@ -657,8 +719,8 @@ function renderDiagram(id){
     case 'ch7-cq1': case 'ch7-cq2': case 'ch7-cq3': case 'ch7-cq4': case 'ch7-sq9': {
       var deg = (id==='ch7-cq2'?60:(id==='ch7-cq3'?45:(id==='ch7-cq1'?105:75)));
       var ox=72, oy=146, r=66;
-      var s = gRay(ox,oy,255,oy);
-      s += gArc(ox,oy,r,-135,5,'var(--text-secondary)',1.3,'3 2');
+      var s = gSectorFill(ox,oy,36,-deg,0) + gRay(ox,oy,255,oy);
+      s += gArc(ox,oy,r,-135,5,'var(--text-secondary)',1.3,'3 2') + gArc(ox,oy,r,-135,5,'var(--accent)',1.6,'3 2','practice-only anim-trace');
       if(deg!==60){
         s += gCompass(ox+r,oy,r,-120,18) + gCompass(ox+r*0.5,oy-r*0.866,r,-180,18);
         var b60x=ox+r*Math.cos(-Math.PI/3), b60y=oy+r*Math.sin(-Math.PI/3);
@@ -667,7 +729,7 @@ function renderDiagram(id){
         s += gLine(ox,oy,ox,oy-108,'4 3','var(--text-secondary)',1.2);
       }
       var rad = -deg*Math.PI/180, qx=(ox+122*Math.cos(rad)).toFixed(1), qy=(oy+122*Math.sin(rad)).toFixed(1);
-      s += gRay(ox,oy,qx,qy,'var(--accent)',2.0);
+      s += gRay(ox,oy,qx,qy,'var(--accent)',2.0) + gLineBlink(ox,oy,qx,qy,2.4);
       if(deg===45||deg===75||deg===105){
         s += gCompass(ox+60*Math.cos(rad),oy+60*Math.sin(rad),30,rad*180/Math.PI,22,'var(--accent-ink)');
       }
@@ -677,8 +739,8 @@ function renderDiagram(id){
     }
     case 'ch7-sq1': case 'ch7-sq2': case 'ch7-sq5': case 'ch7-cq5': case 'ch7-cq7': case 'ch7-cq8': case 'ch7-cq10': {
       var dimLbl = id==='ch7-sq1' ? 'কর্ণ b = 6 সে.মি.' : (id==='ch7-sq5'||id==='ch7-cq8'?'3 সে.মি.':(id==='ch7-cq5'||id==='ch7-cq10'?'2.75 সে.মি.':(id==='ch7-cq7'?'2.5 সে.মি.':'3 সে.মি. (p=12)')));
-      var s = gPoly([[75,46],[75,142],[171,142],[171,46]]) + gLine(75,46,75,20,'4 2','var(--text-secondary)',1.2) + gLine(171,142,220,142,'4 2','var(--text-secondary)',1.2);
-      if(id==='ch7-sq1') s += gLine(75,142,171,46,'0','var(--accent)',1.6);
+      var s = gAreaBlink([[75,46],[75,142],[171,142],[171,46]],'anim-blink-area-alt') + gPoly([[75,46],[75,142],[171,142],[171,46]]) + gLine(75,46,75,20,'4 2','var(--text-secondary)',1.2) + gLine(171,142,220,142,'4 2','var(--text-secondary)',1.2);
+      if(id==='ch7-sq1') s += gLine(75,142,171,46,'0','var(--accent)',1.6) + gLineBlink(75,142,171,46,2.4);
       s += gRight(75,142,75,46,171,142,10) + gCompass(171,46,24,-135,35) + gCompass(171,46,24,135,35);
       s += gLbl(64,46,'D') + gLbl(64,152,'A') + gLbl(176,154,'B') + gLbl(179,44,'C') + gLbl(70,18,'E') + gLbl(123,158,dimLbl,'middle','var(--accent-ink)',11);
       return svgBox(265,172,290,s);
@@ -686,26 +748,27 @@ function renderDiagram(id){
     case 'ch7-sq3': case 'ch7-sq4': case 'ch7-cq11': case 'ch7-mcq21': {
       var ang = id==='ch7-sq4'?'45°':'60°';
       var side = id==='ch7-sq3'?'4 সে.মি.':(id==='ch7-sq4'?'5 সে.মি.':'2.75 সে.মি.');
-      var s = gPoly([[108,44],[68,136],[172,136],[212,44]]) + gCompass(212,44,24,-150,35);
-      if(id==='ch7-mcq21') s += gLine(108,44,172,136,'4 3','var(--accent)',1.4) + gLine(68,136,212,44,'4 3','var(--accent)',1.4);
+      var s = gAreaBlink([[108,44],[68,136],[172,136],[212,44]],'anim-blink-area-alt') + gPoly([[108,44],[68,136],[172,136],[212,44]]) + gCompass(212,44,24,-150,35);
+      if(id==='ch7-mcq21') s += gLine(108,44,172,136,'4 3','var(--accent)',1.4) + gLine(68,136,212,44,'4 3','var(--accent)',1.4) + gDot(140,90,3,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(104,35,'D') + gLbl(60,148,'A') + gLbl(176,148,'B') + gLbl(218,38,'C');
-      if(id!=='ch7-mcq21') s += gArc(68,136,22,-66,0,'var(--accent)',1.4) + gLbl(96,128,ang,'start','var(--accent)',10.5) + gLbl(120,154,side,'middle','var(--accent-ink)',11);
+      if(id!=='ch7-mcq21') s += gSectorFill(68,136,22,-66,0) + gArc(68,136,22,-66,0,'var(--accent)',1.4) + gLbl(96,128,ang,'start','var(--accent)',10.5) + gLbl(120,154,side,'middle','var(--accent-ink)',11);
       return svgBox(275,168,290,s);
     }
     case 'ch7-sq6': {
-      var s = gPoly([[95,38],[56,136],[168,136],[215,62]]) + gLine(168,136,95,38,'4 3','var(--accent)',1.4) + gCompass(215,62,24,180,45);
+      var s = gAreaBlink([[95,38],[56,136],[168,136],[215,62]],'anim-blink-area-alt') + gPoly([[95,38],[56,136],[168,136],[215,62]]) + gLine(168,136,95,38,'4 3','var(--accent)',1.4) + gLineBlink(168,136,95,38,2) + gCompass(215,62,24,180,45);
       s += gLbl(88,30,'D') + gLbl(48,148,'A') + gLbl(172,148,'B') + gLbl(223,58,'C');
       s += gLbl(112,150,'5','middle','var(--accent-ink)',10.5) + gLbl(198,108,'6','start','var(--accent-ink)',10.5) + gLbl(158,42,'7','middle','var(--accent-ink)',10.5) + gLbl(66,88,'8','end','var(--accent-ink)',10.5);
       return svgBox(265,165,280,s);
     }
     case 'ch7-sq7': case 'ch7-sq8': case 'ch7-sq10': case 'ch7-cq6': case 'ch7-cq9': {
       var base = id==='ch7-sq8'?'8 সে.মি.':(id==='ch7-sq7'?'4 সে.মি.':(id==='ch7-sq10'?'3.5 সে.মি.':'3.67 সে.মি.'));
-      var s = gPoly([[140,34],[72,138],[208,138]]) + gCompass(140,34,26,-110,35) + gCompass(140,34,26,-70,35);
+      var s = gAreaBlink([[140,34],[72,138],[208,138]],'anim-blink-area-alt') + gPoly([[140,34],[72,138],[208,138]]) + gCompass(140,34,26,-110,35) + gCompass(140,34,26,-70,35);
+      s += gDot(140,34,3,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(140,22,'C') + gLbl(64,148,'A') + gLbl(214,148,'B') + gLbl(140,154,base,'middle','var(--accent-ink)',11);
       return svgBox(280,168,290,s);
     }
     case 'ch7-cq12': {
-      var s = gPoly([[172,26],[62,138],[204,138]]) + gLine(172,26,96,104,'0','var(--text-primary)',1.8) + gLine(172,26,204,138,'0','var(--accent)',1.8);
+      var s = gAreaBlink([[172,26],[62,138],[204,138]],'anim-blink-area-alt') + gPoly([[172,26],[62,138],[204,138]]) + gLine(172,26,96,104,'0','var(--text-primary)',1.8) + gLine(172,26,204,138,'0','var(--accent)',1.8);
       s += gLine(204,138,96,104,'4 2','var(--text-secondary)',1.4) + gLine(140,148,180,45,'3 2','var(--accent)',1.3);
       s += gTick(172,26,96,104,1) + gTick(172,26,204,138,1);
       s += gLbl(175,18,'A') + gLbl(54,148,'B') + gLbl(210,148,'C') + gLbl(85,99,'D','end') + gLbl(86,130,'35°','start','var(--accent)',10.5);
@@ -713,62 +776,63 @@ function renderDiagram(id){
     }
     case 'ch7-cq13': case 'ch7-cq14': case 'ch7-cq15': case 'ch7-cq16': case 'ch7-cq17': {
       var ang = (id==='ch7-cq16'||id==='ch7-cq17')?'45°':'60°';
-      var s = gLine(68,142,202,142) + gLine(68,142,146,24,'0','var(--text-primary)',1.7) + gLine(146,24,202,142,'4 2','var(--text-secondary)',1.4);
-      s += gLine(112,78,202,142,'0','var(--accent)',1.9) + gLine(100,115,212,56,'3 2','var(--accent)',1.3);
+      var s = gAreaBlink([[112,78],[68,142],[202,142]]) + gLine(68,142,202,142) + gLine(68,142,146,24,'0','var(--text-primary)',1.7) + gLine(146,24,202,142,'4 2','var(--text-secondary)',1.4);
+      s += gLine(112,78,202,142,'0','var(--accent)',1.9) + gLineBlink(112,78,202,142,2.4) + gLine(100,115,212,56,'3 2','var(--accent)',1.3);
       s += gCompass(164,82,18,-30,45) + gCompass(180,82,18,150,45);
       s += gLbl(60,152,'B') + gLbl(208,152,'C') + gLbl(146,16,'D') + gLbl(102,75,'A','end','var(--accent-ink)') + gLbl(92,134,ang,'start','var(--accent)',10.5);
       return svgBox(275,168,300,s);
     }
     case 'ch7-cq18': {
-      var s = gLine(45,140,245,140) + gLine(60,46,225,46,'4 3','var(--text-secondary)',1.4) + gPoly([[114,46],[60,140],[208,140]]) + gLine(114,46,114,140,'3 2','var(--accent)',1.5);
+      var s = gAreaBlink([[114,46],[60,140],[208,140]],'anim-blink-area-alt') + gLine(45,140,245,140) + gLine(60,46,225,46,'4 3','var(--text-secondary)',1.4) + gPoly([[114,46],[60,140],[208,140]]) + gLine(114,46,114,140,'3 2','var(--accent)',1.5) + gLineBlink(114,46,114,140,2.2);
       s += gRight(114,140,114,46,208,140,9);
       s += gLbl(114,38,'A') + gLbl(54,152,'B') + gLbl(210,152,'C') + gLbl(114,154,'D') + gLbl(120,104,'h=3.5','start','var(--accent-ink)',10) + gLbl(80,132,'60°','start','var(--accent)',10);
       return svgBox(275,168,300,s);
     }
     case 'ch7-cq19': case 'ch7-cq20': {
       var s = gLine(38,140,262,140) + gLine(38,140,148,38,'4 2','var(--text-secondary)',1.5) + gLine(262,140,148,38,'4 2','var(--text-secondary)',1.5);
-      s += gPoly([[148,38],[108,140],[192,140]],'var(--accent-soft)','var(--accent)',1.9);
+      s += gPoly([[148,38],[108,140],[192,140]],'var(--accent-soft)','var(--accent)',1.9) + gAreaBlink([[148,38],[108,140],[192,140]]);
       s += gLine(76,72,126,112,'3 2','var(--text-secondary)',1.2) + gLine(218,72,172,112,'3 2','var(--text-secondary)',1.2);
       s += gLbl(148,28,'A','middle','var(--accent-ink)') + gLbl(34,153,'D') + gLbl(264,153,'E') + gLbl(106,154,'B','middle','var(--accent-ink)') + gLbl(192,154,'C','middle','var(--accent-ink)');
       return svgBox(295,168,320,s);
     }
     case 'ch7-cq21': case 'ch7-cq22': {
       var ang = id==='ch7-cq21'?'40°':'45°';
-      var s = gPoly([[106,36],[54,136],[198,136],[250,36]]) + gLine(54,136,250,36,'0','var(--accent)',1.6) + gLine(106,36,198,136,'0','var(--accent)',1.6);
-      s += gDot(152,86,2.8,'var(--accent)') + gLbl(102,28,'D') + gLbl(46,148,'A') + gLbl(202,148,'B') + gLbl(256,30,'C') + gLbl(152,74,'O','middle','var(--accent-ink)') + gLbl(172,88,ang,'start','var(--accent)',10);
+      var s = gAreaBlink([[106,36],[54,136],[198,136],[250,36]],'anim-blink-area-alt') + gPoly([[106,36],[54,136],[198,136],[250,36]]) + gLine(54,136,250,36,'0','var(--accent)',1.6) + gLine(106,36,198,136,'0','var(--accent)',1.6);
+      s += gDot(152,86,2.8,'var(--accent)') + gDot(152,86,4.2,'#EF4444','practice-only anim-pulse-dot') + gLbl(102,28,'D') + gLbl(46,148,'A') + gLbl(202,148,'B') + gLbl(256,30,'C') + gLbl(152,74,'O','middle','var(--accent-ink)') + gLbl(172,88,ang,'start','var(--accent)',10);
       return svgBox(295,165,310,s);
     }
     case 'ch7-cq23': {
-      var s = gPoly([[95,46],[52,138],[228,138],[172,46]]) + gLine(95,46,118,138,'4 3','var(--accent)',1.4);
+      var s = gAreaBlink([[95,46],[52,138],[228,138],[172,46]],'anim-blink-area-alt') + gPoly([[95,46],[52,138],[228,138],[172,46]]) + gLine(95,46,118,138,'4 3','var(--accent)',1.4);
+      s += gSectorFill(52,138,20,-65,0) + gSectorFill(228,138,20,180,238);
       s += gLbl(89,37,'D') + gLbl(174,37,'C') + gLbl(44,149,'A') + gLbl(118,152,'E') + gLbl(234,149,'B');
       s += gLbl(133,38,'a=5','middle','var(--accent-ink)',10) + gLbl(158,154,'b=7','middle','var(--accent-ink)',10) + gLbl(72,130,'70°','start','var(--accent)',10) + gLbl(196,130,'60°','end','var(--accent)',10);
       return svgBox(275,166,295,s);
     }
     case 'ch7-cq24': {
       var s = '<circle cx="115" cy="88" r="52" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gDot(115,88,2.8) + gDot(167,88,2.8,'var(--accent)') + gLine(115,88,220,88,'4 3','var(--text-secondary)',1.5) + gLine(167,20,167,156,'0','var(--accent)',2.0);
+      s += gDot(115,88,2.8) + gDot(167,88,2.8,'var(--accent)') + gDot(167,88,4.2,'#EF4444','practice-only anim-pulse-dot') + gLine(115,88,220,88,'4 3','var(--text-secondary)',1.5) + gLine(167,20,167,156,'0','var(--accent)',2.0) + gLineBlink(167,20,167,156,2.6);
       s += gRight(167,88,167,20,220,88,9) + gCompass(167,56,28,-90,30);
       s += gLbl(106,84,'O','end') + gLbl(176,81,'P','start','var(--accent-ink)') + gLbl(225,88,'Q','start') + gLbl(174,24,'A','start','var(--accent)') + gLbl(174,155,'B','start','var(--accent)');
       return svgBox(270,170,290,s);
     }
     case 'ch7-mcq9': {
-      return svgRightTri({ax:80,ay:28,bx:80,by:136,cx:200,cy:136,lblA:'C',lblB:'A',lblC:'B'});
+      return svgRightTri({ax:80,ay:28,bx:80,by:136,cx:200,cy:136,lblA:'C',lblB:'A',lblC:'B',blinkArea:true});
     }
     case 'ch7-mcq11': {
-      var s = gPoly([[52,44],[118,128],[236,128]]) + gArc(118,128,18,-132,0,'var(--accent)',1.4);
+      var s = gSectorFill(118,128,22,-132,0) + gPoly([[52,44],[118,128],[236,128]]) + gArc(118,128,18,-132,0,'var(--accent)',1.4);
       s += gLbl(45,42,'A','end') + gLbl(118,144,'B') + gLbl(242,132,'C','start');
       return svgBox(280,158,280,s);
     }
     case 'ch7-mcq27': {
-      var s = gPoly([[95,38],[56,132],[175,132],[214,38]]) + gLine(175,132,250,132);
+      var s = gSectorFill(95,38,20,0,115) + gSectorFill(175,132,18,-65,0) + gPoly([[95,38],[56,132],[175,132],[214,38]]) + gLine(175,132,250,132);
       s += gArc(95,38,20,0,115,'var(--accent)',1.3) + gArc(175,132,18,-65,0,'var(--accent)',1.3);
       s += gLbl(90,29,'D') + gLbl(218,30,'C') + gLbl(48,145,'A') + gLbl(175,146,'B') + gLbl(254,145,'E');
       s += gLbl(105,68,'3x+8','start','var(--accent-ink)',10) + gLbl(196,122,'2x+7','start','var(--accent-ink)',10);
       return svgBox(280,160,295,s);
     }
     case 'ch7-mcq28': {
-      var s = gPoly([[96,38],[56,132],[184,132],[224,38]]) + gLine(56,132,224,38,'0','var(--text-primary)',1.4) + gLine(96,38,184,132,'0','var(--text-primary)',1.4);
-      s += gTick(96,38,224,38,1) + gTick(56,132,184,132,1);
+      var s = gAreaBlink([[96,38],[56,132],[184,132],[224,38]],'anim-blink-area-alt') + gPoly([[96,38],[56,132],[184,132],[224,38]]) + gLine(56,132,224,38,'0','var(--text-primary)',1.4) + gLine(96,38,184,132,'0','var(--text-primary)',1.4);
+      s += gLineBlink(96,38,184,132,2.2) + gTick(96,38,224,38,1) + gTick(56,132,184,132,1);
       s += gLbl(90,29,'D') + gLbl(230,30,'C') + gLbl(48,145,'A') + gLbl(188,146,'B');
       return svgBox(280,160,290,s);
     }
@@ -777,6 +841,7 @@ function renderDiagram(id){
     case 'ch8-sq3': case 'ch8-cq7': case 'ch8-mcq17': {
       var dL=id==='ch8-mcq17'?'B':'A', dR=id==='ch8-mcq17'?'C':'B', tL=id==='ch8-mcq17'?'A':'C';
       var s = '<circle cx="135" cy="86" r="58" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gAreaBlink([[77,86],[193,86],[120,30]],'anim-blink-area-alt') + gSectorFill(120,30,18,38,128);
       s += gLine(77,86,193,86) + gLine(77,86,120,30) + gLine(193,86,120,30) + gDot(135,86,2.5);
       s += gRight(120,30,77,86,193,86,9);
       s += gLbl(66,90,dL,'end') + gLbl(203,90,dR,'start') + gLbl(118,22,tL) + gLbl(135,101,'O');
@@ -785,19 +850,20 @@ function renderDiagram(id){
     }
     case 'ch8-sq5': {
       var s = '<circle cx="135" cy="85" r="58" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gPoly([[88,51],[88,119],[182,119],[182,51]]) + gLine(88,119,182,51,'0','var(--accent)',1.6) + gDot(135,85,2.6);
+      s += gPoly([[88,51],[88,119],[182,119],[182,51]]) + gLine(88,119,182,51,'0','var(--accent)',1.6) + gLineBlink(88,51,182,51,2.5) + gDot(135,85,2.6);
       s += gLbl(78,48,'A','end') + gLbl(78,125,'B','end') + gLbl(190,125,'C','start') + gLbl(190,48,'D','start') + gLbl(135,101,'O');
       return svgBox(270,165,280,s);
     }
     case 'ch8-sq6': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(87,114,183,114) + gLine(135,85,135,114,'0','var(--accent)',1.6) + gLine(135,85,183,114) + gLine(135,85,175,45);
+      s += gSectorFill(135,85,22,-45,31) + gLine(87,114,183,114) + gLine(135,85,135,114,'0','var(--accent)',1.6) + gLine(135,85,183,114) + gLine(135,85,175,45);
       s += gRight(135,114,135,85,183,114,8) + gDot(135,85,2.5);
       s += gLbl(77,118,'A','end') + gLbl(192,118,'B','start') + gLbl(135,129,'M') + gLbl(132,76,'O','end') + gLbl(182,42,'C','start') + gLbl(161,110,'30°','end','var(--accent)',10);
       return svgBox(270,165,280,s);
     }
     case 'ch8-sq7': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,85,20,24,204,'anim-blink-area-alt') + gSectorFill(186,108,20,-90,-156);
       s += gLine(84,62,84,108) + gLine(186,62,186,108) + gLine(135,85,84,62) + gLine(135,85,186,108) + gLine(84,62,186,62,'4 3','var(--text-secondary)',1.3) + gLine(186,62,186,108);
       s += gTick(84,62,84,108,1) + gTick(186,62,186,108,1) + gDot(135,85,2.5);
       s += gLbl(76,60,'P','end') + gLbl(76,114,'Q','end') + gLbl(194,114,'S','start') + gLbl(194,60,'R','start') + gLbl(135,75,'O') + gLbl(138,104,'120°','start','var(--accent)',10);
@@ -805,42 +871,45 @@ function renderDiagram(id){
     }
     case 'ch8-sq8': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(79,85,191,85) + gLine(92,120,178,120) + gLine(135,85,92,120,'4 2','var(--accent)',1.4) + gLine(135,85,178,120,'4 2','var(--accent)',1.4) + gDot(135,85,2.5);
+      s += gLine(79,85,191,85) + gLineBlink(79,85,191,85,2.6) + gLine(92,120,178,120) + gLine(135,85,92,120,'4 2','var(--accent)',1.4) + gLine(135,85,178,120,'4 2','var(--accent)',1.4) + gDot(135,85,2.5);
       s += gLbl(68,89,'A','end') + gLbl(199,89,'B','start') + gLbl(84,132,'C','end') + gLbl(184,132,'D','start') + gLbl(135,74,'O');
       return svgBox(270,165,280,s);
     }
     case 'ch8-sq9': case 'ch8-sq10': {
       var m = id==='ch8-sq9'?'M':'E';
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(86,113,184,113) + gLine(135,85,135,113,'0','var(--accent)',1.6) + gLine(135,85,86,113) + gRight(135,113,135,85,184,113,8) + gDot(135,85,2.5);
+      s += gAreaBlink([[135,85],[135,113],[86,113]],'anim-blink-area-alt') + gLine(86,113,184,113) + gLine(135,85,135,113,'0','var(--accent)',1.6) + gLine(135,85,86,113) + gLineBlink(135,85,86,113,2.3) + gRight(135,113,135,85,184,113,8) + gDot(135,85,2.5);
       s += gLbl(76,118,'P','end') + gLbl(192,118,'Q','start') + gLbl(135,129,m) + gLbl(135,74,'O');
       return svgBox(270,165,280,s);
     }
     case 'ch8-sq16': case 'ch8-sq17': {
       var c = id==='ch8-sq16'?'P':'O', p2 = id==='ch8-sq16'?'D':'Z', rad = id==='ch8-sq16'?'4.5 cm':'3 সে.মি.';
-      var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>' + gLine(135,85,191,85,'0','var(--accent)',1.8) + gDot(135,85,2.8);
+      var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += '<circle cx="135" cy="85" r="56" fill="none" stroke="#F59E0B" stroke-width="2.6" class="practice-only anim-trace"/>';
+      s += gLine(135,85,191,85,'0','var(--accent)',1.8) + gLineBlink(135,85,191,85,2.4) + gDot(135,85,2.8);
       s += gLbl(128,82,c,'end') + gLbl(198,89,p2,'start') + gLbl(163,78,rad,'middle','var(--accent-ink)',10.5);
       if(id==='ch8-sq17') s += gLbl(84,48,'X') + gLbl(82,126,'Y');
       return svgBox(270,162,280,s);
     }
     case 'ch8-cq3': case 'ch8-cq19': {
       var s = '<circle cx="145" cy="85" r="50" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(52,85,126,39) + gLine(52,85,126,131) + gLine(52,85,195,85,'4 2','var(--text-secondary)',1.4);
+      s += gLine(52,85,126,39) + gLine(52,85,126,131) + gLine(52,85,195,85,'4 2','var(--text-secondary)',1.4) + gLineBlink(52,85,145,85,2.3);
       s += gLine(145,85,126,39) + gLine(145,85,126,131) + gLine(126,39,126,131,'0','var(--accent)',1.4);
       if(id==='ch8-cq3') s += gLine(126,39,195,85,'0','var(--accent)',1.5);
-      s += gDot(145,85,2.5);
+      s += gDot(145,85,2.5) + gDot(126,39,3,'#EF4444','practice-only anim-pulse-dot') + gDot(126,131,3,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(44,89,'R','end') + gLbl(125,30,'P') + gLbl(125,146,'Q') + gLbl(149,77,'O','start') + gLbl(202,89,'S','start');
       return svgBox(265,165,280,s);
     }
     case 'ch8-cq6': case 'ch8-cq20': {
       var s = '<circle cx="145" cy="85" r="50" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(52,85,126,39) + gLine(52,85,126,131) + gLine(52,85,195,85) + gLine(126,39,126,131,'0','var(--accent)',1.5);
+      s += gLine(52,85,126,39) + gLine(52,85,126,131) + gLine(52,85,195,85) + gLine(126,39,126,131,'0','var(--accent)',1.5) + gLineBlink(52,85,145,85,2.2);
       if(id==='ch8-cq6') s += gLine(126,39,195,85,'0','var(--accent)',1.4) + gLine(126,131,195,85,'0','var(--accent)',1.4) + gLbl(102,80,'T','end') + gLbl(203,89,'K','start');
       s += gDot(145,85,2.5) + gLbl(44,89,'N','end') + gLbl(125,30,'M') + gLbl(125,146,'S') + gLbl(149,77,'O','start');
       return svgBox(265,165,280,s);
     }
     case 'ch8-cq10': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,85,20,-32,148,'anim-blink-area-alt') + gSectorFill(135,29,22,60,118);
       s += gLine(135,29,88,116) + gLine(135,29,172,50) + gLine(135,85,88,116,'0','var(--accent)',1.5) + gLine(135,85,172,50,'0','var(--accent)',1.5) + gLine(135,29,135,141,'4 3','var(--text-secondary)',1.3) + gDot(135,85,2.5);
       s += gLbl(135,20,'X') + gLbl(78,122,'Y','end') + gLbl(180,48,'Z','start') + gLbl(142,88,'O','start') + gLbl(135,156,'W');
       return svgBox(270,170,280,s);
@@ -852,7 +921,9 @@ function renderDiagram(id){
       var pL=isMcq?'E':'A', pR=isMcq?'F':'B';
       var rX = id==='ch8-cq15'?180:176, rY1 = id==='ch8-cq15'?58:44, rY2 = id==='ch8-cq15'?112:126;
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      if(isMcq) s += gAreaBlink([[135,85],[94,85],[94,44]],'anim-blink-area-alt');
       s += gLine(94,44,94,126) + gLine(rX,rY1,rX,rY2) + gLine(135,85,94,85) + gLine(135,85,rX,85);
+      s += gLineBlink(135,85,94,85,2) + gLineBlink(135,85,rX,85,2);
       if(isMcq) s += gLine(135,85,94,44,'0','var(--accent)',1.4) + gLine(135,85,94,126,'0','var(--accent)',1.4) + gLine(135,85,rX,rY1,'0','var(--accent)',1.4);
       s += gRight(94,85,94,44,135,85,7) + gRight(rX,85,rX,rY1,135,85,7) + gDot(135,85,2.5);
       s += gLbl(90,37,lT,'end') + gLbl(90,138,lB,'end') + gLbl(rX+6,rY1-4,rT,'start') + gLbl(rX+6,rY2+10,rB,'start');
@@ -863,25 +934,28 @@ function renderDiagram(id){
     }
     case 'ch8-cq16': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(88,54,116,138) + gLine(88,54,186,66) + gLine(135,85,102,96,'0','var(--accent)',1.5) + gLine(135,85,137,60,'0','var(--accent)',1.5) + gDot(135,85,2.5);
+      s += gLine(88,54,116,138) + gLine(88,54,186,66) + gLine(135,85,102,96,'0','var(--accent)',1.5) + gLine(135,85,137,60,'0','var(--accent)',1.5) + gLineBlink(135,85,102,96,2.1) + gLineBlink(135,85,137,60,2.1) + gDot(135,85,2.5);
       s += gLbl(80,50,'X','end') + gLbl(116,152,'Y') + gLbl(194,65,'Z','start') + gLbl(90,101,'E','end') + gLbl(141,53,'F') + gLbl(142,90,'O','start');
       return svgBox(270,165,280,s);
     }
     case 'ch8-mcq1': {
       var s = '<circle cx="135" cy="86" r="58" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      var a=[128,28], e=[175,44], b=[78,94], d=[192,94], c=[135,144];
+      var a=[128,28], e=[175,44], b=[78,94], d=[192,94];
+      s += gSectorFill(a[0],a[1],20,45,127) + gSectorFill(e[0],e[1],20,70,152);
       s += gLine(a[0],a[1],b[0],b[1]) + gLine(a[0],a[1],d[0],d[1]) + gLine(e[0],e[1],b[0],b[1]) + gLine(e[0],e[1],d[0],d[1]) + gDot(135,86,2.5);
       s += gLbl(126,20,'A') + gLbl(182,40,'E','start') + gLbl(68,97,'B','end') + gLbl(200,97,'D','start') + gLbl(135,157,'C') + gLbl(135,77,'O');
       return svgBox(270,170,270,s);
     }
     case 'ch8-mcq2': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(176,46,22,112,145) + gSectorFill(135,85,20,90,154,'anim-blink-area-alt');
       s += gLine(135,85,84,110) + gLine(135,85,135,141) + gLine(176,46,84,110) + gLine(176,46,135,141) + gDot(135,85,2.5);
       s += gLbl(75,115,'A','end') + gLbl(135,154,'B') + gLbl(184,43,'C','start') + gLbl(129,78,'O','end') + gLbl(118,116,'80°','middle','var(--accent)',10);
       return svgBox(270,166,270,s);
     }
     case 'ch8-mcq3': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,85,18,90,180) + gSectorFill(135,29,22,90,135,'anim-blink-area-alt');
       s += gLine(135,29,79,85) + gLine(135,29,135,141) + gLine(135,85,79,85) + gDot(135,85,2.5);
       s += gLbl(135,20,'M') + gLbl(70,88,'N','end') + gLbl(135,154,'P') + gLbl(143,88,'O','start') + gLbl(122,56,'40°','middle','var(--accent)',10);
       return svgBox(270,166,270,s);
@@ -889,36 +963,42 @@ function renderDiagram(id){
     case 'ch8-mcq4': case 'ch8-mcq5': {
       var t1 = id==='ch8-mcq4'?'x+10':'2x+10', t2 = id==='ch8-mcq4'?'x+40':'x+110';
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,29,22,62,118) + gSectorFill(135,85,20,38,142,'anim-blink-area-alt');
       s += gLine(135,29,88,120) + gLine(135,29,182,120) + gLine(135,85,88,120) + gLine(135,85,182,120) + gDot(135,85,2.5);
       s += gLbl(135,20,'A') + gLbl(78,128,'B','end') + gLbl(190,128,'C','start') + gLbl(135,76,'O') + gLbl(135,58,t1,'middle','var(--accent)',9.5) + gLbl(135,116,t2,'middle','var(--accent)',9.5);
       return svgBox(270,160,270,s);
     }
     case 'ch8-mcq6': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,85,20,28,180) + gSectorFill(135,29,22,58,135,'anim-blink-area-alt');
       s += gLine(135,29,79,85) + gLine(135,29,184,112) + gLine(135,85,79,85) + gLine(135,85,184,112) + gLine(79,85,184,112) + gDot(135,85,2.5);
       s += gLbl(135,20,'E') + gLbl(70,88,'A','end') + gLbl(192,118,'C','start') + gLbl(135,75,'O') + gLbl(135,54,'50°','middle','var(--accent)',10) + gLbl(135,154,'B');
       return svgBox(270,166,270,s);
     }
     case 'ch8-mcq7': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,85,20,28,90) + gSectorFill(135,29,22,58,90,'anim-blink-area-alt');
       s += gLine(135,29,135,141) + gLine(135,29,184,112) + gLine(135,85,184,112) + gLine(79,85,135,85) + gDot(135,85,2.5);
       s += gLbl(135,20,'C') + gLbl(135,154,'D') + gLbl(192,118,'E','start') + gLbl(70,88,'F','end') + gLbl(128,77,'O','end');
       return svgBox(270,166,270,s);
     }
     case 'ch8-mcq8': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(104,38,20,48,96) + gSectorFill(166,38,20,84,132);
       s += gLine(104,38,94,124) + gLine(104,38,176,124) + gLine(166,38,94,124) + gLine(166,38,176,124) + gLine(135,85,94,124) + gLine(135,85,176,124) + gDot(135,85,2.5);
       s += gLbl(98,30,'P') + gLbl(172,30,'S') + gLbl(84,132,'Q','end') + gLbl(184,132,'R','start') + gLbl(142,84,'O','start') + gLbl(135,118,'90°','middle','var(--accent)',10);
       return svgBox(270,162,270,s);
     }
     case 'ch8-mcq9': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,85,20,180,360) + gSectorFill(135,141,20,-135,-45,'anim-blink-area-alt');
       s += gLine(135,29,79,85) + gLine(135,29,191,85) + gLine(135,85,79,85) + gLine(135,85,191,85) + gLine(135,141,79,85) + gLine(135,141,191,85) + gDot(135,85,2.5);
       s += gLbl(135,20,'A') + gLbl(70,88,'B','end') + gLbl(200,88,'D','start') + gLbl(135,154,'C') + gLbl(135,76,'O') + gLbl(135,54,'95°','middle','var(--accent)',10);
       return svgBox(270,166,270,s);
     }
     case 'ch8-mcq10': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,85,18,90,121) + gSectorFill(135,85,18,59,121,'anim-blink-area-alt');
       s += gLine(135,29,106,133) + gLine(135,29,164,133) + gLine(135,29,135,85) + gLine(135,85,106,133) + gLine(135,85,164,133) + gDot(135,85,2.5);
       s += gTick(135,29,106,133,2) + gTick(135,29,164,133,2);
       s += gLbl(135,20,'P') + gLbl(98,144,'M','end') + gLbl(172,144,'N','start') + gLbl(142,84,'O','start') + gLbl(135,118,'60°','middle','var(--accent)',10);
@@ -926,64 +1006,68 @@ function renderDiagram(id){
     }
     case 'ch8-mcq11': case 'ch8-mcq13': case 'ch8-mcq15': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(135,29,104,132) + gLine(135,29,166,132) + gLbl(135,20,'C') + gLbl(96,144,'A','end') + gLbl(174,144,'B','start');
+      s += gSectorFill(135,29,22,72,108) + gLine(135,29,104,132) + gLine(135,29,166,132) + gLbl(135,20,'C') + gLbl(96,144,'A','end') + gLbl(174,144,'B','start');
       return svgBox(270,162,260,s);
     }
     case 'ch8-mcq12': case 'ch8-mcq16': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(79,85,135,141) + gLine(191,85,135,141) + gLbl(70,88,'A','end') + gLbl(200,88,'B','start') + gLbl(135,155,'C');
+      s += gSectorFill(135,141,22,-135,-45) + gLine(79,85,135,141) + gLine(191,85,135,141) + gLbl(70,88,'A','end') + gLbl(200,88,'B','start') + gLbl(135,155,'C');
       return svgBox(270,166,260,s);
     }
     case 'ch8-mcq14': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(120,31,18,37,127) + gSectorFill(79,85,20,-53,0,'anim-blink-area-alt');
       s += gLine(79,85,191,85) + gLine(79,85,120,31) + gLine(191,85,120,31) + gDot(135,85,2.5);
       s += gLbl(70,88,'P','end') + gLbl(200,88,'Q','start') + gLbl(120,22,'R') + gLbl(135,100,'O') + gLbl(97,79,'x°','start','var(--accent)',9.5) + gLbl(168,79,'5x°','end','var(--accent)',9.5);
       return svgBox(270,155,270,s);
     }
     case 'ch8-mcq19': {
       var s = '<circle cx="122" cy="85" r="54" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gPoly([[84,46],[78,118],[156,128],[162,56]]) + gLine(156,128,224,92) + gLine(162,56,224,92);
+      s += gSectorFill(156,128,18,-172,-30) + gPoly([[84,46],[78,118],[156,128],[162,56]]) + gLine(156,128,224,92) + gLine(162,56,224,92);
       s += gLbl(80,38,'D') + gLbl(74,132,'A') + gLbl(156,142,'B') + gLbl(165,48,'C') + gLbl(232,94,'E','start');
       s += gLbl(92,110,'96°','start','var(--accent)',9.5) + gLbl(196,94,'20°','end','var(--accent)',9.5);
       return svgBox(265,160,280,s);
     }
     case 'ch8-mcq20': case 'ch8-mcq21': case 'ch8-mcq27': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gPoly([[135,29],[79,85],[135,141],[191,85]]);
+      s += gAreaBlink([[135,29],[79,85],[135,141],[191,85]],'anim-blink-area-alt') + gPoly([[135,29],[79,85],[135,141],[191,85]]);
       if(id==='ch8-mcq21') s += gDot(135,85,2.5) + gLbl(135,76,'O') + gLbl(135,20,'A') + gLbl(70,88,'D','end') + gLbl(135,155,'C') + gLbl(200,88,'B','start');
-      else if(id==='ch8-mcq20') s += gLbl(135,20,'D') + gLbl(70,88,'A','end') + gLbl(135,155,'B') + gLbl(200,88,'C','start') + gLbl(135,124,'110°','middle','var(--accent)',9.5);
-      else s += gLbl(86,42,'D','end') + gLbl(184,42,'C','start') + gLbl(86,132,'A','end') + gLbl(184,132,'B','start') + gLbl(102,58,'110°','start','var(--accent)',9.5);
+      else if(id==='ch8-mcq20') s += gSectorFill(135,29,20,45,135) + gLbl(135,20,'D') + gLbl(70,88,'A','end') + gLbl(135,155,'B') + gLbl(200,88,'C','start') + gLbl(135,124,'110°','middle','var(--accent)',9.5);
+      else s += gSectorFill(135,141,20,-135,-45) + gLbl(86,42,'D','end') + gLbl(184,42,'C','start') + gLbl(86,132,'A','end') + gLbl(184,132,'B','start') + gLbl(102,58,'110°','start','var(--accent)',9.5);
       return svgBox(270,168,270,s);
     }
     case 'ch8-mcq23': {
       var s = '<circle cx="122" cy="85" r="54" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gPoly([[84,46],[78,118],[156,128],[162,56]]) + gLine(156,128,224,92) + gLine(162,56,224,92);
+      s += gSectorFill(162,56,18,28,96) + gPoly([[84,46],[78,118],[156,128],[162,56]]) + gLine(156,128,224,92) + gLine(162,56,224,92);
       s += gLbl(80,38,'A') + gLbl(74,132,'B') + gLbl(156,142,'C') + gLbl(165,48,'D') + gLbl(232,94,'E','start');
       s += gLbl(92,110,'94°','start','var(--accent)',9.5) + gLbl(196,94,'20°','end','var(--accent)',9.5);
       return svgBox(265,160,280,s);
     }
     case 'ch8-mcq24': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gPoly([[135,29],[79,85],[135,141],[191,85]]) + gLine(79,85,135,85) + gLine(191,85,135,85) + gDot(135,85,2.5);
+      s += gSectorFill(135,141,20,-135,-45) + gPoly([[135,29],[79,85],[135,141],[191,85]]) + gLine(79,85,135,85) + gLine(191,85,135,85) + gDot(135,85,2.5);
       s += gLbl(135,20,'P') + gLbl(70,88,'Q','end') + gLbl(135,155,'R') + gLbl(200,88,'S','start') + gLbl(135,76,'O') + gLbl(135,54,'3x','middle','var(--accent)',9.5) + gLbl(135,112,'2x+60°','middle','var(--accent)',9.5);
       return svgBox(270,168,270,s);
     }
     case 'ch8-mcq25': {
       var s = '<circle cx="125" cy="85" r="54" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gPoly([[87,47],[87,123],[163,123],[163,47]]) + gLine(163,47,214,47) + gArc(163,47,16,0,90,'var(--accent)',1.4);
+      s += gSectorFill(87,123,20,-90,0) + gPoly([[87,47],[87,123],[163,123],[163,47]]) + gLine(163,47,214,47) + gArc(163,47,16,0,90,'var(--accent)',1.4);
       s += gLbl(82,40,'A') + gLbl(82,136,'B') + gLbl(168,136,'C') + gLbl(163,38,'D') + gLbl(220,50,'E','start') + gLbl(186,66,'98°','start','var(--accent)',9.5);
       return svgBox(265,160,275,s);
     }
     case 'ch8-mcq26': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gPoly([[135,29],[79,85],[135,141],[191,85]]) + gLine(79,85,135,85) + gLine(191,85,135,85) + gDot(135,85,2.5);
+      s += gSectorFill(135,141,20,-135,-45) + gPoly([[135,29],[79,85],[135,141],[191,85]]) + gLine(79,85,135,85) + gLine(191,85,135,85) + gDot(135,85,2.5);
       s += gLbl(135,20,'P') + gLbl(70,88,'Q','end') + gLbl(135,155,'S') + gLbl(200,88,'R','start') + gLbl(135,76,'O') + gLbl(135,112,'80°','middle','var(--accent)',9.5);
       return svgBox(270,168,270,s);
     }
     case 'ch8-mcq28': case 'ch8-mcq29': case 'ch8-mcq38': case 'ch8-mcq41': {
       var s = '<circle cx="165" cy="85" r="50" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      if(id==='ch8-mcq28') s += gSectorFill(48,85,22,-26,26);
+      if(id==='ch8-mcq38') s += gSectorFill(165,85,20,115,245);
       s += gLine(48,85,144,39) + gLine(48,85,144,131) + gLine(165,85,144,39) + gLine(165,85,144,131) + gLine(48,85,165,85,'4 2','var(--text-secondary)',1.3);
-      if(id==='ch8-mcq41') s += gLine(144,39,144,131,'0','var(--accent)',1.4) + gLbl(136,80,'M','end');
+      if(id==='ch8-mcq29') s += gLineBlink(48,85,144,39,2.4);
+      if(id==='ch8-mcq41') s += gLine(144,39,144,131,'0','var(--accent)',1.4) + gLineBlink(48,85,144,39,2.2) + gLineBlink(48,85,144,131,2.2) + gLbl(136,80,'M','end');
       s += gDot(165,85,2.5) + gLbl(40,89,'P','end') + gLbl(144,30,'A') + gLbl(144,146,'B') + gLbl(172,88,'O','start');
       if(id==='ch8-mcq28') s += gLbl(140,80,'100°','end','var(--accent)',9.5);
       if(id==='ch8-mcq38') s += gLbl(84,82,'55°','start','var(--accent)',9.5);
@@ -991,80 +1075,84 @@ function renderDiagram(id){
     }
     case 'ch8-mcq30': {
       var s = '<circle cx="115" cy="85" r="46" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>' + '<circle cx="165" cy="85" r="46" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(55,39,225,39,'0','var(--accent)',1.6) + gLine(55,131,225,131,'0','var(--accent)',1.6) + gDot(115,85,2.2) + gDot(165,85,2.2);
+      s += gLine(55,39,225,39,'0','var(--accent)',1.6) + gLine(55,131,225,131,'0','var(--accent)',1.6) + gLineBlink(55,39,225,39,2.3) + gLineBlink(55,131,225,131,2.3) + gDot(115,85,2.2) + gDot(165,85,2.2);
       return svgBox(280,165,280,s);
     }
     case 'ch8-mcq31': {
       var s = '<circle cx="105" cy="96" r="28" fill="none" stroke="var(--text-primary)" stroke-width="1.7"/>';
       s += '<circle cx="171" cy="96" r="38" fill="none" stroke="var(--text-primary)" stroke-width="1.7"/>';
       s += '<circle cx="122" cy="40" r="30" fill="none" stroke="var(--text-primary)" stroke-width="1.7"/>';
-      s += gPoly([[105,96],[171,96],[122,40]],'none','var(--accent)',1.6) + gDot(105,96,2.2) + gDot(171,96,2.2) + gDot(122,40,2.2);
+      s += gAreaBlink([[105,96],[171,96],[122,40]],'anim-blink-area-alt') + gPoly([[105,96],[171,96],[122,40]],'none','var(--accent)',1.6) + gDot(105,96,2.2) + gDot(171,96,2.2) + gDot(122,40,2.2);
       return svgBox(275,150,280,s);
     }
     case 'ch8-mcq36': {
       var s = '<circle cx="85" cy="82" r="34" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>' + '<circle cx="195" cy="82" r="34" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
       s += gLine(45,48,235,48,'0','var(--accent)',1.4) + gLine(45,116,235,116,'0','var(--accent)',1.4) + gLine(55,38,225,126,'4 2','var(--accent)',1.3) + gLine(55,126,225,38,'4 2','var(--accent)',1.3);
-      s += gDot(85,82,2.2) + gDot(195,82,2.2);
+      s += gLineBlink(45,48,235,48,2) + gLineBlink(45,116,235,116,2) + gDot(85,82,2.2) + gDot(195,82,2.2);
       return svgBox(280,160,290,s);
     }
     case 'ch8-mcq39': {
       var s = '<circle cx="96" cy="85" r="44" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>' + '<circle cx="176" cy="85" r="36" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(50,39,220,49,'0','var(--accent)',1.5) + gLine(50,131,220,121,'0','var(--accent)',1.5) + gLine(140,25,140,145,'0','var(--accent)',1.5);
+      s += gLine(50,39,220,49,'0','var(--accent)',1.5) + gLine(50,131,220,121,'0','var(--accent)',1.5) + gLine(140,25,140,145,'0','var(--accent)',1.5) + gLineBlink(140,25,140,145,2.2);
       s += gDot(96,85,2.2) + gDot(176,85,2.2);
       return svgBox(270,165,280,s);
     }
     case 'ch8-mcq42': {
       var s = '<circle cx="120" cy="88" r="50" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(120,88,158,55,'0','var(--text-primary)',1.5) + gLine(120,14,196,98,'0','var(--accent)',1.8) + gDot(120,88,2.5) + gDot(158,55,2.6,'var(--accent)');
+      s += gLine(120,88,158,55,'0','var(--text-primary)',1.5) + gLine(120,14,196,98,'0','var(--accent)',1.8) + gLineBlink(120,14,196,98,2.4) + gDot(120,88,2.5) + gDot(158,55,2.6,'var(--accent)') + gDot(158,55,4.2,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(112,92,'O','end') + gLbl(165,50,'A','start');
       return svgBox(260,160,260,s);
     }
     case 'ch8-mcq48': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(88,113,182,113) + gLine(135,85,135,113) + gLine(135,85,88,113) + gLine(135,85,182,113);
+      s += gAreaBlink([[135,85],[88,113],[182,113]],'anim-blink-area-alt') + gLine(88,113,182,113) + gLine(135,85,135,113) + gLine(135,85,88,113) + gLine(135,85,182,113);
       s += gTick(135,85,88,113,1) + gTick(135,85,182,113,1) + gRight(135,113,135,85,182,113,8) + gDot(135,85,2.5);
       s += gLbl(135,20,'D') + gLbl(135,74,'O') + gLbl(78,118,'A','end') + gLbl(190,118,'B','start') + gLbl(135,129,'C');
       return svgBox(270,162,270,s);
     }
     case 'ch8-mcq49': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(81,102,189,68) + gDot(135,85,2.5) + gLbl(72,107,'A','end') + gLbl(196,68,'B','start') + gLbl(132,75,'O');
+      s += gLine(81,102,189,68) + gLineBlink(81,102,189,68,2.6) + gDot(135,85,2.5) + gLbl(72,107,'A','end') + gLbl(196,68,'B','start') + gLbl(132,75,'O');
       return svgBox(270,160,260,s);
     }
     case 'ch8-mcq50': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(92,120,178,120) + gLine(135,85,135,120) + gLine(135,85,92,120) + gRight(135,120,135,85,178,120,8) + gDot(135,85,2.5);
+      s += gAreaBlink([[135,85],[92,120],[135,120]],'anim-blink-area-alt') + gLine(92,120,178,120) + gLineBlink(92,120,178,120,2.4) + gLine(135,85,135,120) + gLine(135,85,92,120) + gRight(135,120,135,85,178,120,8) + gDot(135,85,2.5);
       s += gLbl(135,74,'O') + gLbl(84,132,'A','end') + gLbl(186,132,'B','start') + gLbl(110,98,'3','end','var(--accent)',10) + gLbl(143,106,'2','start','var(--accent)',10);
       return svgBox(270,162,260,s);
     }
     case 'ch8-mcq52': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(84,108,186,62) + gLine(84,108,186,108) + gLine(186,108,186,62) + gLine(135,85,135,108) + gLine(135,85,186,108) + gRight(135,108,135,85,186,108,7) + gDot(135,85,2.5);
+      s += gAreaBlink([[135,85],[135,108],[186,108]]) + gLine(84,108,186,62) + gLine(84,108,186,108) + gLine(186,108,186,62) + gLine(135,85,135,108) + gLine(135,85,186,108) + gRight(135,108,135,85,186,108,7) + gDot(135,85,2.5);
       s += gLbl(76,113,'G','end') + gLbl(194,60,'E','start') + gLbl(194,113,'F','start') + gLbl(135,122,'D') + gLbl(131,76,'O','end');
       return svgBox(270,160,270,s);
     }
     case 'ch8-mcq53': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(84,108,176,46) + gLine(84,108,186,108) + gLine(186,108,176,46) + gLine(135,85,135,108) + gLine(135,85,186,108) + gRight(135,108,135,85,186,108,7) + gDot(135,85,2.5);
+      s += gAreaBlink([[135,85],[135,108],[186,108]],'anim-blink-area-alt') + gLine(84,108,176,46) + gLine(84,108,186,108) + gLine(186,108,176,46) + gLine(135,85,135,108) + gLineBlink(135,85,135,108,2.6) + gLine(135,85,186,108) + gRight(135,108,135,85,186,108,7) + gDot(135,85,2.5);
       s += gLbl(75,113,'P','end') + gLbl(183,42,'R','start') + gLbl(194,113,'Q','start') + gLbl(135,122,'S') + gLbl(128,74,'O','end');
       return svgBox(270,160,270,s);
     }
     case 'ch8-mcq56': {
       var s = '<circle cx="135" cy="85" r="56" fill="url(#pat_ann)" stroke="var(--text-primary)" stroke-width="1.8"/>';
       s += '<circle cx="135" cy="85" r="37" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      // Practice-only: blink concentric ring (annulus) whose area is asked!
+      s += '<path d="M 135 29 A 56 56 0 1 0 135 141 A 56 56 0 1 0 135 29 Z M 135 48 A 37 37 0 1 1 135 122 A 37 37 0 1 1 135 48 Z" fill-rule="evenodd" class="practice-only anim-blink-area"/>';
       s += gLine(135,85,163,60,'0','var(--accent)',1.5) + gLine(135,85,95,124,'0','var(--accent)',1.5) + gDot(135,85,2.5);
       s += gLbl(129,82,'O','end') + gLbl(152,67,'2','end','var(--accent)',9.5) + gLbl(112,115,'3','end','var(--accent)',9.5);
       return svgBox(270,160,260,s,hatchDef('ann'));
     }
     case 'ch8-mcq59': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      s += gSectorFill(135,85,18,0,90) + gSectorFill(135,85,18,90,180,'anim-blink-area-alt');
       s += gPoly([[135,29],[79,85],[135,141],[191,85]]) + gLine(135,29,135,141) + gLine(135,85,79,85) + gLine(135,85,191,85) + gDot(135,85,2.5);
       s += gLbl(135,20,'A') + gLbl(70,88,'B','end') + gLbl(135,155,'C') + gLbl(200,88,'D','start') + gLbl(142,78,'O','start') + gLbl(142,108,'E','start');
       return svgBox(270,168,270,s);
     }
     case 'ch8-mcq60': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(135,29,135,141) + gLine(135,29,191,85) + gLine(135,141,191,85) + gDot(135,85,2.5);
+      s += '<circle cx="135" cy="85" r="56" class="practice-only anim-blink-area"/>';
+      s += gLine(135,29,135,141) + gLineBlink(135,29,135,141,2.4) + gLine(135,29,191,85) + gLine(135,141,191,85) + gDot(135,85,2.5);
       s += gLbl(135,20,'A') + gLbl(135,155,'B') + gLbl(200,88,'C','start') + gLbl(127,88,'O','end') + gLbl(128,58,'5 cm','end','var(--accent)',9.5);
       return svgBox(270,168,260,s);
     }
@@ -1073,30 +1161,30 @@ function renderDiagram(id){
     case 'ch9-cq10': return svgRightTri({lblA:'P',lblB:'Q',lblC:'R',sideBase:'√3',sideHyp:'2',angC:'α+2β',angA:'3α−2β'});
     case 'ch9-mcq33': return svgRightTri({sideBase:'√3',sideHyp:'2',angC:'θ'});
     case 'ch9-mcq34': return svgRightTri({lblA:'P',lblB:'Q',lblC:'R',sideLeft:'√3',sideBase:'1',angC:'θ'});
-    case 'ch9-mcq35': return svgRightTri({ax:82,ay:28,bx:82,by:142,cx:226,cy:142,lblA:'C',lblB:'A',lblC:'B',sideLeft:'4',sideBase:'3'});
-    case 'ch9-mcq36': return svgRightTri({lblA:'M',lblB:'N',lblC:'P',sideLeft:'1',sideBase:'√3'});
+    case 'ch9-mcq35': return svgRightTri({ax:82,ay:28,bx:82,by:142,cx:226,cy:142,lblA:'C',lblB:'A',lblC:'B',sideLeft:'4',sideBase:'3',angC:'B'});
+    case 'ch9-mcq36': return svgRightTri({lblA:'M',lblB:'N',lblC:'P',sideLeft:'1',sideBase:'√3',angC:'P'});
     case 'ch9-mcq37': return svgRightTri({lblA:'B',lblB:'A',lblC:'C',sideBase:'1',sideHyp:'2',angC:'y'});
-    case 'ch9-mcq38': return svgRightTri({lblA:'P',lblB:'Q',lblC:'R',sideLeft:'√3',sideHyp:'2'});
+    case 'ch9-mcq38': return svgRightTri({lblA:'P',lblB:'Q',lblC:'R',sideLeft:'√3',sideHyp:'2',angC:'R',angA:'P'});
     case 'ch9-mcq39': return svgRightTri({sideLeft:'√3',sideBase:'1',sideHyp:'2',angC:'y',angA:'x'});
     case 'ch9-mcq40': case 'ch9-mcq41': return svgRightTri({sideLeft:'1',sideBase:'√3',sideHyp:'2',angC:'θ₁',angA:'θ₂'});
 
     // ===== CHAPTER 10 (22) =====
     case 'ch10-sq1': case 'ch10-cq7': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideLeft:'5 মি.',sideBase:'5√3 মি.',angC:'θ'});
     case 'ch10-sq2': {
-      var s = gLine(45,142,245,142) + gLine(92,142,92,26,'4 3','var(--text-secondary)',1.4) + gPoly([[92,72],[92,142],[204,142]],'none','var(--text-primary)',1.9);
-      s += gRight(92,142,92,72,204,142,9) + gArc(92,72,22,58,90,'var(--accent)',1.4);
+      var s = gSectorFill(92,72,22,58,90) + gLine(45,142,245,142) + gLine(92,142,92,26,'4 3','var(--text-secondary)',1.4) + gPoly([[92,72],[92,142],[204,142]],'none','var(--text-primary)',1.9);
+      s += gLineBlink(92,72,204,142,2.4) + gRight(92,142,92,72,204,142,9) + gArc(92,72,22,58,90,'var(--accent)',1.4);
       s += gLbl(92,18,'B') + gLbl(83,72,'O','end') + gLbl(92,155,'A') + gLbl(210,154,'C') + gLbl(104,106,'30°','start','var(--accent)',10.5) + gLbl(148,156,'20 মি.','middle','var(--accent-ink)',10.5);
       return svgBox(275,168,295,s);
     }
     case 'ch10-cq1': {
-      var s = gLine(45,142,245,142) + gLine(92,142,92,26,'4 3','var(--text-secondary)',1.4) + gPoly([[92,72],[92,142],[204,142]],'none','var(--text-primary)',1.9);
-      s += gRight(92,142,92,72,204,142,9) + gArc(204,142,24,180,212,'var(--accent)',1.4);
+      var s = gSectorFill(204,142,24,180,212) + gLine(45,142,245,142) + gLine(92,142,92,26,'4 3','var(--text-secondary)',1.4) + gPoly([[92,72],[92,142],[204,142]],'none','var(--text-primary)',1.9);
+      s += gLineBlink(92,72,92,142,2.2) + gLineBlink(92,72,204,142,2.2) + gRight(92,142,92,72,204,142,9) + gArc(204,142,24,180,212,'var(--accent)',1.4);
       s += gLbl(92,18,'B') + gLbl(83,72,'O','end') + gLbl(92,155,'A') + gLbl(210,154,'C') + gLbl(164,132,'30°','end','var(--accent)',10) + gLbl(148,156,'10√3 মি.','middle','var(--accent-ink)',10.5);
       return svgBox(275,168,295,s);
     }
     case 'ch10-sq3': case 'ch10-cq4': {
       var l1=id==='ch10-sq3'?'A':'P', l2=id==='ch10-sq3'?'B':'Q', t=id==='ch10-sq3'?'O':'A', c1=id==='ch10-sq3'?'45°':'60°', c2=id==='ch10-sq3'?'60°':'45°';
-      var s = gLine(40,140,255,140) + gLine(72,42,218,42,'4 3','var(--text-secondary)',1.3) + gPoly([[145,42],[56,140],[238,140]]) + gLine(145,42,145,140,'3 2','var(--accent)',1.4);
+      var s = gSectorFill(145,42,22,132,180) + gSectorFill(145,42,22,0,46,'anim-blink-area-alt') + gLine(40,140,255,140) + gLine(72,42,218,42,'4 3','var(--text-secondary)',1.3) + gPoly([[145,42],[56,140],[238,140]]) + gLine(145,42,145,140,'3 2','var(--accent)',1.4) + gLineBlink(145,42,145,140,2.2);
       s += gRight(145,140,145,42,238,140,8) + gLbl(145,33,t) + gLbl(52,154,l1) + gLbl(242,154,l2) + gLbl(145,154,'F');
       s += gLbl(106,56,c1,'end','var(--accent)',10) + gLbl(182,56,c2,'start','var(--accent)',10);
       if(id==='ch10-cq4') s += gLbl(152,98,'h','start','var(--accent-ink)',10.5);
@@ -1107,58 +1195,56 @@ function renderDiagram(id){
       return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideLeft:ht,sideBase:base,angC:id==='ch10-sq4'?'θ':'?'});
     }
     case 'ch10-cq2': {
-      var s = gPoly([[84,26],[84,142],[214,142]]) + gLine(84,84,214,142,'0','var(--accent)',1.6) + gRight(84,142,84,26,214,142,9);
+      var s = gSectorFill(214,142,22,180,204) + gPoly([[84,26],[84,142],[214,142]]) + gLine(84,84,214,142,'0','var(--accent)',1.6) + gLineBlink(84,26,84,142,2.4) + gRight(84,142,84,26,214,142,9);
       s += gTick(84,26,84,84,1) + gTick(84,84,214,142,1);
       s += gLbl(84,18,'P') + gLbl(75,86,'S','end') + gLbl(84,155,'Q') + gLbl(220,152,'R') + gLbl(152,156,'12 মি.','middle','var(--accent-ink)',10.5) + gLbl(176,134,'30°','end','var(--accent)',10);
       return svgBox(275,168,295,s);
     }
     case 'ch10-cq3': {
-      var s = gPoly([[84,26],[84,142],[204,142]]) + gLine(84,84,204,142,'0','var(--accent)',1.6) + gRight(84,142,84,26,204,142,9);
+      var s = gSectorFill(204,142,22,180,206) + gPoly([[84,26],[84,142],[204,142]]) + gLine(84,84,204,142,'0','var(--accent)',1.6) + gLineBlink(84,26,84,142,2.4) + gRight(84,142,84,26,204,142,9);
       s += gTick(84,26,84,84,1) + gTick(84,84,204,142,1);
       s += gLbl(84,18,'A') + gLbl(75,86,'D','end') + gLbl(84,155,'B') + gLbl(210,152,'C') + gLbl(144,156,'12√3 মি.','middle','var(--accent-ink)',10.5) + gLbl(168,134,'60°','end','var(--accent)',10);
       return svgBox(275,168,295,s);
     }
     case 'ch10-cq5': {
-      var s = gPoly([[220,34],[220,142],[54,142]]) + gLine(220,34,132,142,'0','var(--accent)',1.6) + gRight(220,142,220,34,54,142,9);
+      var s = gSectorFill(132,142,18,180,225) + gSectorFill(54,142,22,180,213,'anim-blink-area-alt') + gPoly([[220,34],[220,142],[54,142]]) + gLine(220,34,132,142,'0','var(--accent)',1.6) + gLineBlink(220,34,220,142,2.5) + gRight(220,142,220,34,54,142,9);
       s += gLbl(222,26,'A') + gLbl(222,155,'D') + gLbl(132,155,'C') + gLbl(50,154,'B');
       s += gLbl(232,90,'h','start','var(--accent-ink)',10.5) + gLbl(92,156,'16 মি.','middle','var(--accent-ink)',10) + gLbl(152,134,'45°','start','var(--accent)',10) + gLbl(86,134,'30°','start','var(--accent)',10);
       return svgBox(275,168,300,s);
     }
     case 'ch10-cq6': {
-      var s = gLine(55,34,185,34,'0','var(--text-primary)',1.8) + gPoly([[185,34],[185,140],[75,140]]) + gRight(185,140,185,34,75,140,9);
+      var s = gSectorFill(185,34,22,136,180) + gLine(55,34,185,34,'0','var(--text-primary)',1.8) + gPoly([[185,34],[185,140],[75,140]]) + gLineBlink(185,34,75,140,2.4) + gRight(185,140,185,34,75,140,9);
       s += gLbl(46,37,'D','end') + gLbl(192,34,'A','start') + gLbl(192,152,'C','start') + gLbl(68,152,'B','end') + gLbl(196,90,'18 মি.','start','var(--accent-ink)',10) + gLbl(148,48,'45°','end','var(--accent)',10);
       return svgBox(265,165,285,s);
     }
     case 'ch10-cq8': {
-      return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideLeft:'h',sideHyp:'16 মি.',angC:'60°'});
+      return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideLeft:'h',sideHyp:'16 মি.',angC:'60°',blinkSide:'left'});
     }
     case 'ch10-cq9': {
-      var s = gPoly([[84,26],[84,142],[226,142]]) + gLine(84,54,226,142,'0','var(--accent)',1.8) + gLine(84,26,162,142,'0','var(--text-primary)',1.8) + gRight(84,142,84,26,226,142,9);
+      var s = gSectorFill(162,142,18,180,236,'anim-blink-area-alt') + gSectorFill(226,142,22,180,212) + gPoly([[84,26],[84,142],[226,142]]) + gLine(84,54,226,142,'0','var(--accent)',1.8) + gLine(84,26,162,142,'0','var(--text-primary)',1.8) + gLineBlink(162,142,226,142,2.6) + gRight(84,142,84,26,226,142,9);
       s += gLbl(75,26,'A','end') + gLbl(75,56,'E','end') + gLbl(84,155,'B') + gLbl(162,155,'C') + gLbl(228,155,'D');
       s += gLbl(146,134,'60°','end','var(--accent)',9.5) + gLbl(202,135,'45°','end','var(--accent)',9.5) + gLbl(130,80,'16','start','var(--accent-ink)',10);
       return svgBox(275,168,295,s);
     }
     case 'ch10-mcq2': {
-      var s = gLine(45,86,245,86) + gLine(84,86,192,30,'0','var(--accent)',1.7) + gLine(84,86,192,142,'0','var(--text-secondary)',1.6);
+      var s = gSectorFill(84,86,28,-28,0) + gLine(45,86,245,86) + gLine(84,86,192,30,'0','var(--accent)',1.7) + gLine(84,86,192,142,'0','var(--text-secondary)',1.6);
       s += gArc(84,86,28,-28,0,'var(--accent)',1.4) + gArc(84,86,24,0,28,'var(--text-secondary)',1.4);
       s += gLbl(38,90,'A','end') + gLbl(80,77,'O','end') + gLbl(252,90,'R','start') + gLbl(198,28,'M','start','var(--accent-ink)') + gLbl(198,146,'N','start');
       return svgBox(280,165,295,s);
     }
-    case 'ch10-mcq5': return svgRightTri({sideLeft:'h',sideBase:'25',angC:'60°'});
-    case 'ch10-mcq6': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideBase:'3',sideHyp:'5'});
+    case 'ch10-mcq5': return svgRightTri({sideLeft:'h',sideBase:'25',angC:'60°',blinkSide:'left'});
+    case 'ch10-mcq6': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideBase:'3',sideHyp:'5',blinkSide:'left'});
     case 'ch10-mcq7': {
-      var s = svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideBase:'9√3 মি.',extra:gLine(82,28,232,28,'4 3','var(--text-secondary)',1.3)+gLbl(196,42,'30°','start','var(--accent)',10)});
-      return s;
+      return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideBase:'9√3 মি.',blinkSide:'left',extra:gSectorFill(82,28,24,0,34)+gLine(82,28,232,28,'4 3','var(--text-secondary)',1.3)+gLbl(196,42,'30°','start','var(--accent)',10)});
     }
-    case 'ch10-mcq8': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideLeft:'6√3 মি.',angC:'60°'});
-    case 'ch10-mcq9': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideHyp:'20 মি.',angC:'30°'});
+    case 'ch10-mcq8': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideLeft:'6√3 মি.',angC:'60°',blinkSide:'base'});
+    case 'ch10-mcq9': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideHyp:'20 মি.',angC:'30°',blinkSide:'left'});
     case 'ch10-mcq10': case 'ch10-mcq13': {
-      var s = svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideLeft:'x',sideBase:'x',angC:'θ'});
-      return s;
+      return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideLeft:'x',sideBase:'x',angC:'θ'});
     }
 
     // ===== CHAPTER 11 (1) =====
-    case 'ch11-sq4': return svgRightTri({lblA:'B',lblB:'A',lblC:'C',sideLeft:'5 সে.মি.',sideBase:'12 সে.মি.',sideHyp:'13 সে.মি.'});
+    case 'ch11-sq4': return svgRightTri({lblA:'B',lblB:'A',lblC:'C',sideLeft:'5 সে.মি.',sideBase:'12 সে.মি.',sideHyp:'13 সে.মি.',blinkArea:true});
 
     // ===== CHAPTER 12 (5) =====
     case 'ch12-cq9': return svgCoordGraph({id:'c9',sc:17,shadePts:[[-1,0],[3.33,0],[2,2]],lines:[{p1:[0,5],p2:[4,-1],lbl:'3x+2y=10',lx:3.6,ly:0.5},{p1:[-2,-0.67],p2:[5,4],lbl:'2x−3y=−2',lx:3.6,ly:4.2}],pts:[[2,2,'P(2,2)'],[3.33,0,'A',null,4,13],[-1,0,'B',null,-6,13,'end']]});
@@ -1169,14 +1255,15 @@ function renderDiagram(id){
 
     // ===== CHAPTER 14 (22) =====
     case 'ch14-sq1': case 'ch14-cq9': {
-      var s = gPoly([[82,36],[35,134],[125,134]]) + gLine(82,36,82,134,'0','var(--accent)',1.5) + gRight(82,134,82,36,125,134,8);
-      s += gPoly([[212,24],[165,134],[255,134]]) + gLine(212,24,212,134,'0','var(--accent)',1.5) + gRight(212,134,212,24,255,134,8);
+      var s = gAreaBlink([[82,36],[35,134],[125,134]],'anim-blink-area-alt') + gAreaBlink([[212,24],[165,134],[255,134]])
+        + gPoly([[82,36],[35,134],[125,134]]) + gLine(82,36,82,134,'0','var(--accent)',1.5) + gLineBlink(82,36,82,134,2.2) + gRight(82,134,82,36,125,134,8);
+      s += gPoly([[212,24],[165,134],[255,134]]) + gLine(212,24,212,134,'0','var(--accent)',1.5) + gLineBlink(212,24,212,134,2.2) + gRight(212,134,212,24,255,134,8);
       s += gLbl(82,26,'A') + gLbl(28,146,'B') + gLbl(128,146,'C') + gLbl(82,148,'M') + gLbl(88,92,'h₁','start','var(--accent-ink)',10);
       s += gLbl(212,16,'D') + gLbl(158,146,'E') + gLbl(260,146,'F') + gLbl(212,148,'N') + gLbl(218,86,'h₂','start','var(--accent-ink)',10);
       return svgBox(290,165,310,s);
     }
     case 'ch14-sq2': {
-      var s = gPoly([[95,28],[48,136],[238,136]]) + gLine(95,28,95,136,'0','var(--accent)',1.6) + gRight(95,136,95,28,238,136,8) + gRight(95,28,48,136,238,136,9);
+      var s = gAreaBlink([[95,28],[48,136],[95,136]]) + gPoly([[95,28],[48,136],[238,136]]) + gLine(95,28,95,136,'0','var(--accent)',1.6) + gRight(95,136,95,28,238,136,8) + gRight(95,28,48,136,238,136,9);
       s += gLbl(95,20,'Y') + gLbl(40,146,'X') + gLbl(244,146,'Z') + gLbl(95,150,'T');
       return svgBox(285,165,295,s);
     }
@@ -1189,12 +1276,13 @@ function renderDiagram(id){
       var lx=ax+(m1/tot)*(kx-ax)*0.84, ly=ay+(m1/tot)*(ky-ay)*0.84;
       var rx=ax+0.84*(kx-ax), ry=ay+0.84*(ky-ay);
       var nx=ax+(m1/tot)*(bx-ax);
+      s += gLineBlink(ax,ay,nx.toFixed(1),ay,3.0);
       for(var i=1;i<=tot;i++){
         var tx=ax+(i/tot)*(kx-ax)*0.84, ty=ay+(i/tot)*(ky-ay)*0.84;
         s += gDot(tx.toFixed(1),ty.toFixed(1),2.3,i===m1||i===tot?'var(--accent)':'var(--text-secondary)');
       }
-      s += gLine(rx.toFixed(1),ry.toFixed(1),bx,by,'0','var(--text-primary)',1.5) + gLine(lx.toFixed(1),ly.toFixed(1),nx.toFixed(1),ay,'0','var(--accent)',1.8);
-      s += gDot(nx.toFixed(1),ay,3,'var(--accent)');
+      s += gLine(rx.toFixed(1),ry.toFixed(1),bx,by,'0','var(--text-primary)',1.5) + gLine(lx.toFixed(1),ly.toFixed(1),nx.toFixed(1),ay,'0','var(--accent)',1.8) + gLineBlink(lx.toFixed(1),ly.toFixed(1),nx.toFixed(1),ay,2.4);
+      s += gDot(nx.toFixed(1),ay,3,'var(--accent)') + gDot(nx.toFixed(1),ay,4.2,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(ax-6,ay+14,'A') + gLbl(bx+6,by+14,'B') + gLbl(kx+6,ky,'K','start');
       s += gLbl(nx.toFixed(1),ay+16,id==='ch15-cq12'?'C':'N','middle','var(--accent-ink)');
       var pLbl = id==='ch14-sq3'||id==='ch14-cq12'?['D','E']:(id==='ch14-sq4'?['C','D']:(id==='ch14-cq10'?['X','Y']:['A₄','A₇']));
@@ -1203,27 +1291,30 @@ function renderDiagram(id){
     }
     case 'ch14-cq1': case 'ch14-cq3': case 'ch14-cq4': {
       var mid = id==='ch14-cq1'?'M':(id==='ch14-cq3'?'D':'S');
-      var s = gPoly([[124,52],[56,138],[216,138]]) + gLine(124,52,126,138,'0','var(--accent)',1.7);
+      var s = gSectorFill(124,52,20,88,128,'anim-blink-area-alt') + gSectorFill(124,52,20,44,88);
+      s += gPoly([[124,52],[56,138],[216,138]]) + gLine(124,52,126,138,'0','var(--accent)',1.7) + gLineBlink(124,52,126,138,2.4);
       s += gLine(124,52,175,16,'4 2','var(--text-secondary)',1.4) + gLine(175,16,216,138,'4 2','var(--text-secondary)',1.4);
       s += gLbl(114,50,'P','end') + gLbl(48,148,'Q') + gLbl(222,148,'R') + gLbl(126,152,mid,'middle','var(--accent-ink)') + gLbl(180,14,'T','start');
       return svgBox(265,166,285,s);
     }
     case 'ch14-cq2': case 'ch14-cq5': {
       var mid = id==='ch14-cq2'?'D':'S';
-      var s = gPoly([[135,24],[56,138],[216,138]]) + gLine(135,24,135,138,'0','var(--accent)',1.6) + gLine(92,86,178,86,'0','var(--accent)',1.6);
+      var s = gPoly([[135,24],[56,138],[216,138]]) + gLine(135,24,135,138,'0','var(--accent)',1.6) + gLine(92,86,178,86,'0','var(--accent)',1.6) + gLineBlink(92,86,178,86,2.4) + gLineBlink(56,138,216,138,2.2);
       s += gLbl(135,16,'P') + gLbl(48,148,'Q') + gLbl(222,148,'R') + gLbl(135,152,mid) + gLbl(82,86,'M','end') + gLbl(188,86,'N','start');
       return svgBox(275,165,285,s);
     }
     case 'ch14-cq6': case 'ch14-cq8': {
       var d='D',e='E',f='F',k='K'; if(id==='ch14-cq8'){d='M';e='N';f='O';k='K';}
-      var s = gPoly([[80,24],[34,134],[126,134]]) + gLine(80,24,80,134,'0','var(--accent)',1.5) + gRight(80,134,80,24,126,134,8);
+      var s = gAreaBlink([[80,24],[34,134],[126,134]],'anim-blink-area-alt') + gAreaBlink([[208,48],[172,134],[244,134]]);
+      s += gPoly([[80,24],[34,134],[126,134]]) + gLine(80,24,80,134,'0','var(--accent)',1.5) + gRight(80,134,80,24,126,134,8);
       s += gPoly([[208,48],[172,134],[244,134]]) + gLine(208,48,208,134,'0','var(--accent)',1.5) + gRight(208,134,208,48,244,134,7);
       s += gLbl(80,16,'P') + gLbl(28,146,'Q') + gLbl(130,146,'R') + gLbl(80,148,'L');
       s += gLbl(208,40,d) + gLbl(166,146,e) + gLbl(250,146,f) + gLbl(208,148,k);
       return svgBox(280,164,300,s);
     }
     case 'ch14-cq7': {
-      var s = gPoly([[86,24],[34,134],[138,134]]) + gLine(60,79,112,79,'0','var(--accent)',1.5) + gLine(60,79,86,134,'4 2','var(--text-secondary)',1.3);
+      var s = gAreaBlink([[86,24],[60,79],[112,79]]) + gAreaBlink([[214,48],[176,134],[252,134]],'anim-blink-area-alt');
+      s += gPoly([[86,24],[34,134],[138,134]]) + gLine(60,79,112,79,'0','var(--accent)',1.5) + gLine(60,79,86,134,'4 2','var(--text-secondary)',1.3);
       s += gPoly([[214,48],[176,134],[252,134]]);
       s += gLbl(86,16,'P') + gLbl(28,146,'Q') + gLbl(142,146,'R') + gLbl(50,79,'S','end') + gLbl(120,79,'T','start') + gLbl(86,148,'U');
       s += gLbl(214,40,'X') + gLbl(170,146,'Y') + gLbl(258,146,'Z');
@@ -1231,116 +1322,118 @@ function renderDiagram(id){
     }
     case 'ch14-cq11': {
       var s = '<circle cx="135" cy="84" r="56" fill="none" stroke="var(--accent)" stroke-width="1.7"/>';
+      s += '<circle cx="135" cy="84" r="56" fill="none" stroke="#F59E0B" stroke-width="2.4" class="practice-only anim-trace"/>';
       s += gPoly([[135,28],[84,108],[188,104]]) + gLine(108,68,146,94,'3 2','var(--text-secondary)',1.2) + gLine(162,66,126,96,'3 2','var(--text-secondary)',1.2);
-      s += gDot(135,84,2.8,'var(--accent)');
+      s += gDot(135,84,2.8,'var(--accent)') + gDot(135,84,4.4,'#EF4444','practice-only anim-pulse-dot');
       s += gLbl(135,20,'A') + gLbl(74,114,'B','end') + gLbl(196,110,'C','start') + gLbl(142,84,'O','start','var(--accent-ink)');
       return svgBox(270,156,280,s);
     }
     case 'ch14-mcq1': {
-      var s = gLine(80,38,180,38,0,0,5) + gLine(130,38,130,130,0,0,5) + gLine(130,18,130,148,'5 3','var(--accent)',1.7);
+      var s = gLine(80,38,180,38,0,0,5) + gLine(130,38,130,130,0,0,5) + gLine(130,18,130,148,'5 3','var(--accent)',1.7) + gLineBlink(130,18,130,148,2.4);
       return svgBox(260,162,240,s);
     }
     case 'ch14-mcq4': {
       var s = '<circle cx="135" cy="82" r="52" fill="none" stroke="var(--text-primary)" stroke-width="2"/>';
       s += gLine(72,82,198,82,'4 3','var(--accent)',1.4) + gLine(135,20,135,144,'4 3','var(--accent)',1.4) + gLine(92,39,178,125,'4 3','var(--accent)',1.2) + gLine(92,125,178,39,'4 3','var(--accent)',1.2);
+      s += gLineBlink(72,82,198,82,1.8) + gLineBlink(135,20,135,144,1.8);
       return svgBox(270,164,240,s);
     }
     case 'ch14-mcq5': {
-      var s = gPoly([[74,34],[54,126],[198,136],[172,56]]) + gLbl(68,26,'A') + gLbl(46,138,'B') + gLbl(205,142,'C') + gLbl(178,52,'D');
+      var s = gAreaBlink([[74,34],[54,126],[198,136],[172,56]],'anim-blink-area-alt') + gPoly([[74,34],[54,126],[198,136],[172,56]]) + gLbl(68,26,'A') + gLbl(46,138,'B') + gLbl(205,142,'C') + gLbl(178,52,'D');
       return svgBox(255,158,250,s);
     }
     case 'ch14-mcq6': case 'ch14-mcq8': case 'ch14-mcq10': {
       var ch = id==='ch14-mcq6'?'Z':(id==='ch14-mcq8'?'H':'S');
       var s = '<text x="58" y="96" text-anchor="middle" font-size="44" font-weight="700" fill="var(--text-primary)">'+ch+'</text>';
-      s += gRay(92,82,124,82,'var(--accent)',1.8) + '<text x="160" y="96" text-anchor="middle" font-size="44" font-weight="700" fill="var(--text-secondary)" transform="rotate(90 160 80)">'+ch+'</text>';
-      s += gRay(196,82,228,82,'var(--accent)',1.8) + '<text x="262" y="96" text-anchor="middle" font-size="44" font-weight="700" fill="var(--accent)" transform="rotate(180 262 80)">'+ch+'</text>';
+      s += gRay(92,82,124,82,'var(--accent)',1.8) + '<text class="anim-rot-1" x="160" y="96" text-anchor="middle" font-size="44" font-weight="700" fill="var(--text-secondary)" transform="rotate(90 160 80)">'+ch+'</text>';
+      s += gRay(196,82,228,82,'var(--accent)',1.8) + '<text class="anim-rot-2" x="262" y="96" text-anchor="middle" font-size="44" font-weight="700" fill="var(--accent)" transform="rotate(180 262 80)">'+ch+'</text>';
       s += gLbl(108,70,'90°','middle','var(--accent)',10) + gLbl(212,70,'90°','middle','var(--accent)',10) + gLbl(160,136,'মোট 180°','middle','var(--accent-ink)',10.5);
       return svgBox(320,150,320,s);
     }
 
     // ===== CHAPTER 15 (16) =====
     case 'ch15-sq1': {
-      var s = gPoly([[85,42],[85,130],[173,130],[173,42]],'var(--accent-soft)') + gLine(85,130,173,42,'0','var(--accent)',2.0);
+      var s = gPoly([[85,42],[85,130],[173,130],[173,42]],'var(--accent-soft)') + gAreaBlink([[85,42],[85,130],[173,130],[173,42]]) + gLine(85,130,173,42,'0','var(--accent)',2.0) + gLineBlink(85,130,173,42,2.8);
       s += gLbl(76,38,'D','end') + gLbl(76,136,'A','end') + gLbl(181,136,'B','start') + gLbl(181,38,'C','start');
       return svgBox(260,160,260,s);
     }
     case 'ch15-sq2': case 'ch15-mcq3': {
-      return svgRightTri({lblA:'A',lblB:'B',lblC:'C',fill:'var(--accent-soft)'});
+      return svgRightTri({lblA:'A',lblB:'B',lblC:'C',fill:'var(--accent-soft)',blinkArea:true,blinkSide:id==='ch15-mcq3'?'left':''});
     }
     case 'ch15-sq3': case 'ch15-cq4': {
-      var s = gPoly([[140,24],[58,136],[222,136]]) + gLine(99,80,181,80,'0','var(--accent)',1.7) + gLine(58,136,181,80,'4 3','var(--accent)',1.5);
+      var s = gAreaBlink([[140,24],[99,80],[181,80]]) + gPoly([[140,24],[58,136],[222,136]]) + gLine(99,80,181,80,'0','var(--accent)',1.7) + gLine(58,136,181,80,'4 3','var(--accent)',1.5);
       s += gLbl(140,16,'P') + gLbl(49,146,'Q') + gLbl(229,146,'R') + gLbl(87,78,'S','end') + gLbl(192,78,'T','start');
       return svgBox(280,162,285,s);
     }
     case 'ch15-cq3': case 'ch15-cq5': {
       var l1=id==='ch15-cq3'?'S':'B', l2=id==='ch15-cq3'?'T':'C';
-      var s = gPoly([[122,24],[56,134],[190,134]]) + gLine(89,79,224,79,'0','var(--accent)',1.6) + gLine(224,79,190,134,'4 3','var(--text-secondary)',1.5);
+      var s = (id==='ch15-cq3'?gAreaBlink([[122,24],[89,79],[155,79]]):'') + gPoly([[122,24],[56,134],[190,134]]) + gLine(89,79,224,79,'0','var(--accent)',1.6) + gLineBlink(89,79,155,79,2.4) + gLine(224,79,190,134,'4 3','var(--text-secondary)',1.5);
       s += gLbl(122,16,'P') + gLbl(48,146,'Q') + gLbl(194,146,'R') + gLbl(77,78,l1,'end') + gLbl(152,69,l2) + gLbl(232,78,'U','start');
       return svgBox(275,162,285,s);
     }
     case 'ch15-cq6': {
-      var s = gPoly([[75,26],[25,134],[125,134]]) + gLine(50,80,100,80,'0','var(--accent)',1.5);
+      var s = gPoly([[75,26],[25,134],[125,134]]) + gLine(50,80,100,80,'0','var(--accent)',1.5) + gLineBlink(50,80,100,80,2.2);
       s += gLbl(75,18,'P') + gLbl(19,146,'Q') + gLbl(131,146,'R') + gLbl(40,78,'B','end') + gLbl(110,78,'C','start');
-      s += gPoly([[185,36],[185,134],[275,134]]) + gLine(185,36,216,102,'0','var(--accent)',1.5) + gRight(185,134,185,36,275,134,8);
+      s += gPoly([[185,36],[185,134],[275,134]]) + gLine(185,36,216,102,'0','var(--accent)',1.5) + gLineBlink(185,36,216,102,2.2) + gRight(185,134,185,36,275,134,8);
       s += gLbl(185,26,'D') + gLbl(176,146,'E') + gLbl(278,146,'F') + gLbl(224,96,'A','start','var(--accent-ink)');
       return svgBox(310,162,330,s);
     }
     case 'ch15-cq7': case 'ch15-cq9': {
       var v = id==='ch15-cq7'?['H','E','F','G']:['Q','P','R','D'];
-      var s = gPoly([[140,26],[72,136],[208,136]]) + gLine(140,26,140,136,'0','var(--accent)',1.7) + gRight(140,136,140,26,208,136,8);
+      var s = gAreaBlink([[140,26],[72,136],[208,136]],'anim-blink-area-alt') + gPoly([[140,26],[72,136],[208,136]]) + gLine(140,26,140,136,'0','var(--accent)',1.7) + gLineBlink(140,26,140,136,2.5) + gRight(140,136,140,26,208,136,8);
       s += gTick(140,26,72,136,1) + gTick(140,26,208,136,1) + gTick(72,136,208,136,1);
       s += gLbl(140,18,v[0]) + gLbl(64,148,v[1]) + gLbl(214,148,v[2]) + gLbl(140,150,v[3]);
       return svgBox(280,164,280,s);
     }
     case 'ch15-cq8': {
-      var s = gPoly([[106,30],[52,136],[228,136]]) + gLine(106,30,140,136,'0','var(--accent)',1.7) + gLine(106,30,106,136,'4 3','var(--text-secondary)',1.4) + gRight(106,136,106,30,228,136,8);
+      var s = gPoly([[106,30],[52,136],[228,136]]) + gLine(106,30,140,136,'0','var(--accent)',1.7) + gLineBlink(106,30,140,136,2.5) + gLine(106,30,106,136,'4 3','var(--text-secondary)',1.4) + gRight(106,136,106,30,228,136,8);
       s += gLbl(106,22,'Q') + gLbl(44,148,'P') + gLbl(234,148,'R') + gLbl(144,150,'D','middle','var(--accent-ink)') + gLbl(106,150,'M');
       return svgBox(280,164,290,s);
     }
     case 'ch15-cq10': {
-      var s = gPoly([[75,34],[75,134],[225,134]]) + gLine(75,34,125,134,'0','var(--accent)',1.6) + gLine(75,34,150,134,'4 3','var(--text-secondary)',1.4) + gRight(75,134,75,34,225,134,8);
+      var s = gPoly([[75,34],[75,134],[225,134]]) + gLine(75,34,125,134,'0','var(--accent)',1.6) + gLineBlink(75,34,125,134,2.4) + gLine(75,34,150,134,'4 3','var(--text-secondary)',1.4) + gRight(75,134,75,34,225,134,8);
       s += gLbl(75,24,'D') + gLbl(66,146,'E') + gLbl(232,146,'F') + gLbl(125,148,'A','middle','var(--accent-ink)') + gLbl(152,148,'M');
       return svgBox(275,164,290,s);
     }
     case 'ch15-cq11': {
-      var s = gPoly([[84,26],[34,134],[136,134]]) + gLine(58,82,110,82,'0','var(--accent)',1.5);
+      var s = gAreaBlink([[84,26],[34,134],[136,134]],'anim-blink-area-alt') + gAreaBlink([[212,56],[172,134],[252,134]]) + gPoly([[84,26],[34,134],[136,134]]) + gLine(58,82,110,82,'0','var(--accent)',1.5);
       s += gPoly([[212,56],[172,134],[252,134]]);
       s += gLbl(84,18,'X') + gLbl(28,146,'Y') + gLbl(140,146,'Z') + gLbl(48,82,'P','end') + gLbl(120,82,'Q','start');
       s += gLbl(212,48,'M') + gLbl(166,146,'N') + gLbl(258,146,'S');
       return svgBox(285,164,295,s);
     }
     case 'ch15-mcq2': {
-      var s = gPoly([[140,26],[64,136],[220,136]]) + gPoly([[102,81],[64,136],[142,136]],'url(#pat_bde)','var(--accent)',1.6);
+      var s = gPoly([[140,26],[64,136],[220,136]]) + gPoly([[102,81],[64,136],[142,136]],'url(#pat_bde)','var(--accent)',1.6) + gAreaBlink([[102,81],[64,136],[142,136]]);
       s += gLbl(140,18,'A') + gLbl(56,148,'B') + gLbl(226,148,'C') + gLbl(90,78,'D','end') + gLbl(142,150,'E');
       return svgBox(280,164,280,s,hatchDef('bde'));
     }
     case 'ch15-mcq4': {
-      var s = gPoly([[130,28],[65,132],[192,132]]) + gLine(192,132,252,132);
+      var s = gSectorFill(192,132,22,-125,0) + gPoly([[130,28],[65,132],[192,132]]) + gLine(192,132,252,132);
       s += gLbl(130,20,'A') + gLbl(56,144,'B') + gLbl(192,146,'C') + gLbl(256,144,'D');
       return svgBox(280,160,280,s);
     }
 
     // ===== CHAPTER 16 (28) =====
     case 'ch16-sq10': {
-      var s = gPoly([[95,44],[55,134],[195,134],[235,44]]) + gLine(95,44,195,134,'0','var(--accent)',1.6);
+      var s = gAreaBlink([[95,44],[55,134],[195,134],[235,44]],'anim-blink-area-alt') + gPoly([[95,44],[55,134],[195,134],[235,44]]) + gLine(95,44,195,134,'0','var(--accent)',1.6);
       s += gLbl(88,36,'D') + gLbl(240,38,'C') + gLbl(48,146,'A') + gLbl(200,146,'B');
       s += gLbl(125,150,'12 সে.মি.','middle','var(--accent-ink)',10) + gLbl(62,84,'8','end','var(--accent-ink)',10) + gLbl(152,82,'10','start','var(--accent)',10);
       return svgBox(280,164,295,s);
     }
     case 'ch16-sq15': {
-      var s = gPoly([[65,44],[65,132],[215,132],[215,44]]) + gLine(65,44,215,132,'4 2','var(--accent)',1.4) + gLine(65,132,215,44,'4 2','var(--accent)',1.4) + gDot(140,88,2.6);
+      var s = gPoly([[65,44],[65,132],[215,132],[215,44]]) + gLine(65,44,215,132,'4 2','var(--accent)',1.4) + gLine(65,132,215,44,'4 2','var(--accent)',1.4) + gLineBlink(65,132,140,88,2.6) + gDot(140,88,2.6);
       s += gLbl(56,42,'A','end') + gLbl(56,138,'B','end') + gLbl(222,138,'C','start') + gLbl(222,42,'D','start') + gLbl(140,76,'O');
       s += gLbl(44,92,'9','end','var(--accent-ink)',10) + gLbl(140,148,'16 মি.','middle','var(--accent-ink)',10);
       return svgBox(275,164,290,s);
     }
     case 'ch16-sq17': {
-      var s = gPoly([[95,44],[52,134],[228,134],[192,44]]);
+      var s = gAreaBlink([[95,44],[52,134],[228,134],[192,44]],'anim-blink-area-alt') + gPoly([[95,44],[52,134],[228,134],[192,44]]);
       s += gLbl(88,36,'A') + gLbl(196,36,'B') + gLbl(44,146,'D') + gLbl(234,146,'C');
       s += gLbl(144,36,'41 সে.মি.','middle','var(--accent-ink)',10) + gLbl(140,150,'61 সে.মি.','middle','var(--accent-ink)',10) + gLbl(64,86,'25','end','var(--accent-ink)',10) + gLbl(218,86,'15','start','var(--accent-ink)',10);
       return svgBox(280,164,295,s);
     }
     case 'ch16-sq20': {
-      var s = gPoly([[55,58],[55,142],[185,142],[185,58]]) + gPoly([[92,32],[92,116],[222,116],[222,32]],'none','var(--text-secondary)',1.4,'4 2');
+      var s = gAreaBlink([[55,142],[185,142],[222,116],[92,116]]) + gPoly([[55,58],[55,142],[185,142],[185,58]]) + gPoly([[92,32],[92,116],[222,116],[222,32]],'none','var(--text-secondary)',1.4,'4 2');
       s += gLine(55,58,92,32) + gLine(185,58,222,32) + gLine(185,142,222,116) + gLine(55,142,92,116,'4 2','var(--text-secondary)',1.3);
       s += gLbl(46,56,'H','end') + gLbl(46,146,'A','end') + gLbl(188,154,'B') + gLbl(230,120,'C','start');
       s += gLbl(44,102,'12','end','var(--accent-ink)',10) + gLbl(120,154,'16','middle','var(--accent-ink)',10) + gLbl(212,138,'21','start','var(--accent-ink)',10);
@@ -1349,10 +1442,17 @@ function renderDiagram(id){
     case 'ch16-cq3': case 'ch16-cq4': {
       var s = gPoly([[104,44],[58,134],[162,134],[208,44]]);
       s += '<path d="M 104 44 A 98 98 0 0 1 162 134" fill="none" stroke="var(--accent)" stroke-width="1.8"/>';
+      if(id==='ch16-cq3'){
+        s += '<path d="M 58 134 L 104 44 A 98 98 0 0 1 162 134 Z" class="practice-only anim-blink-area"/>';
+        s += '<path d="M 104 44 A 98 98 0 0 1 162 134" fill="none" stroke="#EF4444" stroke-width="3" class="practice-only anim-blink-stroke"/>';
+      }
       if(id==='ch16-cq4'){
         s += gPoly([[162,134],[208,134],[208,44]],'url(#pat_cq4)','var(--text-primary)',1.5) + gRight(208,134,208,44,162,134,8);
         s += '<path d="M 58 134 L 104 44 A 98 98 0 0 1 162 134 Z" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.5"/>';
-        s += gPoly([[104,44],[208,44],[162,134]],'url(#pat_cq4)','var(--text-primary)',1.4);
+        s += '<path d="M 104 44 L 208 44 L 162 134 A 98 98 0 0 0 104 44 Z" fill="url(#pat_cq4)" stroke="var(--text-primary)" stroke-width="1.4"/>';
+        // Practice-only: blink exact compound shaded region (DCBF + ΔBCE)
+        s += '<path d="M 104 44 L 208 44 L 162 134 A 98 98 0 0 0 104 44 Z" class="practice-only anim-blink-area"/>';
+        s += gAreaBlink([[162,134],[208,134],[208,44]]);
         s += gLbl(214,146,'E','start');
       }
       s += gDot(135,92,2) + gLbl(98,36,'D') + gLbl(214,38,'C') + gLbl(50,146,'A') + gLbl(162,148,'B') + gLbl(146,84,'F','start','var(--accent-ink)') + gLbl(104,148,'4 সে.মি.','middle','var(--accent-ink)',10);
@@ -1360,12 +1460,15 @@ function renderDiagram(id){
     }
     case 'ch16-cq5': {
       var s = '<circle cx="135" cy="85" r="56" fill="url(#pat_cq5)" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gPoly([[95,45],[95,125],[175,125],[175,45]],'var(--bg-surface)','var(--text-primary)',1.8) + gLine(95,125,175,45,'0','var(--accent)',1.6);
+      s += gPoly([[95,45],[95,125],[175,125],[175,45]],'var(--bg-surface)','var(--text-primary)',1.8);
+      // Practice-only: blink only the 4 circular segments outside the inscribed square!
+      s += '<path d="M 135 29 A 56 56 0 1 0 135 141 A 56 56 0 1 0 135 29 Z M 95 45 H 175 V 125 H 95 Z" fill-rule="evenodd" class="practice-only anim-blink-area"/>';
+      s += gLine(95,125,175,45,'0','var(--accent)',1.6);
       s += gLbl(88,40,'E','end') + gLbl(88,132,'F','end') + gLbl(182,132,'G','start') + gLbl(182,40,'H','start') + gLbl(140,80,'14 মি.','start','var(--accent-ink)',9.5);
       return svgBox(270,162,275,s,hatchDef('cq5'));
     }
     case 'ch16-cq19': {
-      var s = gPoly([[98,44],[54,134],[196,134],[240,44]]) + gLine(54,134,240,44,'0','var(--accent)',1.6) + gLine(98,44,196,134,'4 3','var(--text-secondary)',1.4);
+      var s = gAreaBlink([[98,44],[54,134],[196,134],[240,44]],'anim-blink-area-alt') + gPoly([[98,44],[54,134],[196,134],[240,44]]) + gLine(54,134,240,44,'0','var(--accent)',1.6) + gLineBlink(54,134,240,44,2.5) + gLine(98,44,196,134,'4 3','var(--text-secondary)',1.4);
       s += gLbl(92,36,'D') + gLbl(246,38,'C') + gLbl(46,146,'A') + gLbl(200,146,'B');
       s += gLbl(125,150,'16 সে.মি.','middle','var(--accent-ink)',10) + gLbl(66,84,'10','end','var(--accent-ink)',10) + gLbl(172,72,'12','start','var(--accent)',10);
       return svgBox(280,164,295,s);
@@ -1373,45 +1476,52 @@ function renderDiagram(id){
     case 'ch16-cq35': case 'ch16-cq36': case 'ch16-mcq93': {
       var isMcq = id==='ch16-mcq93';
       var s = '<ellipse cx="135" cy="40" rx="38" ry="11" fill="var(--accent-soft)" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      if(isMcq || id==='ch16-cq35'){
+        s += '<path d="M 97 40 A 38 11 0 0 0 173 40 L 173 130 A 38 11 0 0 1 97 130 Z" class="practice-only anim-blink-area"/>';
+      }
+      if(id==='ch16-cq35'){
+        s += '<ellipse cx="135" cy="40" rx="38" ry="11" class="practice-only anim-blink-area-alt"/>';
+        s += '<ellipse cx="135" cy="130" rx="38" ry="11" class="practice-only anim-blink-area-alt"/>';
+      }
       s += gLine(97,40,97,130) + gLine(173,40,173,130) + '<path d="M 97 130 A 38 11 0 0 0 173 130" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>' + '<path d="M 97 130 A 38 11 0 0 1 173 130" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="3 2"/>';
       if(isMcq){
         s += gLbl(135,23,'6 সে.মি.','middle','var(--accent-ink)',10) + gLbl(182,88,'10 সে.মি.','start','var(--accent-ink)',10) + gLbl(135,154,'6 সে.মি.','middle','var(--accent-ink)',10);
       } else {
-        if(id==='ch16-cq36') s += gLine(97,40,173,130,'0','var(--accent)',1.4) + gLine(97,130,173,40,'0','var(--accent)',1.4) + gDot(135,85,2.5) + gLbl(143,88,'O','start');
+        if(id==='ch16-cq36') s += gAreaBlink([[97,40],[173,40],[135,85]]) + gLine(97,40,173,130,'0','var(--accent)',1.4) + gLine(97,130,173,40,'0','var(--accent)',1.4) + gDot(135,85,2.5) + gLbl(143,88,'O','start');
         s += gLbl(89,40,'A','end') + gLbl(181,40,'B','start') + gLbl(181,134,'C','start') + gLbl(89,134,'D','end') + gLbl(86,88,'8','end','var(--accent-ink)',10) + gLbl(135,154,'6 সে.মি.','middle','var(--accent-ink)',10);
       }
       return svgBox(265,168,265,s);
     }
     case 'ch16-mcq1': case 'ch16-mcq9': {
-      var s = gPoly([[135,26],[70,136],[200,136]]) + gLine(135,26,135,136,'0','var(--accent)',1.6) + gRight(135,136,135,26,200,136,8);
+      var s = gPoly([[135,26],[70,136],[200,136]]) + gLine(135,26,135,136,'0','var(--accent)',1.6) + gLineBlink(135,26,135,136,2.6) + gRight(135,136,135,26,200,136,8);
       s += gLbl(135,18,'A') + gLbl(62,148,'B') + gLbl(206,148,'C') + gLbl(135,150,'D');
       if(id==='ch16-mcq1') s += gLbl(102,150,'2','middle','var(--accent-ink)',10);
       return svgBox(270,164,270,s);
     }
     case 'ch16-mcq12': {
-      var s = gPoly([[82,36],[82,136],[226,136]]) + gLine(82,36,144,136,'0','var(--accent)',1.6) + gRight(82,136,82,36,226,136,8);
+      var s = gPoly([[82,36],[82,136],[226,136]]) + gLine(82,36,144,136,'0','var(--accent)',1.6) + gLineBlink(144,136,226,136,2.6) + gRight(82,136,82,36,226,136,8);
       s += gLbl(74,32,'A','end') + gLbl(74,148,'C','end') + gLbl(144,150,'B') + gLbl(232,148,'D') + gLbl(72,88,'12','end','var(--accent-ink)',10) + gLbl(106,82,'20','end','var(--accent-ink)',10) + gLbl(176,82,'37','start','var(--accent-ink)',10);
       return svgBox(275,164,285,s);
     }
     case 'ch16-mcq18': {
-      var s = gPoly([[76,34],[76,136],[216,136]]) + gLine(76,136,146,85,'0','var(--accent)',1.6) + gRight(76,136,76,34,216,136,8);
+      var s = gPoly([[76,34],[76,136],[216,136]]) + gLine(76,136,146,85,'0','var(--accent)',1.6) + gLineBlink(76,136,146,85,2.6) + gRight(76,136,76,34,216,136,8);
       s += gTick(76,34,146,85,1) + gTick(146,85,216,136,1);
       s += gLbl(74,25,'B') + gLbl(68,148,'A') + gLbl(222,148,'C') + gLbl(152,78,'D','start') + gLbl(66,88,'4','end','var(--accent-ink)',10) + gLbl(146,150,'3','middle','var(--accent-ink)',10);
       return svgBox(270,162,275,s);
     }
-    case 'ch16-mcq19': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideBase:'16',sideHyp:'20'});
+    case 'ch16-mcq19': return svgRightTri({lblA:'A',lblB:'B',lblC:'C',sideBase:'16',sideHyp:'20',blinkArea:true});
     case 'ch16-mcq22': {
-      var s = gPoly([[146,40],[64,134],[216,134]]) + gLbl(146,32,'P') + gLbl(56,146,'Q') + gLbl(222,146,'R');
+      var s = gAreaBlink([[146,40],[64,134],[216,134]]) + gSectorFill(64,134,22,-49,0) + gPoly([[146,40],[64,134],[216,134]]) + gLbl(146,32,'P') + gLbl(56,146,'Q') + gLbl(222,146,'R');
       s += gLbl(95,80,'8','end','var(--accent-ink)',10.5) + gLbl(140,150,'9','middle','var(--accent-ink)',10.5) + gLbl(84,126,'30°','start','var(--accent)',10);
       return svgBox(275,164,280,s);
     }
     case 'ch16-mcq25': {
-      var s = gPoly([[116,32],[64,134],[206,134]]) + gLbl(116,24,'A') + gLbl(56,146,'B') + gLbl(212,146,'C');
+      var s = gAreaBlink([[116,32],[64,134],[206,134]]) + gSectorFill(64,134,20,-63,0) + gPoly([[116,32],[64,134],[206,134]]) + gLbl(116,24,'A') + gLbl(56,146,'B') + gLbl(212,146,'C');
       s += gLbl(78,80,'c = 8 cm','end','var(--accent-ink)',10) + gLbl(135,150,'a = 6 cm','middle','var(--accent-ink)',10) + gLbl(82,126,'60°','start','var(--accent)',10);
       return svgBox(270,164,280,s);
     }
     case 'ch16-mcq33': {
-      var s = gPoly([[65,44],[65,132],[215,132],[215,44]]) + gLine(65,44,140,88) + gLine(140,88,140,132,'0','var(--accent)',1.6) + gRight(140,132,140,88,215,132,8) + gDot(140,88,2.5);
+      var s = gAreaBlink([[140,88],[65,44],[65,132]],'anim-blink-area-alt') + gPoly([[65,44],[65,132],[215,132],[215,44]]) + gLine(65,44,140,88) + gLine(140,88,140,132,'0','var(--accent)',1.6) + gLineBlink(215,44,215,132,2.5) + gRight(140,132,140,88,215,132,8) + gDot(140,88,2.5);
       s += gLbl(56,42,'A','end') + gLbl(56,138,'B','end') + gLbl(222,138,'C','start') + gLbl(222,42,'D','start') + gLbl(142,78,'O','start') + gLbl(140,148,'P');
       s += gLbl(104,62,'5','start','var(--accent-ink)',10) + gLbl(147,114,'4','start','var(--accent)',10);
       return svgBox(275,164,280,s);
@@ -1420,6 +1530,12 @@ function renderDiagram(id){
       var fill = id==='ch16-mcq34'?'none':'url(#pat_sqc)';
       var s = '<rect x="85" y="34" width="100" height="100" fill="'+fill+'" stroke="var(--text-primary)" stroke-width="1.8"/>';
       s += '<circle cx="135" cy="84" r="50" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      if(id==='ch16-mcq34'){
+        s += gLineBlink(85,34,185,34,2.6) + gLine(85,84,185,84,'3 2','var(--accent)',1.2,'practice-only');
+      } else {
+        // Practice-only: blink the 4 corner regions between square & inscribed circle!
+        s += '<path d="M 85 34 H 185 V 134 H 85 Z M 135 34 A 50 50 0 1 0 135 134 A 50 50 0 1 0 135 34 Z" fill-rule="evenodd" class="practice-only anim-blink-area"/>';
+      }
       s += gDot(135,84,2.4) + gLine(135,84,185,84,'4 2','var(--accent)',1.4);
       if(id==='ch16-mcq34') s += gLbl(160,77,'3 সেমি','middle','var(--accent-ink)',9.5);
       else if(id==='ch16-mcq72') s += gLbl(160,77,'4','middle','var(--accent-ink)',10) + gLbl(135,25,'8 সে.মি.','middle','var(--text-primary)',10) + gLbl(78,88,'8 সে.মি.','end','var(--text-primary)',9.5);
@@ -1427,18 +1543,18 @@ function renderDiagram(id){
       return svgBox(270,156,260,s,hatchDef('sqc'));
     }
     case 'ch16-mcq38': {
-      var s = gPoly([[85,36],[85,134],[183,134],[183,36]]) + gLine(85,36,183,134,'4 2','var(--text-secondary)',1.3) + gLine(85,134,183,36,'4 2','var(--text-secondary)',1.3) + gLine(134,85,134,134,'0','var(--accent)',1.7) + gDot(134,85,2.5);
+      var s = gAreaBlink([[85,36],[85,134],[183,134],[183,36]]) + gPoly([[85,36],[85,134],[183,134],[183,36]]) + gLine(85,36,183,134,'4 2','var(--text-secondary)',1.3) + gLine(85,134,183,36,'4 2','var(--text-secondary)',1.3) + gLine(134,85,134,134,'0','var(--accent)',1.7) + gDot(134,85,2.5);
       s += gLbl(76,34,'A','end') + gLbl(76,140,'B','end') + gLbl(190,140,'C','start') + gLbl(190,34,'D','start') + gLbl(134,74,'O') + gLbl(142,114,'5','start','var(--accent-ink)',10);
       return svgBox(265,160,260,s);
     }
     case 'ch16-mcq39': {
-      var s = gPoly([[70,42],[70,132],[200,132],[200,42]]) + gLine(70,42,200,132,'0','var(--accent)',1.6);
+      var s = gAreaBlink([[70,42],[70,132],[200,132],[200,42]]) + gPoly([[70,42],[70,132],[200,132],[200,42]]) + gLine(70,42,200,132,'0','var(--accent)',1.6);
       s += gLbl(62,40,'A','end') + gLbl(62,138,'B','end') + gLbl(208,138,'C','start') + gLbl(208,40,'D','start') + gLbl(60,90,'4','end','var(--accent-ink)',10) + gLbl(145,80,'5','start','var(--accent)',10);
       return svgBox(270,160,265,s);
     }
     case 'ch16-mcq62': {
       var hx=[[90,26],[54,48],[54,112],[90,134],[126,112],[126,48]];
-      var s = gPoly(hx) + gPoly([[126,48],[126,112],[236,112],[236,48]],'url(#pat_hex)','var(--text-primary)',1.8);
+      var s = gAreaBlink(hx,'anim-blink-area-alt') + gPoly(hx) + gPoly([[126,48],[126,112],[236,112],[236,48]],'url(#pat_hex)','var(--text-primary)',1.8) + gAreaBlink([[126,48],[126,112],[236,112],[236,48]]);
       s += gTick(90,26,54,48,1) + gTick(54,48,54,112,1) + gTick(54,112,90,134,1);
       s += gLbl(90,19,'A') + gLbl(45,48,'B','end') + gLbl(45,116,'C','end') + gLbl(90,148,'D') + gLbl(126,126,'E') + gLbl(126,40,'F') + gLbl(242,46,'N','start') + gLbl(242,118,'M','start');
       s += gLbl(181,40,'13','middle','var(--accent-ink)',10) + gLbl(181,126,'13','middle','var(--accent-ink)',10);
@@ -1446,19 +1562,26 @@ function renderDiagram(id){
     }
     case 'ch16-mcq74': {
       var s = '<rect x="55" y="34" width="160" height="96" fill="url(#pat_r74)" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += '<circle cx="135" cy="82" r="48" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.8"/>' + gDot(135,82,2.4);
-      s += gLbl(47,85,'6 সে.মি.','end','var(--accent-ink)',9.5) + gLbl(135,146,'10 সে.মি.','middle','var(--accent-ink)',10);
+      s += '<circle cx="135" cy="82" r="48" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      // Practice-only: blink only the shaded outer areas inside rectangle outside circle!
+      s += '<path d="M 55 34 H 215 V 130 H 55 Z M 135 34 A 48 48 0 1 0 135 130 A 48 48 0 1 0 135 34 Z" fill-rule="evenodd" class="practice-only anim-blink-area"/>';
+      s += gDot(135,82,2.4) + gLbl(47,85,'6 সে.মি.','end','var(--accent-ink)',9.5) + gLbl(135,146,'10 সে.মি.','middle','var(--accent-ink)',10);
       return svgBox(270,160,280,s,hatchDef('r74'));
     }
     case 'ch16-mcq75': {
       var s = '<circle cx="135" cy="85" r="56" fill="url(#pat_r75)" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += '<rect x="90" y="51" width="90" height="68" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.8"/>' + gDot(135,85,2.4);
-      s += gLbl(82,47,'D','end') + gLbl(188,47,'C','start') + gLbl(82,126,'A','end') + gLbl(188,126,'B','start') + gLbl(135,76,'O');
+      s += '<rect x="90" y="51" width="90" height="68" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.8"/>';
+      // Practice-only: blink the 4 circular segments outside the inscribed rectangle + show diagonal=diameter cue!
+      s += '<path d="M 135 29 A 56 56 0 1 0 135 141 A 56 56 0 1 0 135 29 Z M 90 51 H 180 V 119 H 90 Z" fill-rule="evenodd" class="practice-only anim-blink-area"/>';
+      s += '<line x1="90" y1="119" x2="180" y2="51" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 3" class="practice-only"/>';
+      s += gDot(135,85,2.4) + gLbl(82,47,'D','end') + gLbl(188,47,'C','start') + gLbl(82,126,'A','end') + gLbl(188,126,'B','start') + gLbl(135,76,'O');
       return svgBox(270,162,270,s,hatchDef('r75'));
     }
     case 'ch16-mcq76': {
       var s = '<circle cx="135" cy="85" r="56" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>';
-      s += gLine(79,85,191,85) + gLine(135,85,163,36) + '<path d="M 191 85 A 56 56 0 0 0 163 36" fill="none" stroke="var(--accent)" stroke-width="2.4"/>' + gDot(135,85,2.5);
+      s += gSectorFill(135,85,56,-60,0,'anim-blink-area-alt');
+      s += gLine(79,85,191,85) + gLine(135,85,163,36) + '<path d="M 191 85 A 56 56 0 0 0 163 36" fill="none" stroke="var(--accent)" stroke-width="2.4"/>';
+      s += '<path d="M 191 85 A 56 56 0 0 0 163 36" fill="none" stroke="#EF4444" stroke-width="3.2" class="practice-only anim-blink-stroke"/>' + gDot(135,85,2.5);
       s += gLbl(70,88,'C','end') + gLbl(200,88,'A','start') + gLbl(166,28,'B','start') + gLbl(135,100,'O') + gLbl(149,78,'60°','start','var(--accent)',9.5) + gLbl(188,54,'s','start','var(--accent)',11.5);
       return svgBox(270,162,265,s);
     }
@@ -1957,6 +2080,8 @@ function renderExam(){
 
 function renderMain(){
   const root = document.getElementById('appRoot');
+  const isPractice = (state.tab==='mcq' || state.tab==='cq' || state.tab==='sq');
+  root.classList.toggle('practice-mode', isPractice);
   if(state.tab==='home') root.innerHTML = renderHome();
   else if(state.tab==='mcq') root.innerHTML = renderMcq();
   else if(state.tab==='cq') root.innerHTML = renderCq();
