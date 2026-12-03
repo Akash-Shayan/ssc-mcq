@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="bn" data-theme="ivory">
+<html lang="bn" class="dark" data-theme="mint">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="theme-color" content="#FAF8F5" />
+<meta name="theme-color" content="#020617" />
 <title>SSC 2027 সাধারণ গণিত — One-Man-Army Offline Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root,[data-theme="ivory"]{--bg-canvas:#FAF8F5;--bg-surface:#FFFFFF;--bg-subtle:#F2EFE9;--border-subtle:#E5E0D8;--text-primary:#18181B;--text-secondary:#52525B;--accent:#0F5E63;--accent-soft:#E6F2F3;--accent-ink:#0A474B}
 [data-theme="mint"]{--bg-canvas:#F3F9F6;--bg-surface:#FFFFFF;--bg-subtle:#E7F3ED;--border-subtle:#D2E6DC;--text-primary:#11241D;--text-secondary:#3E594E;--accent:#0D7A58;--accent-soft:#DFF4EC;--accent-ink:#08593F}
@@ -125,8 +128,32 @@ th{background:var(--bg-subtle);font-weight:700}
 @keyframes diagRotGlow{0%,100%{opacity:0.5}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.practice-mode .anim-blink-area,.practice-mode .anim-blink-area-alt,.practice-mode .anim-blink-stroke,.practice-mode .anim-blink-angle,.practice-mode .anim-trace,.practice-mode .anim-pulse-dot,.practice-mode .anim-bar,.practice-mode .anim-rot-1,.practice-mode .anim-rot-2{animation:none!important;stroke-dashoffset:0!important}}
 @media print{.no-print{display:none!important}body{padding-bottom:0}}
+
+/* Index.html Clean Minimal Dark + Emerald Design System */
+.dark,.dark[data-theme="mint"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#10B981;--accent-soft:rgba(16,185,129,0.14);--accent-ink:#34D399}
+.dark[data-theme="ivory"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#2DD4BF;--accent-soft:rgba(45,212,191,0.14);--accent-ink:#5EEAD4}
+.dark[data-theme="sky"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#38BDF8;--accent-soft:rgba(56,189,248,0.14);--accent-ink:#7DD3FC}
+.dark[data-theme="lavender"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#A78BFA;--accent-soft:rgba(167,139,250,0.14);--accent-ink:#C4B5FD}
+.dark[data-theme="peach"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#FB923C;--accent-soft:rgba(251,146,60,0.14);--accent-ink:#FDBA74}
+.dark[data-theme="rose"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#FB7185;--accent-soft:rgba(251,113,133,0.14);--accent-ink:#FDA4AF}
+html,body{font-family:"Plus Jakarta Sans","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,sans-serif !important}
+body{background-color:var(--bg-canvas);background-image:radial-gradient(at 12% 10%,var(--accent-soft) 0px,transparent 48%),radial-gradient(at 88% 16%,rgba(45,212,191,0.08) 0px,transparent 46%),linear-gradient(to right,rgba(148,163,184,0.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,0.05) 1px,transparent 1px);background-size:100% 100%,100% 100%,40px 40px,40px 40px;background-attachment:fixed}
+.header{background:rgba(255,255,255,0.84) !important;backdrop-filter:blur(12px) !important;border-bottom:1px solid var(--border-subtle) !important}
+.dark .header{background:rgba(2,6,23,0.82) !important}
+.card{background:var(--bg-surface);backdrop-filter:blur(8px);border:1px solid var(--border-subtle);border-radius:16px;box-shadow:none}
+.brand-badge{background:linear-gradient(135deg,var(--accent),#0D9488) !important;border-radius:10px}
+.nav-btn{border-radius:10px;transition:all .15s ease}
+.nav-btn:hover{color:var(--text-primary);background:var(--bg-subtle)}
+.nav-btn.active{background:var(--accent-soft);color:var(--accent-ink)}
+.btn{transition:all .15s ease;border-radius:11px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#0D9488);border-color:transparent;color:#fff}
+.diag-box{background:var(--bg-surface);border-radius:14px}
+.home-portal-link{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-subtle);color:var(--text-secondary);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;transition:all .15s ease}
+.home-portal-link:hover{border-color:var(--accent);color:var(--accent-ink)}
+
 </style>
-</head>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="fs-md">
 <header class="header no-print">
   <div class="header-inner">
@@ -139,6 +166,7 @@ th{background:var(--bg-subtle);font-weight:700}
     </button>
     <nav class="nav-desktop" id="desktopNav"></nav>
     <div class="actions">
+      <a href="index.html" class="home-portal-link" title="মূল পোর্টালে ফিরে যান">← পোর্টাল</a>
       <button type="button" class="icon-btn" id="darkBtn" onclick="toggleDark()" title="ডার্ক/লাইট মোড">🌙</button>
       <button type="button" class="icon-btn" onclick="togglePanel()" title="থিম ও ফন্ট">🎨 <span class="hide-sm">থিম</span></button>
     </div>
@@ -170,8 +198,8 @@ function saveLS(k, v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const state = {
   tab: 'home',
   chapter: 'all',
-  theme: loadLS(SK.theme, 'ivory'),
-  dark: loadLS(SK.dark, false),
+  theme: loadLS(SK.theme, 'mint'),
+  dark: loadLS(SK.dark, true),
   fs: loadLS(SK.fs, 'md'),
   panelOpen: false,
   mcqAns: loadLS(SK.mcqAns, {}),
@@ -1607,7 +1635,7 @@ function applyTheme(){
 }
 
 function toggleDark(){ state.dark = !state.dark; applyTheme(); if(state.panelOpen) renderPopover(); }
-function setTheme(id){ state.dark = false; state.theme = id; applyTheme(); renderPopover(); }
+function setTheme(id){ state.theme = id; applyTheme(); renderPopover(); }
 function setFs(fs){ state.fs = fs; applyTheme(); renderPopover(); }
 function togglePanel(){ state.panelOpen = !state.panelOpen; renderPopover(); }
 function renderPopover(){
