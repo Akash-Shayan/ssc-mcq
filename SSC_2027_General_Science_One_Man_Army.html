@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn" data-theme="ivory"><head>
+<html lang="bn" class="dark" data-theme="mint"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7,6 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FAF8F5">
 <title>SSC 2027 সাধারণ বিজ্ঞান — One-Man-Army Offline Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root,[data-theme="ivory"]{--bg-canvas:#FAF8F5;--bg-surface:#FFFFFF;--bg-subtle:#F2EFE9;--border-subtle:#E5E0D8;--text-primary:#18181B;--text-secondary:#52525B;--accent:#0F5E63;--accent-soft:#E6F2F3;--accent-ink:#0A474B}
 [data-theme="mint"]{--bg-canvas:#F3F9F6;--bg-surface:#FFFFFF;--bg-subtle:#E7F3ED;--border-subtle:#D2E6DC;--text-primary:#11241D;--text-secondary:#3E594E;--accent:#0D7A58;--accent-soft:#DFF4EC;--accent-ink:#08593F}
@@ -85,8 +88,56 @@ th{background:var(--bg-surface);font-weight:700}
 .fs-lg .qtext{font-size:18px}
 .hidden{display:none!important}
 @media print{.no-print{display:none!important}body{padding-bottom:0}}
+
+/* Index.html Clean Minimal Dark + Emerald Design System */
+.dark,.dark[data-theme="mint"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#10B981;--accent-soft:rgba(16,185,129,0.14);--accent-ink:#34D399}
+.dark[data-theme="ivory"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#2DD4BF;--accent-soft:rgba(45,212,191,0.14);--accent-ink:#5EEAD4}
+.dark[data-theme="sky"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#38BDF8;--accent-soft:rgba(56,189,248,0.14);--accent-ink:#7DD3FC}
+.dark[data-theme="lavender"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#A78BFA;--accent-soft:rgba(167,139,250,0.14);--accent-ink:#C4B5FD}
+.dark[data-theme="peach"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#FB923C;--accent-soft:rgba(251,146,60,0.14);--accent-ink:#FDBA74}
+.dark[data-theme="rose"]{--bg-canvas:#020617;--bg-surface:rgba(15,23,42,0.88);--bg-subtle:#1E293B;--border-subtle:rgba(148,163,184,0.18);--text-primary:#F1F5F9;--text-secondary:#94A3B8;--accent:#FB7185;--accent-soft:rgba(251,113,133,0.14);--accent-ink:#FDA4AF}
+html,body{font-family:"Plus Jakarta Sans","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,sans-serif !important}
+body{background-color:var(--bg-canvas);background-image:radial-gradient(at 12% 10%,var(--accent-soft) 0px,transparent 48%),radial-gradient(at 88% 16%,rgba(45,212,191,0.08) 0px,transparent 46%),linear-gradient(to right,rgba(148,163,184,0.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,0.05) 1px,transparent 1px);background-size:100% 100%,100% 100%,40px 40px,40px 40px;background-attachment:fixed}
+.header{background:rgba(255,255,255,0.84) !important;backdrop-filter:blur(12px) !important;border-bottom:1px solid var(--border-subtle) !important}
+.dark .header{background:rgba(2,6,23,0.82) !important}
+.card{background:var(--bg-surface);backdrop-filter:blur(8px);border:1px solid var(--border-subtle);border-radius:16px;box-shadow:none}
+.brand-badge{background:linear-gradient(135deg,var(--accent),#0D9488) !important;border-radius:10px}
+.nav-btn{border-radius:10px;transition:all .15s ease}
+.nav-btn:hover{color:var(--text-primary);background:var(--bg-subtle)}
+.nav-btn.active{background:var(--accent-soft);color:var(--accent-ink)}
+.btn{transition:all .15s ease;border-radius:11px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#0D9488);border-color:transparent;color:#fff}
+.diag-box{background:var(--bg-surface);border-radius:14px}
+.home-portal-link{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-subtle);color:var(--text-secondary);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;transition:all .15s ease}
+.home-portal-link:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+/* Practice-mode interactive diagram animations (disabled in Exam mode) */
+.practice-only{display:none}
+.practice-mode .practice-only{display:inline}
+.practice-mode .anim-blink-area{fill:#F59E0B;fill-opacity:0.26;animation:diagBlinkArea 1.65s ease-in-out infinite;pointer-events:none}
+.practice-mode .anim-blink-area-alt{fill:#10B981;fill-opacity:0.22;animation:diagBlinkAreaAlt 1.65s ease-in-out infinite;pointer-events:none}
+.dark .practice-mode .anim-blink-area{fill:#FBBF24}
+.dark .practice-mode .anim-blink-area-alt{fill:#34D399}
+.practice-mode .anim-blink-stroke{animation:diagBlinkStroke 1.5s ease-in-out infinite;pointer-events:none}
+.practice-mode .anim-blink-angle{fill:#F59E0B;fill-opacity:0.24;stroke:#F59E0B;animation:diagBlinkAngle 1.55s ease-in-out infinite;pointer-events:none}
+.practice-mode .anim-trace{stroke-dasharray:360;stroke-dashoffset:360;animation:diagTrace 2.2s cubic-bezier(.22,1,.36,1) infinite alternate;pointer-events:none}
+.practice-mode .anim-pulse-dot{transform-box:fill-box;transform-origin:center;animation:diagPulseDot 1.45s ease-in-out infinite}
+.practice-mode .anim-bar{transform-box:fill-box;transform-origin:bottom center;animation:diagBarGrow .85s cubic-bezier(.22,1,.36,1) both}
+.practice-mode .anim-rot-1{animation:diagRotGlow 2.4s ease-in-out infinite}
+.practice-mode .anim-rot-2{animation:diagRotGlow 2.4s ease-in-out .8s infinite}
+@keyframes diagBlinkArea{0%,100%{fill:#F59E0B;fill-opacity:0.15}50%{fill:#EF4444;fill-opacity:0.46}}
+@keyframes diagBlinkAreaAlt{0%,100%{fill:var(--accent);fill-opacity:0.14}50%{fill:#10B981;fill-opacity:0.38}}
+@keyframes diagBlinkStroke{0%,100%{stroke:var(--accent);stroke-opacity:0.65}50%{stroke:#F59E0B;stroke-opacity:1;stroke-width:2.8}}
+@keyframes diagBlinkAngle{0%,100%{fill:#F59E0B;fill-opacity:0.14;stroke:var(--accent)}50%{fill:#EF4444;fill-opacity:0.40;stroke:#EF4444}}
+@keyframes diagTrace{0%,12%{stroke-dashoffset:360}78%,100%{stroke-dashoffset:0}}
+@keyframes diagPulseDot{0%,100%{transform:scale(1);opacity:0.88}50%{transform:scale(1.55);opacity:1}}
+@keyframes diagBarGrow{0%{transform:scaleY(0.2);opacity:0.45}100%{transform:scaleY(1);opacity:1}}
+@keyframes diagRotGlow{0%,100%{opacity:0.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.practice-mode .anim-blink-area,.practice-mode .anim-blink-area-alt,.practice-mode .anim-blink-stroke,.practice-mode .anim-blink-angle,.practice-mode .anim-trace,.practice-mode .anim-pulse-dot,.practice-mode .anim-bar,.practice-mode .anim-rot-1,.practice-mode .anim-rot-2{animation:none!important;stroke-dashoffset:0!important}}
+
 </style>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.0.4"></script><style>.aistudio-hover-highlight { box-shadow: inset 0 0 0 0.5px white, inset 0 0 0 1.5px rgba(128,128,128,0.6) !important; }.aistudio-active-highlight { outline: 2px solid #87a9ff !important; outline-offset: -2px !important; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.3), inset 0 0 0 0.5px rgba(0,0,0,0.3) !important; }.aistudio-generating-blur { filter: blur(5px) grayscale(100%) brightness(28%) !important; transition: filter 0.3s ease; }#aistudio-focus-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: #87a9ff; border-radius: 12px; z-index: 10000; padding: 8px; color: #32302c; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }#aistudio-hover-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: rgba(128,128,128,0.6); border-radius: 12px; z-index: 10000; padding: 8px; color: white; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }.aistudio-img-icon { display: none; vertical-align: middle; pointer-events: auto; cursor: pointer; }.aistudio-img-icon.visible { display: inline-flex; }#aistudio-focus-mode-tag .aistudio-img-icon { position: relative; width: 26px; height: 26px; background: #32302c; border-radius: 6px; margin: -4px -4px -4px 0; }#aistudio-focus-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-hover-mode-tag .aistudio-img-icon { position: relative; width: 18px; height: 18px; margin-left: 4px; }#aistudio-hover-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-focus-mode-tag .aistudio-img-icon:hover, #aistudio-hover-mode-tag .aistudio-img-icon:hover { background: #424242 !important; }#aistudio-focus-mode-tag .aistudio-img-icon:active, #aistudio-hover-mode-tag .aistudio-img-icon:active { background: #393f51 !important; }</style></head>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.0.4"></script><style>.aistudio-hover-highlight { box-shadow: inset 0 0 0 0.5px white, inset 0 0 0 1.5px rgba(128,128,128,0.6) !important; }.aistudio-active-highlight { outline: 2px solid #87a9ff !important; outline-offset: -2px !important; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.3), inset 0 0 0 0.5px rgba(0,0,0,0.3) !important; }.aistudio-generating-blur { filter: blur(5px) grayscale(100%) brightness(28%) !important; transition: filter 0.3s ease; }#aistudio-focus-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: #87a9ff; border-radius: 12px; z-index: 10000; padding: 8px; color: #32302c; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }#aistudio-hover-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: rgba(128,128,128,0.6); border-radius: 12px; z-index: 10000; padding: 8px; color: white; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }.aistudio-img-icon { display: none; vertical-align: middle; pointer-events: auto; cursor: pointer; }.aistudio-img-icon.visible { display: inline-flex; }#aistudio-focus-mode-tag .aistudio-img-icon { position: relative; width: 26px; height: 26px; background: #32302c; border-radius: 6px; margin: -4px -4px -4px 0; }#aistudio-focus-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-hover-mode-tag .aistudio-img-icon { position: relative; width: 18px; height: 18px; margin-left: 4px; }#aistudio-hover-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-focus-mode-tag .aistudio-img-icon:hover, #aistudio-hover-mode-tag .aistudio-img-icon:hover { background: #424242 !important; }#aistudio-focus-mode-tag .aistudio-img-icon:active, #aistudio-hover-mode-tag .aistudio-img-icon:active { background: #393f51 !important; }</style><script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="fs-md">
 <header class="header no-print">
   <div class="header-inner">
@@ -99,6 +150,7 @@ th{background:var(--bg-surface);font-weight:700}
     </button>
     <nav class="nav-desktop" id="desktopNav"></nav>
     <div class="actions">
+      <a href="index.html" class="home-portal-link" title="মূল পোর্টালে ফিরে যান">← পোর্টাল</a>
       <button type="button" class="icon-btn" id="darkBtn" onclick="toggleDark()" title="ডার্ক/লাইট মোড">🌙</button>
       <button type="button" class="icon-btn" onclick="togglePanel()" title="থিম ও ফন্ট">🎨 <span class="hide-sm">থিম</span></button>
     </div>
@@ -129,8 +181,8 @@ function saveLS(k, v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const state = {
   tab: 'home',
   chapter: 'all',
-  theme: loadLS(SK.theme, 'ivory'),
-  dark: loadLS(SK.dark, false),
+  theme: loadLS(SK.theme, 'mint'),
+  dark: loadLS(SK.dark, true),
   fs: loadLS(SK.fs, 'md'),
   panelOpen: false,
   mcqAns: loadLS(SK.mcqAns, {}),
@@ -198,7 +250,7 @@ function applyTheme(){
 }
 
 function toggleDark(){ state.dark = !state.dark; applyTheme(); if(state.panelOpen) renderPopover(); }
-function setTheme(id){ state.dark = false; state.theme = id; applyTheme(); renderPopover(); }
+function setTheme(id){ state.theme = id; applyTheme(); renderPopover(); }
 function setFs(fs){ state.fs = fs; applyTheme(); renderPopover(); }
 function togglePanel(){ state.panelOpen = !state.panelOpen; renderPopover(); }
 function renderPopover(){
@@ -259,8 +311,8 @@ function renderDiagram(){ return ''; }
 
 function downloadSelfHtml(){
   const clone = document.documentElement.cloneNode(true);
-  clone.dataset.theme = 'ivory';
-  clone.classList.remove('dark');
+  clone.dataset.theme = 'mint';
+  clone.classList.add('dark');
   const bd = clone.querySelector('body');
   if(bd) bd.className = 'fs-md';
   ['appRoot','desktopNav','mobileNav','themePopover'].forEach(id=>{
@@ -678,6 +730,8 @@ function renderExam(){
 
 function renderMain(){
   const root = document.getElementById('appRoot');
+  const isPractice = (state.tab==='mcq' || state.tab==='cq' || state.tab==='sq' || state.tab==='review');
+  root.classList.toggle('practice-mode', isPractice);
   if(state.tab==='home') root.innerHTML = renderHome();
   else if(state.tab==='mcq') root.innerHTML = renderMcq();
   else if(state.tab==='cq') root.innerHTML = renderCq();
