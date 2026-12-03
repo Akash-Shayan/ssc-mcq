@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="dark" data-theme="emerald-teal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,12 +25,12 @@
     (function () {
       try {
         var savedMode = localStorage.getItem('ssc-mcq-mode');
-        var prefersDark =
-          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (savedMode === 'dark' || (!savedMode && prefersDark)) {
+        if (savedMode !== 'light') {
           document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
         }
-        var savedTheme = localStorage.getItem('ssc-mcq-theme') || 'sky-indigo';
+        var savedTheme = localStorage.getItem('ssc-mcq-theme') || 'emerald-teal';
         document.documentElement.setAttribute('data-theme', savedTheme);
       } catch (e) {}
     })();
@@ -219,8 +219,21 @@
       background: rgba(148, 163, 184, 0.45);
       border-radius: 9999px;
     }
+    .subject-card:hover, .chapter-btn:hover {
+      border-color: var(--accent-primary) !important;
+    }
+    .subject-card:hover .subject-title,
+    .subject-card:hover .subject-arrow,
+    .subject-card:hover .subject-arrow-ext,
+    .chapter-btn:hover .chap-title {
+      color: var(--accent-primary) !important;
+    }
+    .chapter-btn:hover .chap-badge {
+      background-color: var(--accent-primary) !important;
+      color: #ffffff !important;
+    }
   </style>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="relative min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 artistic-backdrop transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100">
 
   <!-- Subtle Grid + 3D Science/Math/Chemistry Canvas -->
@@ -810,7 +823,7 @@
 
     // Theme & Dark Mode Controls
     function updateThemeButtons() {
-      const activeTheme = document.documentElement.getAttribute('data-theme') || 'sky-indigo';
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'emerald-teal';
       document.querySelectorAll('.theme-btn').forEach((btn) => {
         const isActive = btn.getAttribute('data-theme-btn') === activeTheme;
         btn.setAttribute('aria-pressed', String(isActive));
