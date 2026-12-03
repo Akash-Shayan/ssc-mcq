@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn" class="light">
+<html lang="bn" class="dark" data-theme="light-dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,14 +53,22 @@
     }
 
     html.dark[data-theme="light-dark"] {
-      --t-bg: #21272B;
-      --t-card: #2A3237;
-      --t-soft: #333C42;
-      --t-border: #414D55;
-      --t-accent: #8FD4B6;
-      --t-btn: #3B725B;
-      --t-glow-1: rgba(143, 212, 182, 0.13);
-      --t-glow-2: rgba(167, 219, 186, 0.09);
+      --t-bg: #020617;
+      --t-card: #0F172A;
+      --t-soft: #1E293B;
+      --t-border: #1E293B;
+      --t-accent: #34D399;
+      --t-btn: #059669;
+      --t-glow-1: rgba(52, 211, 153, 0.14);
+      --t-glow-2: rgba(45, 212, 191, 0.12);
+    }
+    html.dark body {
+      background-image:
+        radial-gradient(at 12% 10%, var(--t-glow-1) 0px, transparent 48%),
+        radial-gradient(at 88% 16%, var(--t-glow-2) 0px, transparent 46%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
 
     html.dark[data-theme="dark-purple"] {
@@ -250,7 +258,7 @@
       animation: popIn 0.22s ease-out forwards;
     }
   </style>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script><script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="text-[#16241C] dark:text-[#ECF4EE] min-h-screen transition-colors duration-200 selection:bg-[#52B788] selection:text-white">
 
   <!-- Toast Notification -->
@@ -2973,7 +2981,7 @@
             state.lastSavedContext = parsed.lastSavedContext;
           }
         }
-        const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+        const savedTheme = localStorage.getItem(THEME_KEY) || "light-dark";
         applyTheme(savedTheme);
       } catch (e) {
         console.warn("Could not read saved progress:", e);
