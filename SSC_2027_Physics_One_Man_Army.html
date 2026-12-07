@@ -355,6 +355,22 @@ th{background:var(--bg-surface);font-weight:700}
 @keyframes ansMercRise{0%{transform:scaleY(0.55)}100%{transform:scaleY(1)}}
 @keyframes ansRayDraw{0%{stroke-dashoffset:260}75%,100%{stroke-dashoffset:0}}
 @keyframes ansRoadDash{to{stroke-dashoffset:-36}}
+.practice-mode .anim-boat-p{animation:ansBoatCross 3s cubic-bezier(.3,.7,.3,1) infinite}
+.practice-mode .anim-boat-q{animation:ansBoatCross 3s .12s cubic-bezier(.5,.2,.4,1) infinite}
+.practice-mode .anim-slide-straight{animation:ansPush 2.4s linear infinite}
+.practice-mode .anim-fork-l{transform-origin:165px 86px;animation:ansForkL .32s ease-in-out infinite alternate}
+.practice-mode .anim-fork-r{transform-origin:175px 86px;animation:ansForkR .32s ease-in-out infinite alternate}
+.practice-mode .anim-magnet-slide{animation:ansMagnet 2.4s ease-in-out infinite alternate}
+.practice-mode .anim-rope-pull{animation:ansRopePull 2.2s ease-in-out infinite alternate}
+.practice-mode .anim-elec-drift{animation:ansPush 2s linear infinite}
+.practice-mode .ans-mini .anim-slide-straight{animation:ansMiniPush 2.4s linear infinite}
+.practice-mode .ans-mini .anim-push-grp{animation:ansMiniPush 2.6s ease-in-out infinite}
+@keyframes ansBoatCross{0%{transform:translateX(0px) translateY(0px)}50%{transform:translateX(116px) translateY(-1.5px)}82%,100%{transform:translateX(218px) translateY(0px)}}
+@keyframes ansForkL{0%{transform:rotate(0deg)}100%{transform:rotate(-5deg)}}
+@keyframes ansForkR{0%{transform:rotate(0deg)}100%{transform:rotate(5deg)}}
+@keyframes ansMagnet{0%{transform:translateX(0px)}100%{transform:translateX(56px)}}
+@keyframes ansRopePull{0%{transform:translateX(-8px)}100%{transform:translateX(8px)}}
+@keyframes ansMiniPush{0%,100%{transform:translateX(0px)}55%{transform:translateX(26px)}}
 @media (prefers-reduced-motion:reduce){.practice-mode [class*="anim-"],.practice-mode .card,.practice-mode .opt-btn,.practice-mode .exp-reveal,.practice-mode .cq-ans-reveal,.practice-mode .sq-ans-reveal,.practice-mode .sq-flashcard{animation:none!important;transform:none!important;stroke-dashoffset:0!important;transition:none!important}}</style>
 </head>
 <body class="fs-md">
@@ -844,97 +860,165 @@ function pickAnsAnimType(kind, item, sub){
   const txt = (isKh && !/উদ্দীপক/.test(subOnly)) ? subOnly : [
     item.topic || '', stemOnly, item.question || '', qOnly, sub ? (sub.answer || '') : (item.answer || '')
   ].join(' ').toLowerCase();
+  const hasCar = /(গাড়ি|গাড়ি|মোটর ?সাইকেল|মোটরসাইকেল|ট্রাক|বাসটি|বাসের)/.test(txt) || /(^|\s|[.,(])কার(টি|দ্বয়|দুটি|টির|ের)?(\s|$|[.,)])/.test(txt);
 
-  // Cross-chapter SQ & ক/খ micro-topics
+  // Cross-chapter micro-topics
   if(isKh || kind === 'sq'){
     if(/1\s*j\b|এক জুল/.test(qOnly)) return 'work_1j';
     if(/কর্মদক্ষতা/.test(qOnly)) return 'efficiency_io';
-    if(/বজ্রপাত|বজ্র|শলাকা/.test(qOnly)) return 'lightning_thunder';
-    if(/মাধ্যম|কঠিন|বায়বীয়/.test(qOnly) && ch === 7) return 'sound_media_speed';
+    if(/বজ্রপাত|বজ্র|শলাকা/.test(qOnly) && ch !== 7 && ch !== 2) return 'lightning_thunder';
+    if(/ঘনত্ব|কঠিন|বায়বীয়|বায়বীয়/.test(qOnly) && ch === 7) return 'sound_media_speed';
     if(/তীব্রতা|প্রাবল্য/.test(qOnly) && ch === 7) return 'sound_intensity';
     if(/আবেশ/.test(qOnly) && ch === 10) return 'electro_induction';
-    if(/একক|মৌলিক রাশি|লব্ধ রাশি|মাত্রা/.test(qOnly) && ch === 1) return 'quantities_dims';
   }
 
   if(ch === 1){
-    if(/স্ক্রু|পিচ|pitch|ন্যূনাঙ্ক|তারের ব্যাস/.test(qOnly) || (/স্ক্রু|পিচ/.test(txt) && !/ভার্নিয়ার/.test(qOnly))) return 'screw_gauge';
-    if(/আয়তন.*ত্রুটি|আপেক্ষিক ত্রুটি/.test(qOnly) || (lbl === 'ঘ' && /ত্রুটি/.test(txt))) return 'error_percent_cube';
-    if(/ত্রুটি|শতকরা|চূড়ান্ত|ব্যাসার্ধ/.test(txt)) return 'error_percent';
-    if(/ভার্নিয়ার|ক্যালিপার্স|সমপাতন|vc/.test(txt)) return 'vernier_caliper';
+    if(/এককের উপর নির্ভর|এককের ওপর নির্ভর/.test(qOnly)) return 'unit_dependency_dual';
+    if(/লব্ধ ?রাশি/.test(qOnly)) return 'derived_quantity_chain';
+    if(/ভার্নিয়ার ধ্রুবক সার্বজনীন/.test(qOnly)) return 'two_calipers_vc_dual';
+    if(/তারের ব্যাস পরিমাপে স্লাইড ক্যালিপার্স|অধিকতর সূক্ষ্ম দৈর্ঘ্য/.test(qOnly)) return 'caliper_vs_screw_dual';
+    if(/স্ক্রু|পিচ|pitch|ন্যূনাঙ্ক/.test(qOnly)) return 'screw_gauge';
+    if(/ক্ষেত্রফলে.*ত্রুটি/.test(qOnly)) return 'area_error_rect';
+    if(/আয়তন.*ত্রুটি/.test(qOnly) || (lbl === 'ঘ' && /ঘনক|আয়তন/.test(txt) && /ত্রুটি/.test(txt))) return 'error_percent_cube';
+    if(/ভার্নিয়ার|সমপাতন|বস্তুটির দৈর্ঘ্য|'a' এর মান/.test(qOnly)) return 'vernier_caliper';
+    if(/ত্রুটি|ব্যাস পরিমাপের/.test(qOnly)) return 'error_percent';
     return 'quantities_dims';
   }
 
   if(ch === 2){
-    if(/সেতু|প্ল্যাটফর্ম|দৈর্ঘ্য নির্ণয়/.test(qOnly) && /গাড়ি|ট্রেন/.test(txt)) return 'car_bridge_pass';
-    if(/লেখচিত্র|গ্রাফ/.test(qOnly)) return 'vt_graph_anim';
-    if(/ব্রেক/.test(txt) && /কোন গাড়ি|বেশি দূরত্ব|তুলনা/.test(qOnly)) return 'two_cars_brake_dual';
-    if(/ব্রেক|থেমে|মন্দন/.test(qOnly) || (/ব্রেক/.test(txt) && !/পৌঁছ|দূরত্ব.*সীমা/.test(qOnly))) return 'car_brake';
-    if(/সংঘর্ষ|মুখোমুখি|পরস্পর থেকে/.test(txt)) return 'two_cars_collide';
+    // SQs & conceptual questions first (NO cars on theory/definitions!)
+    if(kind === 'sq' || isKh){
+      if(/সুর ?শলাকা/.test(qOnly)) return 'tuning_fork_vibration';
+      if(/নিক্ষিপ্ত বস্তুর বেগ ক্রমান্বয়ে হ্রাস/.test(qOnly)) return 'throw_fall_dual';
+      if(/পড়ন্ত বস্তুর|মুক্তভাবে পড়ন্ত/.test(qOnly)) return 'falling_laws_anim';
+      if(/সকল ঘূর্ণন গতি পর্যা/.test(qOnly)) return 'rot_not_periodic_dual';
+      if(/পেন্ডুলাম|সকল সরল-স্পন্দন|সরল-স্পন্দন/.test(qOnly)) return 'pendulum_vs_periodic_dual';
+      if(/দোলন গতি|স্পন্দন গতি/.test(qOnly)) return 'pendulum_osc';
+      if(/ঘূর্ণন গতি|সমদ্রুতিতে চলমান/.test(qOnly)) return 'wheel_rot';
+      if(/পর্যায়বৃত্ত গতি|ঘড়ির কাঁটার/.test(qOnly)) return 'periodic_clock';
+      if(/চলন গতি/.test(qOnly)) return 'translatory_motion';
+      if(/সরণ|অতিক্রান্ত দূরত্ব|গড় বেগ শূন্য/.test(qOnly)) return 'displacement_path_dual';
+      if(/ভেক্টর|দ্রুতি ও বেগের|বেগ কাকে|দ্রুতি কাকে|গড় দ্রুতি/.test(qOnly)) return 'vector_vs_scalar_dual';
+      if(/সুষম বেগে চলমান বস্তুর গতিপথ/.test(qOnly)) return 'uniform_vel_straight';
+      if(/ত্বরণ কাকে|সুষম ত্বরণ|সমত্বরণ|মন্দন কাকে/.test(qOnly)) return 'accel_decel_dual';
+    }
     if(/নৌকা|স্রোত/.test(txt)){
       return (lbl === 'ঘ' || /প্রস্থ|অপর তীর/.test(qOnly)) ? 'river_width_boat' : 'two_boats_race';
     }
-    if(/সীমা|রীমা|সাব্বির|সাইকেল|হেঁটে|দৌড়|ব্যক্তি|লোক|ছেলে|বালক|স্কুল|বিদ্যালয়|বাড়ি|সরণ|গড় বেগ/.test(txt)){
-      if(lbl === 'ঘ' && /একসাথে|পৌঁছ|সম্ভব|সীমা.*রীমা/.test(qOnly)) return 'two_people_run_dual';
-      if(/মন্দন/.test(qOnly)) return 'car_brake';
+    if(/সেতু|প্ল্যাটফর্ম|দৈর্ঘ্য নির্ণয়/.test(qOnly) && hasCar) return 'car_bridge_pass';
+    if(/লাইটপোস্ট.*বেগে/.test(qOnly)) return 'car_pass_post';
+    if(/মোটর ?সাইকেল|মোটরসাইকেল|একের অধিক|অতিক্রম|পেছন/.test(qOnly) && hasCar) return 'two_cars_chase_dual';
+    if(/লেখচিত্র|গ্রাফ|oc পথ/.test(qOnly) || (/লেখচিত্র/.test(stemOnly) && !/১ম গাড়ি|২য় গাড়ি|লাইটপোস্ট/.test(qOnly))) return 'vt_graph_anim';
+    if(/ব্রেক/.test(txt) && /কোন গাড়ি|বেশি দূরত্ব|তুলনা/.test(qOnly)) return 'two_cars_brake_dual';
+    if(/ব্রেক/.test(qOnly) || (/ব্রেক/.test(txt) && !/পৌঁছ|দূরত্ব.*সীমা/.test(qOnly))) return 'car_brake';
+    if(/সংঘর্ষ|মুখোমুখি|পরস্পর থেকে/.test(txt)) return 'two_cars_collide';
+    if(/সীমা|রীমা|সাব্বির|বাইসাইকেল|হেঁটে|দৌড়|ব্যক্তি|লোক|ছেলে|বালক|স্কুল|বিদ্যালয়|বাড়ি/.test(txt)){
+      if(lbl === 'ঘ' && /সীমা.*রীমা|একসাথে/.test(qOnly)) return 'two_people_run_dual';
+      if(/মন্দন/.test(qOnly)) return 'accel_decel_dual';
       return 'man_walk_disp';
     }
-    if(/বেগ একই|কখন.*বেগ/.test(qOnly) && /গাড়ি|কার/.test(txt)) return 'cars_vel_match';
-    if(/একের অধিক|অতিক্রম|পেছন/.test(qOnly) && /গাড়ি|কার/.test(txt)) return 'two_cars_chase_dual';
-    if(/গাড়ি|কার|মোটর ?সাইকেল|যানবাহন|ট্রাক|বাস/.test(txt) && !/লেখচিত্র|গ্রাফ|সারণি/.test(qOnly)){
-      return (lbl === 'ঘ') ? 'two_cars_chase_dual' : 'two_cars_chase';
+    if(/পড়ন্ত|নিক্ষেপ|নিক্ষিপ্ত|খাড়া|ভূপৃষ্ঠ|অভিকর্ষ|উচ্চতায়/.test(txt)){
+      return (lbl === 'ঘ' || /কত সময় পর|মিলিত|দুইবার/.test(qOnly)) ? 'throw_fall_dual' : 'free_fall_up';
     }
-    if(/দোলন|পেন্ডুলাম|স্পন্দন|কম্পন|সুর ?শলাকা/.test(txt)) return 'pendulum_osc';
-    if(/ঘূর্ণন|ঘড়ি|বৃত্ত|সমদ্রুতি/.test(txt)) return 'wheel_rot';
-    if(/পড়ন্ত|নিক্ষেপ|নিক্ষিপ্ত|খাড়া|উপরে|ভূমি|অভিকর্ষ/.test(txt)){
-      return (lbl === 'ঘ' || /কত সময় পর|মিলিত/.test(qOnly)) ? 'throw_fall_dual' : 'free_fall_up';
+    if(/বেগ একই|কখন.*বেগ/.test(qOnly) && hasCar) return 'cars_vel_match';
+    if(/সারণি|তালিকা|x এর মান|পৌঁছাতে পারবে/.test(txt) && hasCar && !/অপর|২য় গাড়ি|১ম গাড়ি/.test(txt)) return 'single_car_accel';
+    if(hasCar){
+      if(/২য় গাড়ি|১ম গাড়ি/.test(txt)) return (lbl === 'ঘ') ? 'two_cars_chase_dual' : 'two_cars_chase';
+      return 'single_car_accel';
     }
-    if(/সারণি|ত্বরণ/.test(txt)) return 'vt_graph_anim';
-    return 'two_cars_chase';
+    if(/দোলন|পেন্ডুলাম|স্পন্দন/.test(txt)) return 'pendulum_osc';
+    if(/ঘূর্ণন|ঘড়ি|বৃত্ত/.test(txt)) return 'wheel_rot';
+    return 'vt_graph_anim';
   }
 
   if(ch === 3){
-    if(/ভরবেগের সংরক্ষণ|স্থিতিস্থাপক/.test(qOnly)) return /স্থিতিস্থাপক/.test(qOnly) ? 'elastic_inelastic_dual' : 'collision_momentum_dual';
+    if(kind === 'sq' || isKh){
+      if(/টেনশন/.test(qOnly)) return 'tension_rope';
+      if(/জড়তা/.test(qOnly)) return 'inertia_bus';
+      if(/মৌলিক বল|ক্রিয়া ও প্রতিক্রিয়া/.test(qOnly)) return 'newton_force_types';
+      if(/সাম্য বল|অসাম্য বল/.test(qOnly)) return 'balanced_vs_unbalanced_dual';
+      if(/অভিকর্ষজ ত্বরণ|পৃথিবীর কেন্দ্রে/.test(qOnly)) return 'earth_gravity_center';
+      if(/ঘর্ষণ বল/.test(qOnly)) return 'man_push_block';
+      if(/বলের ঘাত|ভরবেগ কাকে|বল কাকে/.test(qOnly)) return 'force_momentum_intro';
+      if(/ভরবেগের সংরক্ষণ/.test(qOnly)) return 'collision_momentum_dual';
+      if(/অসমান ভরের.*গাড়ির.*সংঘর্ষ/.test(qOnly)) return 'collision_small_vs_large_dual';
+      if(/কর্দমাক্ত|অমসৃণ রাস্তায়|প্রয়োজনীয় উপদ্রব/.test(qOnly)) return 'muddy_road_vs_rough_dual';
+      if(/প্রবাহী ঘর্ষণ|আবর্ত ঘর্ষণ/.test(qOnly)) return 'fluid_rolling_friction_dual';
+    }
+    if(/স্থিতিস্থাপক/.test(qOnly)) return 'elastic_inelastic_dual';
+    if(/ভরবেগের সংরক্ষণ/.test(qOnly)) return 'collision_momentum_dual';
     if(/মার্বেল/.test(txt)) return 'collision_marbles';
     if(/সংঘর্ষ|মুখোমুখি/.test(txt)) return 'two_cars_collide';
-    if(/কপিকল|A বস্তু.*ত্বরণ/.test(qOnly) && /দৃশ্যপট/.test(stemOnly)) return 'pulley_dual';
+    if(/দৃশ্যপট-১ এর a বস্তু|কপিকল/.test(qOnly) || (/t_{1}/.test(subOnly) && /6\(g - a\)/.test(subOnly))) return 'pulley_dual';
     if(/গড়িয়ে|হেলানো|ঘর্ষণ সহগ|স্থির থাকবে/.test(qOnly)) return 'inclined_plane_slide';
-    if(/টেনশন|জড়তা|বাস|থেমে/.test(txt)) return 'inertia_bus';
     if(/হাঁটা|কর্দম|জুতা/.test(txt)) return 'man_walk_friction';
-    if(/মৌলিক বল|মহাকর্ষ|নিউটন|প্রতিক্রিয়া|ক্রিয়া/.test(qOnly)) return 'newton_force_types';
-    if(lbl === 'ঘ' && /বল|ত্বরণ|বেগ/.test(txt)) return 'collision_momentum_dual';
     return 'man_push_block';
   }
 
   if(ch === 4){
-    if(/বিভবশক্তি গতিশক্তির|কত উচ্চতায়/.test(qOnly)) return 'fall_energy_ratio_dual';
+    if(kind === 'sq' || isKh){
+      if(/সমবল প্রয়োগ.*কাজ সমান/.test(qOnly)) return 'same_force_diff_work_dual';
+      if(/হালকা ও ভারী বস্তুর ভরবেগ সমান/.test(qOnly)) return 'light_vs_heavy_ke_dual';
+      if(/পতাকা উত্তোলন/.test(qOnly)) return 'flag_pulley_work';
+      if(/অনবায়নযোগ্য|অপরিশোধিত তেল/.test(qOnly)) return 'renewable_vs_nonrenew_dual';
+      if(/বস্তুর ভরই শক্তি/.test(qOnly)) return 'e_mc2_mass_energy';
+      if(/কন্ট্রোল রড/.test(qOnly)) return 'control_rod_reactor';
+      if(/নিউক্লিয়ার শক্তি/.test(qOnly)) return 'nuclear_fission';
+      if(/সংরক্ষণশীলতা|নিত্যতা/.test(qOnly)) return 'pulley_fall_energy';
+      if(/গতিশক্তি কাকে|শক্তি কাকে|বিভব শক্তি কাকে/.test(qOnly)) return 'ke_vs_pe_intro';
+    }
+    if(/সংঘর্ষ/.test(stemOnly) || /গতিশক্তি সংরক্ষিত/.test(qOnly) || /সংঘর্ষের পূর্বে ও পরে/.test(qOnly)) return 'elastic_inelastic_dual';
+    if(/বিভবশক্তি গতিশক্তির|গতিশক্তি বিভবশক্তির|কত উচ্চতায়/.test(qOnly)) return 'fall_energy_ratio_dual';
     if(/সুতা|বাঁধন|দোলক|পেন্ডুলাম/.test(txt)) return 'pendulum_drop_dual';
     if(/কপিকল/.test(txt)) return 'pulley_dual';
     if(/কর্মদক্ষতা নির্ণয়/.test(qOnly) && /মোটর|পাম্প|ইঞ্জিন/.test(txt)) return 'motor_pump_tank';
     if(/পাম্প|মোটর|পানি|ট্যাংক|ছাদ|লিটার|ইঞ্জিন/.test(txt)){
-      return (lbl === 'ঘ' || /অপর|তুলনা|সুবিধাজনক|কর্মদক্ষতা/.test(qOnly)) ? 'motor_pump_dual' : 'motor_pump_tank';
+      return (lbl === 'ঘ' || /অপর|তুলনা|সুবিধাজনক|অতিরিক্ত পানি/.test(qOnly)) ? 'motor_pump_dual' : 'motor_pump_tank';
     }
-    if(/স্প্রিং/.test(txt)){
-      return lbl === 'ঘ' ? 'spring_throw' : 'work_1j';
-    }
-    if(/নিউক্লিয়ার|কন্ট্রোল রড|অনবায়নযোগ্য|তেল|ভরই শক্তি/.test(txt)) return 'nuclear_fission';
+    if(/স্প্রিং/.test(txt)) return 'spring_throw';
+    if(/নিউক্লিয়ার|কন্ট্রোল রড|অনবায়নযোগ্য|তেল/.test(txt)) return 'nuclear_fission';
     return 'pulley_fall_energy';
   }
 
   if(ch === 5){
+    if(kind === 'sq' || isKh){
+      if(/প্লাজমা|চতুর্থ অবস্থা/.test(qOnly)) return 'plasma_4th_state';
+      if(/জলীয় বাষ্প বাড়লে/.test(qOnly)) return 'water_vapor_density_dual';
+      if(/পর্বতারোহণ|অক্সিজেন/.test(qOnly)) return 'barometer_alt_pressure';
+      if(/তাপমাত্রা বৃদ্ধি পেলে.*ঘনত্ব/.test(qOnly)) return 'thermal_density_dual';
+      if(/বরফ পানিতে ভাসে/.test(qOnly)) return 'ice_water_float';
+      if(/ঘনত্ব কাকে/.test(qOnly)) return 'density_mass_vol';
+      if(/প্লবতা কাকে/.test(qOnly)) return 'person_raft_float';
+      if(/প্যাসকেল/.test(qOnly)) return 'hydraulic_press';
+      if(/পীড়ন|হুকের সূত্র|বিকৃতি|ইয়ংস/.test(qOnly)) return 'stress_strain_hooke';
+      return 'pressure_nail_atm';
+    }
+    if(/ঘনত্ব নির্ণয়|কলাগাছের ঘনত্ব/.test(qOnly)) return 'density_mass_vol';
+    if(/পানির চাপ নির্ণয়|উপরের পৃষ্ঠে কত চাপ/.test(qOnly)) return 'liquid_depth_pressure';
+    if(/বরফকে পাত্র|পর্যবেক্ষণ সঠিক/.test(subOnly) && /বরফ/.test(stemOnly)) return 'ice_water_float';
     if(/কাজ.*সমান|উঠাতে পারবে|পিস্টন.*রাখলে/.test(qOnly)) return 'hydraulic_work_dual';
     if(/হাইড্রোলিক|পিস্টন|প্যাসকেল/.test(txt)) return 'hydraulic_press';
-    if(/পর্বত|অক্সিজেন|বায়ুমণ্ডলীয়|জলীয় বাষ্প|উচ্চতা/.test(qOnly)) return 'barometer_alt_pressure';
-    if(/ভাস|ডুব|প্লবতা|আর্কিমিডিস|বন্যা|মুকুট|বরফ|কাঠ|ঘনত্ব|পানি/.test(txt)){
-      return (lbl === 'ঘ' || /উপযুক্ত|ডুববে|ভাসবে/.test(qOnly)) ? 'float_sink_dual' : 'person_raft_float';
+    if(/ভাস|ডুব|প্লবতা|আর্কিমিডিস|বন্যা|মুকুট|কাঠ/.test(txt)){
+      return (lbl === 'ঘ' && !/নিরাপদে/.test(qOnly)) ? 'float_sink_dual' : 'person_raft_float';
     }
-    if(/হুক|পীড়ন|বিকৃতি|স্প্রিং/.test(txt)) return 'spring_throw';
+    if(/হুক|পীড়ন|বিকৃতি|স্প্রিং/.test(txt)) return 'stress_strain_hooke';
     return 'pressure_nail_atm';
   }
 
   if(ch === 6){
+    if(kind === 'sq' || isKh){
+      if(/মাটির কলস|পিতলের কলস/.test(qOnly)) return 'earth_pot_evap_cooling';
+      if(/প্রেসার কুকার/.test(qOnly)) return 'pressure_cooker_steam';
+      if(/বরফকে সুতা দিয়ে কেটে/.test(qOnly)) return 'ice_wire_cut_regelation';
+      if(/জলীয়বাষ্প|নিম্নচাপ/.test(qOnly)) return 'water_vapor_density_dual';
+      if(/পারদ|সেলসিয়াস ও কেলভিন/.test(qOnly)) return 'thermometer_cf';
+      if(/তামার দৈর্ঘ্য প্রসারণ সহগ/.test(qOnly)) return 'railway_iron_copper_dual';
+      if(/প্রকৃত প্রসারণ/.test(qOnly)) return 'railway_expand';
+      if(/বাষ্পায়ন|তাপমাত্রা বাড়ে না/.test(qOnly)) return 'latent_evap_cooling';
+      return 'calorimetry_mix';
+    }
     if(/ঘনত্ব পরিবর্তন/.test(qOnly)) return 'thermal_density_dual';
     if(/ফারেনহাইট|সেলসিয়াস|কেলভিন|পারদ|থার্মোমিটার/.test(qOnly)) return 'thermometer_cf';
-    if(/বাষ্পায়ন|মাটির কলস|প্রেসার কুকার|তাপমাত্রা বাড়ে না|সুপ্ততাপ/.test(qOnly)) return 'latent_evap_cooling';
     if(/তামা|অপর ধাতু|তুলনা/.test(subOnly) && /রেল|দণ্ড|প্রসারণ/.test(txt)) return 'railway_iron_copper_dual';
     if(/রেল|দণ্ড|দৈর্ঘ্য|প্রসারণ|ফাঁকা/.test(txt)) return 'railway_expand';
     if(/তাপধারণ ক্ষমতা/.test(qOnly)) return 'calorimetry_mix';
@@ -943,63 +1027,107 @@ function pickAnsAnimType(kind, item, sub){
   }
 
   if(ch === 7){
-    if(/তরঙ্গদৈর্ঘ্য নির্ণয়/.test(qOnly) && !/প্রতিধ্বনি/.test(qOnly)) return 'wave_double_dual';
-    if(/দৌড়ে|এগিয়ে|পাহাড়|ভবন|প্রতিধ্বনি/.test(qOnly) || (/প্রতিধ্বনি/.test(txt) && /দৌড়|এগিয়ে|সর্বোচ্চ/.test(qOnly))){
-      return 'man_echo_dual';
+    if(kind === 'sq' || isKh){
+      if(/অনুদৈর্ঘ্য তরঙ্গ/.test(qOnly)) return 'longitudinal_wave_anim';
+      if(/কম্পনের ফলে শব্দ/.test(qOnly)) return 'tuning_fork_vibration';
+      if(/শব্দোত্তর|কুকুর/.test(qOnly)) return 'ultrasound_dog_range_dual';
+      if(/তাপমাত্রার উপর|বেগের তারতম্য/.test(qOnly)) return 'temp_humidity_sound_dual';
+      if(/নারীর গলার স্বর|টিম্বার/.test(qOnly)) return 'sound_pitch_timbre_dual';
+      if(/প্রতিধ্বনি/.test(qOnly)) return 'man_echo_dual';
+      if(/তীব্রতা|প্রাবল্য/.test(qOnly)) return 'sound_intensity';
+      return 'transverse_wave_anim';
     }
-    if(/দূরত্ব নির্ণয়/.test(qOnly) && /প্রতিফলক|পাহাড়|দেয়াল|কূপ/.test(txt)) return 'man_echo_cliff';
-    if(/পাইপ|হাতুড়ি/.test(txt)) return 'pipe_sound_dual';
-    if(/নারী|তীক্ষ্ণ|টিম্বার|বিস্তার|কম্পাঙ্ক|অনুদৈর্ঘ্য/.test(qOnly)) return 'sound_pitch_timbre_dual';
-    if(/শব্দোত্তর|কুকুর|বাদুড়|সোনিক|শোনা সম্ভব/.test(qOnly)) return 'sound_intensity';
-    if(/দ্বিগুণ|অর্ধেক|ভিন্ন মাধ্যম|পানি.*বায়ু|বায়ু.*পানি/.test(qOnly)) return 'wave_double_dual';
+    if(/তাপমাত্রা নির্ণয়|দুপুরে শব্দের বেগ/.test(qOnly)) return 'temp_humidity_sound_dual';
+    if(/ন্যূনতম দূরত্ব নির্ণয়|প্রতিফলকের দূরত্ব/.test(qOnly)) return 'man_echo_cliff';
+    if(/শোনা সম্ভব/.test(qOnly) && /কম্পাঙ্ক|উৎস/.test(txt)) return 'ultrasound_dog_range_dual';
+    if(/দৌড়ে|এগিয়ে|পুনরায় প্রতিধ্বনি|প্রতিধ্বনি শুনতে পাবে/.test(qOnly)) return 'man_echo_dual';
+    if(/পাইপ|হাতুড়ি/.test(txt) && !/ন্যূনতম দূরত্ব/.test(qOnly)) return 'pipe_sound_dual';
+    if(/সুরশলাকাটি একই|তরঙ্গদৈর্ঘ্য দ্বিগুণ|পানিতে শব্দের তরঙ্গদৈর্ঘ্য/.test(qOnly)) return 'wave_double_dual';
     return 'transverse_wave_anim';
   }
 
   if(ch === 8){
+    if(kind === 'sq' || isKh){
+      if(/উত্তল দর্পণের সাহায্যে বাস্তব বিম্ব/.test(qOnly)) return 'convex_mirror_virtual';
+      if(/দাঁতের চিকিৎসায়/.test(qOnly)) return 'dentist_mirror_zoom';
+      if(/পার্শ্ব পরিবর্তন রোধ/.test(qOnly)) return 'two_mirrors_90deg';
+      if(/লম্বভাবে আপতিত/.test(qOnly)) return 'normal_incidence_mirror';
+      if(/ব্যাপ্ত প্রতিফলন/.test(qOnly)) return 'diffused_vs_regular_dual';
+      if(/প্রধান অক্ষ|ফোকাস দূরত্ব|প্রধান ফোকাস|বিবর্ধন কাকে|প্রতিবিম্ব কাকে/.test(qOnly)) return 'principal_axis_focus';
+      if(/পাতা|সবুজ|নীল|কালো|এক্স-রে|তরঙ্গদৈর্ঘ্য/.test(qOnly)) return 'color_leaf_absorption';
+      return 'plane_reflection_color';
+    }
     if(/বাস্তব ও অবাস্তব|উভয় ধরনের বিবর্ধিত|দর্পণে.*বেশি দূরত্ব/.test(qOnly)) return 'mirror_real_virtual_dual';
     if(/বিপরীত দর্পণ|উত্তল.*অবতল|তুলনা/.test(qOnly)) return 'mirror_compare_dual';
-    if(/পাতা|সবুজ|নীল|কালো|এক্স-রে|তরঙ্গদৈর্ঘ্য/.test(qOnly)) return 'color_leaf_absorption';
-    if(/সমতল|পার্শ্ব|ব্যাপ্ত|প্রতিফলন সূত্র|দর্পণ কাকে/.test(qOnly)) return 'plane_reflection_color';
     return 'concave_mirror_rays';
   }
 
   if(ch === 9){
-    if(/লেন্স|চোখ|দৃষ্টি|ক্ষমতা|ডায়াপ্টার/.test(txt)) return 'convex_lens_eye';
-    if(/বেগ নির্ণয়|প্রতিসরণ কোণ|a-মাধ্যম/.test(qOnly) && /অপটিক্যাল|ক্রান্তি|পূর্ণ/.test(txt)){
-      return /গমন করবে কি|পূর্ণ অভ্যন্তরীণ/.test(qOnly) ? 'tir_fiber_dual' : 'refraction_compare_dual';
+    if(kind === 'sq' || isKh){
+      if(/মরীচিকা|উত্তপ্ত রাস্তা/.test(qOnly)) return 'mirage_desert_road';
+      if(/রংধনু/.test(qOnly)) return 'rainbow_sun_angle';
+      if(/অপটিক্যাল ফাইবার/.test(qOnly)) return 'optical_fiber_anim';
+      if(/ক্রান্তি কোণ/.test(qOnly)) return 'tir_fiber_dual';
+      if(/দীর্ঘদৃষ্টি/.test(qOnly)) return 'hyperopia_convex_fix';
+      if(/দুটি চোখ/.test(qOnly)) return 'binocular_vision_3d';
+      if(/আলোক কেন্দ্র/.test(qOnly)) return 'convex_lens_eye';
+      return 'refraction_tir';
     }
-    if(/মাধ্যম c|বেগ কীরূপ/.test(qOnly)) return 'refraction_compare_dual';
-    if(/পূর্ণ অভ্যন্তরীণ|ক্রান্তি|মরীচিকা|অপটিক্যাল/.test(txt)) return 'tir_fiber_dual';
+    if(/লেন্স|চোখ|দৃষ্টি|বিবর্ধন/.test(txt)) return 'convex_lens_eye';
+    if(/গমন করবে কি|পূর্ণ অভ্যন্তরীণ/.test(qOnly)) return 'tir_fiber_dual';
+    if(/b-মাধ্যমে আলোর বেগ|মাধ্যম c/.test(qOnly)) return 'refraction_compare_dual';
     return 'refraction_tir';
   }
 
   if(ch === 10){
-    if(/প্রাবল্য শূন্য|কোথায়.*শূন্য|মধ্যবিন্দু/.test(qOnly)) return 'coulomb_null_dual';
+    if(kind === 'sq' || isKh){
+      if(/জ্বালানি পরিবহন|চার্জ দূরীকরণ/.test(qOnly)) return 'petrol_truck_chain';
+      if(/বজ্র শলাকা/.test(qOnly)) return 'lightning_thunder';
+      if(/ছোট ও বড় গোলকের/.test(qOnly)) return 'sphere_capacitance_dual';
+      if(/তড়িৎক্ষেত্র|তড়িৎ বলরেখা|তড়িৎ তীব্রতা/.test(qOnly)) return 'electric_field_lines';
+      if(/তড়িৎ বিভব|ধারক কাকে/.test(qOnly)) return 'capacitor_energy_dual';
+      return 'coulomb_charges';
+    }
+    if(/প্রাবল্য শূন্য|কোথায়.*শূন্য|মধ্য ?বিন্দুতে.*সাম্যাবস্থ/.test(qOnly)) return 'coulomb_null_dual';
+    if(/ধারকত্ব নির্ণয়/.test(qOnly)) return 'sphere_capacitance_dual';
     if(/সঞ্চিত শক্তি|বিভব|চার্জ প্রবাহ|ধারক/.test(qOnly)) return 'capacitor_energy_dual';
-    if(/বলরেখা|তড়িৎক্ষেত্র/.test(qOnly)) return 'coulomb_charges';
-    if(/গোলক|যুক্ত|স্পর্শ|বজ্র/.test(txt) && !/কুলম্বের সূত্র|বলের মান/.test(qOnly)) return 'capacitor_lightning';
+    if(/বলরেখার/.test(qOnly)) return 'electric_field_lines';
+    if(/ভিন্ন চার্জে চার্জিত/.test(qOnly)) return 'capacitor_lightning';
     return 'coulomb_charges';
   }
 
   if(ch === 11){
-    if(/অ্যামিটার|ভোল্টমিটার|তড়িচ্চালক|তড়িৎ চালক/.test(qOnly)) return 'ammeter_voltmeter_conn';
-    if(/সরু তার|মোটা তার|আপেক্ষিক রোধ|দৈর্ঘ্য/.test(qOnly)) return 'wire_thickness_res_dual';
-    if(/সার্কিট ব্রেকার|ফিউজ|বৈদ্যুতিক বাতি|ক্ষমতা/.test(qOnly)) return 'circuit_breaker_bulb';
-    if(/পুনর্বিন্যস্ত|অংশ|তুলনা|উজ্জ্বল|শ্রেণি|সমান্তরাল/.test(qOnly) || lbl === 'ঘ') return 'circuit_series_parallel_dual';
+    if(kind === 'sq' || isKh){
+      if(/তড়িৎ চালক/.test(qOnly)) return 'ammeter_voltmeter_conn';
+      if(/ওহমের সূত্র|রোধের হ্রাস বৃদ্ধি|রিওস্টেট/.test(qOnly)) return 'ohm_law_iv_graph';
+      if(/তাপমাত্রা বৃদ্ধি করলে.*পরিবাহকত্ব/.test(qOnly)) return 'temp_resistance_metal';
+      if(/চিকন তার|মোটা তার|আপেক্ষিক রোধ|সরু তার ব্যবহার/.test(qOnly)) return 'wire_thickness_res_dual';
+      if(/সার্কিট ব্রেকার|বাল্বের গায়ে|তড়িৎ ক্ষমতা কাকে/.test(qOnly)) return 'circuit_breaker_bulb';
+      return 'circuit_current_flow';
+    }
+    if(/অ্যামিটার|ভোল্টমিটার|তড়িচ্চালক/.test(qOnly)) return 'ammeter_voltmeter_conn';
+    if(/পুনর্বিন্যস্ত|শ্রেণি|সমান্তরাল|র[োে]ধটি বেশি ক্ষমতা|বিদ্যুৎ শক্তি.*সমান|তড়িৎ ক্ষমতা ভিন্ন/.test(qOnly) || lbl === 'ঘ') return 'circuit_series_parallel_dual';
     return 'circuit_current_flow';
   }
 
   if(ch === 12){
-    if(/মোটর|কারখানা|যথাযথ|উপযোগী|তুলনা/.test(qOnly) || lbl === 'ঘ') return 'transformer_motor_dual';
+    if(kind === 'sq' || isKh){
+      if(/সলিনয়েড/.test(qOnly)) return 'solenoid_magnetic_field';
+      if(/তড়িৎ আবেশ/.test(qOnly)) return 'electro_induction';
+      return 'em_induction_magnet_coil';
+    }
+    if(/মোটর|কারখানা|টাওয়ার|দূর দূরান্তে|যথাযথ|উপযোগী|অনুপাত/.test(qOnly) || lbl === 'ঘ') return 'transformer_motor_dual';
     return 'transformer_anim';
   }
 
   if(ch === 13){
     if(/তেজস্ক্রিয়|গামা|নিউক্লীয়|আলফা|বিটা/.test(txt)) return 'radioactivity_decay';
+    if(/অ্যানালগ|ডিজিটাল/.test(qOnly)) return 'analog_vs_digital_dual';
+    if(/অর্ধপরিবাহী|p-টাইপ/.test(qOnly)) return 'p_vs_n_semiconductor_dual';
     return 'diode_signal_anim';
   }
 
-  return 'two_cars_chase';
+  return 'quantities_dims';
 }
 
 function ansCar(x, y, col, lblTxt){
@@ -1363,6 +1491,227 @@ function renderAnsAnimSvg(type, ctx){
     );
   }
 
+  if(type === 'caliper_vs_screw_dual'){
+    return dualBox(
+      'স্লাইড ক্যালিপার্স (VC) বনাম স্ক্রু-গেজ (LC) সূক্ষ্মতা তুলনা',
+      'LC (0.01 mm) < VC (0.05 mm) ⇒ স্ক্রু-গেজ অধিক সূক্ষ্ম',
+      '১. স্লাইড ক্যালিপার্স (VC ≈ 0.05 mm)',
+      '<svg viewBox="0 0 230 104"><rect x="20" y="34" width="190" height="18" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><g class="anim-vernier-jaw"><rect x="44" y="52" width="76" height="18" rx="3" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="82" y="64" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent-ink)">VC = 0.05 mm</text></g><text x="115" y="92" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">সর্বনিম্ন 0.05 mm মাপতে পারে</text></svg>',
+      '২. স্ক্রু-গেজ (LC ≈ 0.01 mm)',
+      '<svg viewBox="0 0 230 104"><rect x="34" y="40" width="144" height="16" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><g class="anim-vernier-jaw"><rect x="78" y="32" width="52" height="32" rx="4" fill="#16A34A" opacity="0.24" stroke="#16A34A"/><text x="104" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">LC 0.01</text></g><text x="115" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">ক্ষুদ্রতর ব্যাস মাপায় অধিকতর সূক্ষ্ম</text></svg>'
+    );
+  }
+  if(type === 'two_calipers_vc_dual'){
+    return dualBox(
+      'ভার্নিয়ার ধ্রুবক (VC = S/n) সার্বজনীন ধ্রুবক নয় কেন?',
+      'যন্ত্রভেদে ভাগ সংখ্যা n ভিন্ন হলে VC ভিন্ন হয়',
+      'যন্ত্র-১ (n = 10 ঘর ⇒ VC = 0.1 mm)',
+      '<svg viewBox="0 0 230 100"><rect x="24" y="36" width="182" height="16" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><rect x="50" y="52" width="84" height="16" rx="3" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="92" y="63" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent-ink)">n = 10 ভাগ</text><text x="115" y="88" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">VC₁ = 1/10 = 0.1 mm</text></svg>',
+      'যন্ত্র-২ (n = 20 ঘর ⇒ VC = 0.05 mm)',
+      '<svg viewBox="0 0 230 100"><rect x="24" y="36" width="182" height="16" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><rect x="50" y="52" width="110" height="16" rx="3" fill="#38BDF8" opacity="0.22" stroke="#38BDF8"/><text x="105" y="63" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">n = 20 ভাগ</text><text x="115" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">VC₂ = 1/20 = 0.05 mm (ভিন্ন)</text></svg>'
+    );
+  }
+  if(type === 'unit_dependency_dual'){
+    return dualBox(
+      'রাশির পরিমাপ ও এককের ব্যস্তানুপাতিক সম্পর্ক',
+      'Q = n₁u₁ = n₂u₂ (একক ছোট ⇒ সাংখ্যিক মান বড়)',
+      'বড় এককে প্রকাশ (u₁ = m)',
+      '<svg viewBox="0 0 230 98"><rect x="48" y="34" width="134" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="115" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-ink)">L = 1 m</text><text x="115" y="82" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">একক বড় হলে সংখ্যা ছোট (1)</text></svg>',
+      'ছোট এককে প্রকাশ (u₂ = cm)',
+      '<svg viewBox="0 0 230 98"><rect x="48" y="34" width="134" height="24" rx="4" fill="#38BDF8" opacity="0.2" stroke="#38BDF8" stroke-width="1.8"/><text x="115" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">L = 100 cm</text><text x="115" y="82" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">একক ছোট হলে সংখ্যা বড় (100)</text></svg>'
+    );
+  }
+  if(type === 'rot_not_periodic_dual'){
+    return dualBox(
+      'সকল ঘূর্ণন গতি পর্যাবৃত্ত গতি নয় কেন?',
+      'সমবেগে একই বিন্দুতে না ফিরলে পর্যাবৃত্ত হয় না',
+      '১. সুষম বৃত্তাকার গতি (পর্যাবৃত্ত)',
+      '<svg viewBox="0 0 230 104"><circle cx="115" cy="48" r="28" fill="none" stroke="#16A34A" stroke-width="2" stroke-dasharray="4 3"/><g style="transform-origin:115px 48px" class="anim-spin"><line x1="115" y1="48" x2="115" y2="20" stroke="#16A34A" stroke-width="2"/><circle cx="115" cy="20" r="5" fill="#16A34A"/></g><text x="115" y="92" text-anchor="middle" font-size="8.5" fill="#16A34A">নির্দিষ্ট সময় পর পর পুনরাবৃত্তি ঘটে</text></svg>',
+      '২. অসম/থামা পাখা (শুধু ঘূর্ণন)',
+      '<svg viewBox="0 0 230 104"><circle cx="115" cy="48" r="28" fill="none" stroke="#FB7185" stroke-width="2" stroke-dasharray="6 4"/><line x1="115" y1="48" x2="136" y2="30" stroke="#FB7185" stroke-width="2.2"/><circle cx="136" cy="30" r="5" fill="#FB7185" class="anim-pulse-soft"/><text x="115" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FB7185">পর্যায়কাল স্থির না হলে পর্যাবৃত্ত নয়</text></svg>'
+    );
+  }
+  if(type === 'pendulum_vs_periodic_dual'){
+    return dualBox(
+      'সরল স্পন্দন গতি (অর্ধেক একদিকে, অর্ধেক বিপরীত) বনাম সাধারণ পর্যাবৃত্ত',
+      'সব সরল স্পন্দন পর্যাবৃত্ত, কিন্তু সব পর্যাবৃত্ত স্পন্দন নয়',
+      '১. সরল দোলক (স্পন্দন = দিক উল্টায়)',
+      '<svg viewBox="0 0 230 104"><line x1="65" y1="16" x2="165" y2="16" stroke="var(--text-primary)" stroke-width="2"/><g style="transform-origin:115px 16px" class="anim-pend"><line x1="115" y1="16" x2="115" y2="74" stroke="var(--text-primary)" stroke-width="1.8"/><circle cx="115" cy="76" r="7.5" fill="var(--accent)"/></g><text x="115" y="96" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">অর্ধেক সময় ডানে, বাকি অর্ধেক বামে</text></svg>',
+      '২. বৃত্তাকার/ঘড়ির কাঁটা (একমুখী)',
+      '<svg viewBox="0 0 230 104"><circle cx="115" cy="48" r="26" fill="none" stroke="#38BDF8" stroke-width="2"/><g style="transform-origin:115px 48px" class="anim-spin"><line x1="115" y1="48" x2="115" y2="22" stroke="#38BDF8" stroke-width="2.2"/><circle cx="115" cy="22" r="4.5" fill="#38BDF8"/></g><text x="115" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">পর্যাবৃত্ত হলেও দিক উল্টায় না ⇒ স্পন্দন নয়</text></svg>'
+    );
+  }
+  if(type === 'vector_vs_scalar_dual'){
+    return dualBox(
+      'ভেক্টর (বেগ/সরণ: মান + দিক) বনাম স্কেলার (দ্রুতি/দূরত্ব: শুধু মান)',
+      'দিক পরিবর্তনে বেগ বদলায়, কিন্তু দ্রুতি ধ্রুব থাকতে পারে',
+      'স্কেলার রাশি (শুধু মান: দ্রুতি v = d/t)',
+      '<svg viewBox="0 0 230 100"><path d="M 30 62 Q 76 24 118 56 T 200 44" fill="none" stroke="#38BDF8" stroke-width="2.4" class="anim-ray-draw"/><circle cx="30" cy="62" r="4" fill="#38BDF8"/><circle cx="200" cy="44" r="4" fill="#38BDF8"/><text x="115" y="86" text-anchor="middle" font-size="8.5" fill="#38BDF8">যে কোনো পথে অতিক্রান্ত মোট পথ (দিকহীন)</text></svg>',
+      'ভেক্টর রাশি (মান + দিক: বেগ v = s/t)',
+      '<svg viewBox="0 0 230 100"><line x1="32" y1="54" x2="192" y2="54" stroke="var(--accent)" stroke-width="2.4" class="anim-sig-flow"/><polygon points="190,48 202,54 190,60" fill="var(--accent)"/><circle cx="32" cy="54" r="4" fill="#FBBF24"/><text x="115" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">নির্দিষ্ট দিক →</text><text x="115" y="86" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent-ink)">মান ও নির্দিষ্ট দিক উভয়ই আবশ্যক</text></svg>'
+    );
+  }
+  if(type === 'displacement_path_dual'){
+    return dualBox(
+      'সরণ (সরলরৈখিক) বনাম অতিক্রান্ত দূরত্ব (যাত্রাপথে ফিরলে সরণ = 0)',
+      'দূরত্ব d > 0 হলেও আদি ও শেষ বিন্দু এক হলে সরণ s = 0',
+      '১. A → B ভিন্ন পথ, একই সরণ',
+      '<svg viewBox="0 0 230 104"><circle cx="38" cy="56" r="4.5" fill="#16A34A"/><text x="38" y="72" text-anchor="middle" font-size="8.5" fill="#16A34A">A</text><circle cx="192" cy="56" r="4.5" fill="#FB7185"/><text x="192" y="72" text-anchor="middle" font-size="8.5" fill="#FB7185">B</text><path d="M 38 56 Q 115 14 192 56" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="4 3"/><line x1="38" y1="56" x2="192" y2="56" stroke="#FBBF24" stroke-width="2.2" class="anim-sig-flow"/><text x="115" y="92" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">সরণ শুধু A ও B বিন্দুর সরল দূরত্ব</text></svg>',
+      '২. পূর্ণ চক্রে ফিরলে সরণ = 0',
+      '<svg viewBox="0 0 230 104"><circle cx="115" cy="48" r="24" fill="none" stroke="#38BDF8" stroke-width="2" class="anim-ray-draw"/><circle cx="115" cy="24" r="5" fill="#FBBF24" class="anim-pulse-soft"/><text x="115" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FB7185">দূরত্ব 2πr, কিন্তু সরণ ও গড় বেগ = 0</text></svg>'
+    );
+  }
+  if(type === 'accel_decel_dual'){
+    return dualBox(
+      'সমত্বরণ (+a: প্রতি সেকেন্ডে সমান বেগ বৃদ্ধি) বনাম মন্দন (−a: বেগ হ্রাস)',
+      'a = (v − u) / t',
+      'ত্বরণ / সমত্বরণ (বেগ ক্রমে বাড়ছে)',
+      '<svg viewBox="0 0 230 104"><rect x="44" y="64" width="22" height="16" rx="2" fill="#16A34A" opacity="0.55"/><rect x="86" y="48" width="22" height="32" rx="2" fill="#16A34A" opacity="0.72"/><rect x="128" y="32" width="22" height="48" rx="2" fill="#16A34A" opacity="0.88"/><rect x="170" y="16" width="22" height="64" rx="2" fill="#16A34A" class="anim-pulse-soft"/><text x="115" y="94" text-anchor="middle" font-size="8.5" fill="#16A34A">Δv/Δt = ধ্রুব ধনাত্মক (+a)</text></svg>',
+      'মন্দন / ঋণাত্মক ত্বরণ (বেগ কমছে)',
+      '<svg viewBox="0 0 230 104"><rect x="44" y="16" width="22" height="64" rx="2" fill="#FB7185"/><rect x="86" y="32" width="22" height="48" rx="2" fill="#FB7185" opacity="0.82"/><rect x="128" y="48" width="22" height="32" rx="2" fill="#FB7185" opacity="0.64"/><rect x="170" y="64" width="22" height="16" rx="2" fill="#FB7185" opacity="0.45"/><text x="115" y="94" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FB7185">সময়ের সাথে বেগ হ্রাস (−a)</text></svg>'
+    );
+  }
+  if(type === 'balanced_vs_unbalanced_dual'){
+    return dualBox(
+      'সাম্য বল (লব্ধি ΣF = 0) বনাম অসাম্য বল (লব্ধি F_net ≠ 0)',
+      'সাম্য বলে বস্তু স্থির · অসাম্য বলে ত্বরণ সৃষ্টি',
+      '১. সাম্য বল (F₁ = F₂ ⇒ স্থির)',
+      '<svg viewBox="0 0 230 102"><rect x="92" y="34" width="46" height="32" rx="4" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.8"/><text x="115" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-primary)">m</text><line x1="88" y1="50" x2="36" y2="50" stroke="#38BDF8" stroke-width="2.2"/><text x="58" y="40" text-anchor="middle" font-size="8.5" fill="#38BDF8">← 10 N</text><line x1="142" y1="50" x2="194" y2="50" stroke="#38BDF8" stroke-width="2.2"/><text x="172" y="40" text-anchor="middle" font-size="8.5" fill="#38BDF8">10 N →</text><text x="115" y="88" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">লব্ধি শূন্য ⇒ গতি পরিবর্তন হয় না</text></svg>',
+      '২. অসাম্য বল (F₂ > F₁ ⇒ গতিশীল)',
+      '<svg viewBox="0 0 230 102"><g class="anim-push-grp"><rect x="80" y="34" width="46" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="103" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">a →</text></g><line x1="134" y1="50" x2="198" y2="50" stroke="#16A34A" stroke-width="2.6" class="anim-sig-flow"/><text x="166" y="38" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">F_net > 0</text><text x="115" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">লব্ধি বলের দিকে ত্বরণ ঘটে</text></svg>'
+    );
+  }
+  if(type === 'collision_small_vs_large_dual'){
+    return dualBox(
+      'অসমান ভরের দুটি গাড়ির সংঘর্ষে হালকা গাড়ির ক্ষতি বেশি কেন?',
+      'উভয়ের ওপর বল F সমান হলেও হালকা গাড়ির |a| = F/m অনেক বেশি',
+      'হালকা গাড়ি (ভর m কম)',
+      '<svg viewBox="0 0 230 104"><rect x="14" y="46" width="202" height="24" rx="4" fill="var(--bg-subtle)"/><g class="anim-brake-car">'+ansCar(18, 34, '#FB7185', 'm ছোট (|a| বেশি)')+'</g><text x="115" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FB7185">বেগ পরিবর্তন ও ক্ষতি সবচেয়ে বেশি</text></svg>',
+      'ভারী গাড়ি (ভর M বেশি)',
+      '<svg viewBox="0 0 230 104"><rect x="14" y="46" width="202" height="24" rx="4" fill="var(--bg-subtle)"/><g class="anim-push-grp">'+ansCar(42, 34, '#38BDF8', 'M বড় (|a| কম)')+'</g><text x="115" y="92" text-anchor="middle" font-size="8.5" fill="#38BDF8">ভর বেশি ⇒ জড়তা ও কম ত্বরণ (ক্ষতি কম)</text></svg>'
+    );
+  }
+  if(type === 'fluid_rolling_friction_dual'){
+    return dualBox(
+      'আবর্ত ঘর্ষণ (চাকা গড়িয়ে চলা) বনাম প্রবাহী ঘর্ষণ (তরল/বায়ু বাধা)',
+      'আবর্ত ঘর্ষণ সবচেয়ে কম · প্রবাহীর আকার সরু হলে বাধা কম',
+      'আবর্ত ঘর্ষণ (Rolling)',
+      '<svg viewBox="0 0 230 100"><line x1="20" y1="72" x2="210" y2="72" stroke="var(--text-primary)" stroke-width="1.8"/><g class="anim-push-grp"><circle cx="70" cy="54" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><line x1="70" y1="54" x2="70" y2="38" stroke="#FBBF24" stroke-width="2"/></g><text x="115" y="90" text-anchor="middle" font-size="8.5" fill="#16A34A">চাকা গড়ালে ঘর্ষণ খুব কম</text></svg>',
+      'প্রবাহী ঘর্ষণ (Fluid Drag)',
+      '<svg viewBox="0 0 230 100"><path d="M 52 50 Q 92 34 156 50 Q 92 66 52 50 Z" fill="#38BDF8" opacity="0.28" stroke="#38BDF8" stroke-width="1.8"/><line x1="168" y1="36" x2="210" y2="36" stroke="#FBBF24" stroke-width="1.6" class="anim-sig-flow"/><line x1="168" y1="64" x2="210" y2="64" stroke="#FBBF24" stroke-width="1.6" class="anim-sig-flow"/><text x="115" y="90" text-anchor="middle" font-size="8.5" fill="#38BDF8">বায়ু বা তরলের বাধার বিরুদ্ধে গতি</text></svg>'
+    );
+  }
+  if(type === 'muddy_road_vs_rough_dual'){
+    return dualBox(
+      'কর্দমাক্ত পিচ্ছিল রাস্তা (ঘর্ষণ কম) বনাম অমসৃণ রাস্তা (ঘর্ষণ বেশি)',
+      'হাঁটার জন্য পরিমিত ঘর্ষণ অপরিহার্য ("প্রয়োজনীয় উপদ্রব")',
+      '১. কর্দমাক্ত রাস্তা (পিছলে যায়)',
+      '<svg viewBox="0 0 230 102"><line x1="18" y1="76" x2="212" y2="76" stroke="#38BDF8" stroke-width="3"/><g class="anim-push-grp">'+ansPerson(64, 68, '#FB7185', 'ঘর্ষণ খুব কম', false)+'</g><text x="115" y="94" text-anchor="middle" font-size="8.5" fill="#FB7185">প্রতিক্রিয়া কম ⇒ পা পিছলে যায়</text></svg>',
+      '২. অমসৃণ রাস্তা (জুতার তলা ক্ষয়)',
+      '<svg viewBox="0 0 230 102"><polyline points="18,76 36,73 54,77 72,73 90,77 108,73 126,77 144,73 162,77 180,73 212,76" fill="none" stroke="var(--text-primary)" stroke-width="2"/><g class="anim-man-b">'+ansPerson(52, 67, '#16A34A', 'উচ্চ ঘর্ষণ', false)+'</g><text x="115" y="94" text-anchor="middle" font-size="8.5" fill="#16A34A">সহজে হাঁটা যায় কিন্তু ঘর্ষণে তলা ক্ষয়</text></svg>'
+    );
+  }
+  if(type === 'same_force_diff_work_dual'){
+    return dualBox(
+      'সমান বল F প্রয়োগ করলেও সরণ s ভিন্ন হলে কাজ (W = Fs) ভিন্ন হয়',
+      'W₁ = F × s₁ ≠ W₂ = F × s₂',
+      'অল্প সরণ s₁ (কাজ কম)',
+      '<svg viewBox="0 0 230 100"><line x1="20" y1="74" x2="210" y2="74" stroke="var(--text-primary)" stroke-width="1.8"/><rect x="34" y="44" width="32" height="28" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><line x1="72" y1="58" x2="114" y2="58" stroke="#FBBF24" stroke-width="2"/><text x="115" y="90" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">F সমান, সরণ s₁ কম ⇒ W₁ কম</text></svg>',
+      'বেশি সরণ s₂ (কাজ বেশি)',
+      '<svg viewBox="0 0 230 100"><line x1="20" y1="74" x2="210" y2="74" stroke="var(--text-primary)" stroke-width="1.8"/><g class="anim-slide-straight"><rect x="34" y="44" width="32" height="28" rx="4" fill="#16A34A" opacity="0.28" stroke="#16A34A"/></g><line x1="72" y1="58" x2="188" y2="58" stroke="#16A34A" stroke-width="2" class="anim-sig-flow"/><text x="115" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">সরণ s₂ বেশি হওয়ায় কাজ W₂ বেশি</text></svg>'
+    );
+  }
+  if(type === 'light_vs_heavy_ke_dual'){
+    return dualBox(
+      'সমান ভরবেগের (p) হালকা ও ভারী বস্তুর গতিশক্তি তুলনা',
+      'E_k = p² / (2m) ⇒ ভর কম হলে E_k বেশি',
+      'হালকা বস্তু (m ছোট ⇒ E_k বেশি)',
+      '<svg viewBox="0 0 230 100"><circle cx="62" cy="52" r="12" fill="#16A34A" opacity="0.3" stroke="#16A34A" stroke-width="2"/><text x="62" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#16A34A">m</text><line x1="80" y1="52" x2="196" y2="52" stroke="#16A34A" stroke-width="2.6" class="anim-sig-flow"/><text x="142" y="40" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">বেগ v অনেক বেশি</text><text x="115" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">E_k = p²/(2m) সবচেয়ে বেশি</text></svg>',
+      'ভারী বস্তু (M বড় ⇒ E_k কম)',
+      '<svg viewBox="0 0 230 100"><circle cx="62" cy="50" r="22" fill="#38BDF8" opacity="0.25" stroke="#38BDF8" stroke-width="2"/><text x="62" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">M</text><line x1="90" y1="50" x2="150" y2="50" stroke="#38BDF8" stroke-width="2" class="anim-sig-flow"/><text x="140" y="38" text-anchor="middle" font-size="8.5" fill="#38BDF8">বেগ কম</text><text x="115" y="88" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">ভর বেশি হওয়ায় গতিশক্তি কম</text></svg>'
+    );
+  }
+  if(type === 'renewable_vs_nonrenew_dual'){
+    return dualBox(
+      'অনবায়নযোগ্য শক্তি (তেল/ইউরেনিয়াম — ফুরিয়ে যায়) বনাম নবায়নযোগ্য',
+      'মজুদ সীমিত ⇒ একবার ব্যবহৃত হলে আর ফিরে পাওয়া যায় না',
+      'অনবায়নযোগ্য (তেল / নিউক্লিয়ার)',
+      '<svg viewBox="0 0 230 100"><rect x="74" y="26" width="82" height="44" rx="5" fill="#FB7185" opacity="0.2" stroke="#FB7185" stroke-width="1.8"/><text x="115" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">জ্বালানি মজুদ ↓</text><text x="115" y="88" text-anchor="middle" font-size="8.5" fill="#FB7185">ক্রমে নিঃশেষ হয়, পুনঃউৎপাদন হয় না</text></svg>',
+      'নবায়নযোগ্য (সৌর / বায়ু / জল)',
+      '<svg viewBox="0 0 230 100"><circle cx="115" cy="46" r="18" fill="#FBBF24" opacity="0.3" stroke="#FBBF24" stroke-width="2" class="anim-pulse-soft"/><text x="115" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">☀ অফুরন্ত</text><text x="115" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">প্রকৃতি থেকে বারবার পাওয়া যায়</text></svg>'
+    );
+  }
+  if(type === 'water_vapor_density_dual'){
+    return dualBox(
+      'বাতাসে জলীয় বাষ্প বাড়লে বায়ুর ঘনত্ব ও চাপ কমে কেন?',
+      'M(H₂O) = 18 < M(N₂/O₂) ≈ 29 ⇒ গড় ঘনত্ব ρ হ্রাস',
+      'শুষ্ক বায়ু (N₂/O₂ ভারী)',
+      '<svg viewBox="0 0 230 98"><circle cx="72" cy="46" r="14" fill="#38BDF8" opacity="0.28" stroke="#38BDF8"/><text x="72" y="50" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">N₂(28)</text><circle cx="154" cy="46" r="14" fill="#38BDF8" opacity="0.28" stroke="#38BDF8"/><text x="154" y="50" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">O₂(32)</text><text x="115" y="84" text-anchor="middle" font-size="8.5" fill="#38BDF8">আণবিক ভর বেশি ⇒ ঘনত্ব ও চাপ বেশি</text></svg>',
+      'আর্দ্র বায়ু (জলীয় বাষ্প মিশ্রিত)',
+      '<svg viewBox="0 0 230 98"><circle cx="72" cy="46" r="12" fill="#FBBF24" opacity="0.28" stroke="#FBBF24"/><text x="72" y="50" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FBBF24">H₂O(18)</text><circle cx="154" cy="46" r="14" fill="#38BDF8" opacity="0.22" stroke="#38BDF8"/><text x="154" y="50" text-anchor="middle" font-size="8.5" fill="#38BDF8">N₂(28)</text><text x="115" y="84" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FB7185">হালকা বাষ্প বাড়ায় চাপ কমে (নিম্নচাপ)</text></svg>'
+    );
+  }
+  if(type === 'temp_humidity_sound_dual'){
+    return dualBox(
+      'তাপমাত্রা ও জলীয় বাষ্প বৃদ্ধিতে বায়ুতে শব্দের বেগ বৃদ্ধি',
+      'v ∝ √T (প্রতি 1°C-এ ~0.6 ms⁻¹ বৃদ্ধি)',
+      'শীতল / শুষ্ক বায়ু (T কম)',
+      '<svg viewBox="0 0 230 98"><line x1="24" y1="48" x2="146" y2="48" stroke="#38BDF8" stroke-width="2" class="anim-sig-flow"/><text x="182" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#38BDF8">v₁ ≈ 330</text><text x="115" y="84" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">তাপমাত্রা কম ⇒ অণুর গতি ও বেগ কম</text></svg>',
+      'উষ্ণ / আর্দ্র বায়ু (T বেশি)',
+      '<svg viewBox="0 0 230 98"><line x1="24" y1="48" x2="174" y2="48" stroke="#16A34A" stroke-width="2.8" class="anim-sig-flow"/><text x="196" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#16A34A">v₂ ↑</text><text x="115" y="84" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">উষ্ণ বা আর্দ্র বায়ুতে শব্দ দ্রুত চলে</text></svg>'
+    );
+  }
+  if(type === 'ultrasound_dog_range_dual'){
+    return dualBox(
+      'শ্রাব্যতার সীমা: মানুষ (20 Hz – 20 kHz) বনাম কুকুর / বাদুড় (> 20 kHz)',
+      'মানুষ শুধু 20 Hz থেকে 20,000 Hz শুনতে পায়',
+      'মানুষের শ্রাব্য সীমা',
+      '<svg viewBox="0 0 230 98"><rect x="30" y="34" width="110" height="22" rx="4" fill="#16A34A" opacity="0.28" stroke="#16A34A"/><text x="85" y="49" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">20 Hz – 20 kHz</text><rect x="142" y="34" width="60" height="22" rx="4" fill="#FB7185" opacity="0.18" stroke="#FB7185" stroke-dasharray="3 2"/><text x="172" y="49" text-anchor="middle" font-size="8" fill="#FB7185">> 20 kHz ✕</text><text x="115" y="84" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">20 kHz-এর বেশি মানুষ শুনতে পায় না</text></svg>',
+      'শব্দোত্তর তরঙ্গ (কুকুর / বাদুড়)',
+      '<svg viewBox="0 0 230 98"><rect x="28" y="34" width="174" height="22" rx="4" fill="#38BDF8" opacity="0.24" stroke="#38BDF8"/><text x="115" y="49" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">20 Hz – 45+ kHz শুনতে সক্ষম ✓</text><text x="115" y="84" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">কুকুর শব্দোত্তর তরঙ্গ সহজেই শোনে</text></svg>'
+    );
+  }
+  if(type === 'diffused_vs_regular_dual'){
+    return dualBox(
+      'নিয়মিত প্রতিফলন (মসৃণ তল) বনাম ব্যাপ্ত প্রতিফলন (অমসৃণ তল)',
+      'অমসৃণ তলে সমান্তরাল রশ্মি চতুর্দিকে ছড়িয়ে পড়ে',
+      'নিয়মিত প্রতিফলন (দর্পণ)',
+      '<svg viewBox="0 0 230 100"><line x1="24" y1="74" x2="206" y2="74" stroke="var(--text-primary)" stroke-width="2"/><polyline points="42,24 88,74 134,24" fill="none" stroke="#FBBF24" stroke-width="1.8" class="anim-ray-draw"/><polyline points="82,24 128,74 174,24" fill="none" stroke="#FBBF24" stroke-width="1.8" class="anim-ray-draw-2"/><text x="115" y="90" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">প্রতিফলিত রশ্মি সমান্তরাল থাকে</text></svg>',
+      'ব্যাপ্ত প্রতিফলন (অমসৃণ পৃষ্ঠ)',
+      '<svg viewBox="0 0 230 100"><polyline points="24,74 44,70 64,76 84,71 104,76 124,70 144,76 164,71 206,74" fill="none" stroke="var(--text-primary)" stroke-width="2"/><polyline points="46,24 84,71 62,22" fill="none" stroke="#38BDF8" stroke-width="1.6" class="anim-ray-draw"/><polyline points="96,24 124,70 186,28" fill="none" stroke="#FB7185" stroke-width="1.6" class="anim-ray-draw-2"/><text x="115" y="90" text-anchor="middle" font-size="8.5" fill="#38BDF8">চারদিকে ছড়িয়ে পড়ায় চকচক করে না</text></svg>'
+    );
+  }
+  if(type === 'sphere_capacitance_dual'){
+    return dualBox(
+      'গোলকের ব্যাসার্ধ ও ধারকত্ব (C = 4πε₀ r ∝ r)',
+      'একই উপাদানে বড় গোলকের ধারকত্ব বেশি',
+      'ছোট গোলক (r₁ কম ⇒ C₁ কম)',
+      '<svg viewBox="0 0 230 98"><circle cx="115" cy="46" r="14" fill="var(--accent)" opacity="0.25" stroke="var(--accent)" stroke-width="2"/><text x="115" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">r₁</text><text x="115" y="84" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">কম চার্জ ধরে বিভব দ্রুত বাড়ে</text></svg>',
+      'বড় গোলক (r₂ বেশি ⇒ C₂ বেশি)',
+      '<svg viewBox="0 0 230 98"><circle cx="115" cy="44" r="24" fill="#16A34A" opacity="0.22" stroke="#16A34A" stroke-width="2" class="anim-pulse-soft"/><text x="115" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16A34A">r₂ > r₁</text><text x="115" y="84" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">পৃষ্ঠ ক্ষেত্রফল বেশি ⇒ C₂ বেশি</text></svg>'
+    );
+  }
+  if(type === 'p_vs_n_semiconductor_dual'){
+    return dualBox(
+      'অর্ধপরিবাহী: p-টাইপ (হোল আধিক্য) বনাম n-টাইপ (ইলেকট্রন আধিক্য)',
+      'সিলিকন + ত্রিযোজী ⇒ p-টাইপ · সিলিকন + পঞ্চযোজী ⇒ n-টাইপ',
+      'p-টাইপ (গরিষ্ঠ বাহক: হোল +)',
+      '<svg viewBox="0 0 230 98"><rect x="38" y="24" width="154" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="76" cy="46" r="8" fill="none" stroke="#FB7185" stroke-width="2"/><text x="76" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">+</text><circle cx="116" cy="46" r="8" fill="none" stroke="#FB7185" stroke-width="2"/><text x="116" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">+</text><circle cx="156" cy="46" r="8" fill="none" stroke="#FB7185" stroke-width="2"/><text x="156" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">+</text><text x="115" y="84" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">ত্রিযোজী বোরন/অ্যালুমিনিয়াম ডোপিং</text></svg>',
+      'n-টাইপ (গরিষ্ঠ বাহক: ইলেকট্রন −)',
+      '<svg viewBox="0 0 230 98"><rect x="38" y="24" width="154" height="44" rx="6" fill="#38BDF8" opacity="0.18" stroke="#38BDF8" stroke-width="1.8"/><circle cx="76" cy="46" r="7" fill="#38BDF8"/><text x="76" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">−</text><circle cx="116" cy="46" r="7" fill="#38BDF8"/><text x="116" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">−</text><circle cx="156" cy="46" r="7" fill="#38BDF8"/><text x="156" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">−</text><text x="115" y="84" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">পঞ্চযোজী ফসফরাস/আর্সেনিক ডোপিং</text></svg>'
+    );
+  }
+  if(type === 'analog_vs_digital_dual'){
+    return dualBox(
+      'অ্যানালগ (নিরবচ্ছিন্ন) বনাম ডিজিটাল (বিচ্ছিন্ন 0/1) সিগন্যাল',
+      'অ্যানালগে মান ক্রমাগত বদলায় · ডিজিটালে শুধু 0 ও 1 স্তর',
+      'অ্যানালগ সিগন্যাল (সাইন তরঙ্গ)',
+      '<svg viewBox="0 0 230 98"><line x1="20" y1="48" x2="210" y2="48" stroke="var(--text-secondary)" stroke-dasharray="3 3"/><path d="M 24 48 Q 48 18 72 48 T 120 48 T 168 48 T 206 34" fill="none" stroke="#38BDF8" stroke-width="2.2" class="anim-ray-draw"/><text x="115" y="84" text-anchor="middle" font-size="8.5" fill="#38BDF8">সময়ের সাথে নিরবচ্ছিন্ন পরিবর্তন</text></svg>',
+      'ডিজিটাল সিগন্যাল (বর্গাকার 0-1)',
+      '<svg viewBox="0 0 230 98"><line x1="20" y1="62" x2="210" y2="62" stroke="var(--text-secondary)" stroke-dasharray="3 3"/><polyline points="24,62 56,62 56,28 96,28 96,62 136,62 136,28 176,28 176,62 206,62" fill="none" stroke="#16A34A" stroke-width="2.2" class="anim-ray-draw-2"/><text x="76" y="21" text-anchor="middle" font-size="8" font-weight="700" fill="#16A34A">1</text><text x="116" y="75" text-anchor="middle" font-size="8" fill="#FB7185">0</text><text x="115" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">নির্ভুল ও নয়েজমুক্ত 0/1 বিট সংকেত</text></svg>'
+    );
+  }
+
   // --- SINGLE-PANEL SCENES (Strictly verified non-overlapping track coordinates!) ---
   switch(type){
     case 'two_cars_chase':
@@ -1432,25 +1781,28 @@ function renderAnsAnimSvg(type, ctx){
       };
     case 'two_boats_race':
       return {
-        title: 'নদীতে দুটি নৌকার গতি ও ত্বরণ তুলনা',
-        tag: 's = ut + ½at²',
-        svg: '<svg viewBox="0 0 360 128" aria-label="Two boats race animation">'
+        title: 'নদীতে P ও Q নৌকা দুটির গতি ও মধ্যবর্তী দূরত্ব (Δs)',
+        tag: 'Δs = |s_P − s_Q|',
+        svg: '<svg viewBox="0 0 360 128" aria-label="Two boats P and Q distance animation">'
           + '<rect x="12" y="14" width="336" height="102" rx="6" fill="#38BDF8" opacity="0.1"/>'
           + '<path d="M 14 62 Q 44 58 74 62 T 134 62 T 194 62 T 254 62 T 314 62 T 346 62" fill="none" stroke="#38BDF8" stroke-width="1.3" class="anim-wave-shift" stroke-dasharray="10 6"/>'
           + '<g class="anim-boat-a"><text x="48" y="26" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-primary)">নৌকা P</text><polygon points="24,42 72,42 62,52 32,52" fill="var(--accent)"/><polygon points="46,31 46,42 62,39" fill="#FBBF24"/></g>'
           + '<g class="anim-boat-b"><polygon points="24,84 72,84 62,94 32,94" fill="var(--accent-2)"/><polygon points="46,72 46,84 62,81" fill="#FDE68A"/><text x="48" y="109" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-primary)">নৌকা Q</text></g>'
+          + '<text x="278" y="108" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FBBF24">তফাত Δs = |s_P−s_Q|</text>'
           + '</svg>'
       };
     case 'river_width_boat':
       return {
-        title: 'নদীর এপার থেকে অপর তীরে নৌকার পৌঁছানো ও নদীর প্রস্থ',
-        tag: 'প্রস্থ d = (u + v)t অথবা s = ut + ½at²',
-        svg: '<svg viewBox="0 0 360 120" aria-label="River crossing animation">'
-          + '<rect x="14" y="16" width="24" height="88" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><text x="26" y="114" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">তীর A</text>'
-          + '<rect x="322" y="16" width="24" height="88" rx="3" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="334" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent-ink)">তীর B</text>'
-          + '<rect x="38" y="22" width="284" height="76" fill="#38BDF8" opacity="0.14"/>'
-          + '<line x1="48" y1="30" x2="312" y2="30" stroke="#FBBF24" stroke-width="1.6" class="anim-sig-flow"/><text x="180" y="24" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FBBF24">নদীর প্রস্থ (দূরত্ব d)</text>'
-          + '<g class="anim-boat-b"><polygon points="48,66 92,66 84,76 56,76" fill="var(--accent)"/><text x="70" y="58" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-primary)">নৌকা P/Q</text></g>'
+        title: 'P ও Q উভয় নৌকার অপর তীরে পৌঁছানো ও নদীর প্রস্থ নির্ণয়',
+        tag: 'প্রস্থ d = s_P = s_Q',
+        svg: '<svg viewBox="0 0 360 132" aria-label="Two boats P and Q crossing river width animation">'
+          + '<rect x="14" y="16" width="24" height="98" rx="3" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><text x="26" y="126" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">তীর A</text>'
+          + '<rect x="322" y="16" width="24" height="98" rx="3" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="334" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent-ink)">তীর B</text>'
+          + '<rect x="38" y="20" width="284" height="90" fill="#38BDF8" opacity="0.14"/>'
+          + '<line x1="46" y1="26" x2="314" y2="26" stroke="#FBBF24" stroke-width="1.6" class="anim-sig-flow"/><text x="180" y="19" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FBBF24">নদীর প্রস্থ d (একই সময়ে উভয় নৌকা তীর B-তে পৌঁছায়)</text>'
+          + '<path d="M 40 66 Q 74 62 108 66 T 176 66 T 244 66 T 316 66" fill="none" stroke="#38BDF8" stroke-width="1.2" class="anim-wave-shift" stroke-dasharray="9 6"/>'
+          + '<g class="anim-boat-p"><polygon points="46,44 92,44 84,54 54,54" fill="var(--accent)"/><polygon points="68,33 68,44 82,41" fill="#FBBF24"/><text x="69" y="40" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-primary)">নৌকা P</text></g>'
+          + '<g class="anim-boat-q"><polygon points="46,84 92,84 84,94 54,94" fill="var(--accent-2)"/><polygon points="68,73 68,84 82,81" fill="#FDE68A"/><text x="69" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-primary)">নৌকা Q</text></g>'
           + '</svg>'
       };
     case 'collision_marbles':
@@ -1509,8 +1861,8 @@ function renderAnsAnimSvg(type, ctx){
         title: 'উচ্চতা বৃদ্ধিতে বায়ুস্তম্ভ ও বায়ুমণ্ডলীয় চাপ হ্রাস',
         tag: 'P = hρg · উচ্চতা ↑ ⇒ P ↓',
         svg: '<svg viewBox="0 0 340 114" aria-label="Mountain atmospheric pressure animation">'
-          + '<polygon points="36,96 126,24 216,96" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="2"/>'
-          + ansPerson(126, 20, '#FBBF24', 'চূড়ায় চাপ কম', false)
+          + '<polygon points="36,100 126,44 216,100" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="2"/>'
+          + ansPerson(126, 38, '#FBBF24', 'চূড়ায় চাপ কম', false)
           + '<text x="276" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FB7185">উপরে O₂ ও চাপ ↓</text>'
           + '<text x="276" y="76" text-anchor="middle" font-size="9" fill="#38BDF8">নিচে বায়ুঘনত্ব ও চাপ ↑</text>'
           + '</svg>'
@@ -1969,6 +2321,484 @@ function renderAnsAnimSvg(type, ctx){
           + '<text x="148" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">প্রকৃত মান</text>'
           + '<text x="265" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FB7185">ত্রুটি ±Δx</text>'
           + '<text x="170" y="88" text-anchor="middle" font-size="9.5" fill="var(--accent-ink)">মানের তুলনায় ত্রুটির অনুপাত = আপেক্ষিক ত্রুটি</text>'
+          + '</svg>'
+      };
+    case 'derived_quantity_chain':
+      return {
+        title: 'লব্ধ রাশি: একাধিক মৌলিক রাশির সমন্বয়ে গঠিত',
+        tag: 'বল F = ma = [MLT⁻²] · ক্ষমতা P = W/t = [ML²T⁻³]',
+        svg: '<svg viewBox="0 0 360 108" aria-label="Derived physical quantity diagram">'
+          + '<rect x="22" y="18" width="66" height="24" rx="6" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><text x="55" y="34" text-anchor="middle" font-size="9" fill="var(--text-primary)">ভর (M)</text>'
+          + '<rect x="22" y="46" width="66" height="24" rx="6" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><text x="55" y="62" text-anchor="middle" font-size="9" fill="var(--text-primary)">দৈর্ঘ্য (L)</text>'
+          + '<rect x="22" y="74" width="66" height="24" rx="6" fill="var(--bg-subtle)" stroke="var(--text-primary)"/><text x="55" y="90" text-anchor="middle" font-size="9" fill="var(--text-primary)">সময় (T)</text>'
+          + '<line x1="92" y1="30" x2="188" y2="54" stroke="#FBBF24" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<line x1="92" y1="58" x2="188" y2="58" stroke="#38BDF8" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<line x1="92" y1="86" x2="188" y2="62" stroke="#16A34A" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<rect x="194" y="36" width="142" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="265" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-ink)">লব্ধ রাশি</text><text x="265" y="70" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">বল / কাজ / ক্ষমতা</text>'
+          + '</svg>'
+      };
+    case 'area_error_rect':
+      return {
+        title: 'দৈর্ঘ্য ও প্রস্থের ত্রুটি থেকে ক্ষেত্রফলের আপেক্ষিক ত্রুটি',
+        tag: 'ΔA/A = Δl/l + Δb/b',
+        svg: '<svg viewBox="0 0 340 110" aria-label="Area relative error diagram">'
+          + '<rect x="64" y="24" width="192" height="58" rx="4" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.8"/>'
+          + '<rect x="226" y="24" width="30" height="58" class="anim-blink-area"/>'
+          + '<rect x="64" y="68" width="192" height="14" class="anim-blink-area-alt"/>'
+          + '<text x="148" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">ক্ষেত্রফল A = l × b</text>'
+          + '<text x="170" y="98" text-anchor="middle" font-size="9" fill="var(--accent-ink)">গ্রহণযোগ্য সীমার সাথে তুলনা (±Δl, ±Δb)</text>'
+          + '</svg>'
+      };
+    case 'translatory_motion':
+      return {
+        title: 'চলন গতি (বস্তুর সকল কণা একই সময়ে সমান দূরত্ব অতিক্রম করে)',
+        tag: 'প্রতিটি কণার সরণ ও বেগ সর্বদা সমান ও সমান্তরাল',
+        svg: '<svg viewBox="0 0 360 114" aria-label="Translatory motion animation">'
+          + '<line x1="20" y1="86" x2="340" y2="86" stroke="var(--text-primary)" stroke-width="2"/>'
+          + '<g class="anim-slide-straight"><rect x="44" y="42" width="56" height="42" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>'
+          + '<circle cx="58" cy="54" r="3" fill="#FBBF24"/><circle cx="84" cy="54" r="3" fill="#38BDF8"/><circle cx="71" cy="72" r="3" fill="#16A34A"/>'
+          + '<line x1="104" y1="54" x2="144" y2="54" stroke="#FBBF24" stroke-width="1.8"/><line x1="104" y1="70" x2="144" y2="70" stroke="#16A34A" stroke-width="1.8"/></g>'
+          + '<text x="180" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">বস্তুটি না ঘুরে সরলরেখায় প্রতিটি কণা সমান্তরালভাবে চলে</text>'
+          + '</svg>'
+      };
+    case 'periodic_clock':
+      return {
+        title: 'পর্যায়বৃত্ত গতি (নির্দিষ্ট সময় পরপর একই দিক থেকে বিন্দু অতিক্রম)',
+        tag: 'পর্যায়কাল T ধ্রুব (যেমন: ঘড়ির কাঁটা)',
+        svg: '<svg viewBox="0 0 340 116" aria-label="Periodic clock motion animation">'
+          + '<circle cx="170" cy="58" r="36" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="2"/>'
+          + '<circle cx="170" cy="22" r="4" fill="#FBBF24"/>'
+          + '<g style="transform-origin:170px 58px" class="anim-spin"><line x1="170" y1="58" x2="170" y2="28" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/><circle cx="170" cy="28" r="4.5" fill="var(--accent)"/></g>'
+          + '<circle cx="170" cy="58" r="3.5" fill="var(--text-primary)"/>'
+          + '<text x="170" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">প্রতি T সময় পর পর একই দিকে একই বিন্দুতে ফিরে আসে</text>'
+          + '</svg>'
+      };
+    case 'tuning_fork_vibration':
+      return {
+        title: 'সুর শলাকার কম্পন (স্পন্দন গতি ও শব্দ তরঙ্গ সৃষ্টি)',
+        tag: 'দুই বাহুর পর্যায়বৃত্ত কম্পন ⇒ বায়ুকণা কাঁপিয়ে শব্দ সৃষ্টি',
+        svg: '<svg viewBox="0 0 340 114" aria-label="Vibrating tuning fork animation">'
+          + '<rect x="166" y="76" width="8" height="24" rx="2" fill="var(--text-secondary)"/>'
+          + '<path d="M 155 62 Q 170 80 185 62" fill="none" stroke="var(--text-primary)" stroke-width="3.2"/>'
+          + '<line x1="156" y1="64" x2="156" y2="24" stroke="var(--accent)" stroke-width="3.2" class="anim-fork-l"/>'
+          + '<line x1="184" y1="64" x2="184" y2="24" stroke="var(--accent)" stroke-width="3.2" class="anim-fork-r"/>'
+          + '<path d="M 196 34 A 12 12 0 0 1 196 54" fill="none" stroke="#FBBF24" stroke-width="2" class="anim-echo-out"/>'
+          + '<text x="170" y="110" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">অর্ধেক সময় ডানে, বাকি অর্ধেক বামে কম্পিত হয়</text>'
+          + '</svg>'
+      };
+    case 'uniform_vel_straight':
+      return {
+        title: 'সুষম বেগের গতিপথ অবশ্যই সরলরৈখিক (দিক ও মান উভয়ই ধ্রুব)',
+        tag: 'দিক বদলালে বেগ বদলায় ⇒ সুষম বেগ নয়',
+        svg: '<svg viewBox="0 0 340 104" aria-label="Uniform velocity straight line path">'
+          + '<line x1="34" y1="54" x2="306" y2="54" stroke="#16A34A" stroke-width="2.4" class="anim-sig-flow"/>'
+          + '<g class="anim-slide-straight"><circle cx="48" cy="54" r="9" fill="var(--accent)" stroke="#FBBF24" stroke-width="1.8"/></g>'
+          + '<polygon points="298,48 310,54 298,60" fill="#16A34A"/>'
+          + '<text x="170" y="28" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16A34A">বেগ ধ্রুব ⇒ মান ও দিক কোনোটাই পরিবর্তিত হয় না</text>'
+          + '<text x="170" y="86" text-anchor="middle" font-size="9" fill="var(--text-secondary)">তাই একমাত্র সরলরৈখিক পথেই সুষম বেগ সম্ভব</text>'
+          + '</svg>'
+      };
+    case 'falling_laws_anim':
+      return {
+        title: 'গ্যালিলিওর পড়ন্ত বস্তুর সূত্র (অভিকর্ষের প্রভাবে বেগ বৃদ্ধি)',
+        tag: 'v ∝ t · h ∝ t² · v² ∝ h (g = 9.8 ms⁻²)',
+        svg: '<svg viewBox="0 0 340 116" aria-label="Free fall laws animation">'
+          + '<line x1="40" y1="100" x2="300" y2="100" stroke="var(--text-primary)" stroke-width="2"/>'
+          + '<line x1="94" y1="16" x2="94" y2="100" stroke="var(--text-secondary)" stroke-dasharray="3 3"/>'
+          + '<g class="anim-ball-drop"><circle cx="94" cy="34" r="8" fill="#38BDF8" stroke="var(--accent)" stroke-width="1.6"/></g>'
+          + '<text x="220" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#38BDF8">t = 1s ⇒ h₁, v = g</text>'
+          + '<text x="220" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">t = 2s ⇒ 4h₁, v = 2g</text>'
+          + '<text x="220" y="82" text-anchor="middle" font-size="9" fill="var(--text-secondary)">g ধ্রুব ত্বরণে বেগ ক্রমান্বয়ে বাড়ে</text>'
+          + '</svg>'
+      };
+    case 'single_car_accel':
+      return {
+        title: 'একটি গাড়ির সমত্বরণ, সমবেগ ও অতিক্রান্ত দূরত্ব',
+        tag: (ctx.vel ? 'বেগ ≈ ' + ctx.vel + ' · ' : '') + 's = ut + ½at²',
+        svg: '<svg viewBox="0 0 360 112" aria-label="Single car acceleration animation">'
+          + '<rect x="16" y="48" width="328" height="28" rx="5" fill="var(--bg-subtle)"/>'
+          + '<line x1="24" y1="62" x2="336" y2="62" stroke="var(--text-secondary)" stroke-width="1.3" class="anim-road-dash"/>'
+          + '<circle cx="32" cy="62" r="4" fill="#16A34A"/><text x="32" y="92" text-anchor="middle" font-size="8.5" fill="#16A34A">A (শুরু)</text>'
+          + '<circle cx="328" cy="62" r="4" fill="#FB7185"/><text x="328" y="92" text-anchor="middle" font-size="8.5" fill="#FB7185">B (গন্তব্য)</text>'
+          + '<g class="anim-car-a">'+ansCar(24, 38, 'var(--accent)', 'গাড়ি → s')+'</g>'
+          + '<text x="180" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">সময়ের সাথে বেগ ও মোট অতিক্রান্ত দূরত্ব নির্ণয়</text>'
+          + '</svg>'
+      };
+    case 'car_pass_post':
+      return {
+        title: 'গাড়ি কর্তৃক লাইটপোস্ট অতিক্রমের সময় বেগ নির্ণয়',
+        tag: 'v = u + at · v² = u² + 2as',
+        svg: '<svg viewBox="0 0 360 116" aria-label="Car passing lamppost animation">'
+          + '<rect x="16" y="64" width="328" height="26" rx="5" fill="var(--bg-subtle)"/>'
+          + '<line x1="250" y1="20" x2="250" y2="76" stroke="#FBBF24" stroke-width="3"/><circle cx="250" cy="20" r="5" fill="#FBBF24" class="anim-pulse-soft"/><text x="250" y="104" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FBBF24">লাইটপোস্ট (P)</text>'
+          + '<g class="anim-car-a">'+ansCar(24, 52, 'var(--accent)', 'গাড়ি → v')+'</g>'
+          + '</svg>'
+      };
+    case 'force_momentum_intro':
+      return {
+        title: 'বল (F = ma), ভরবেগ (p = mv) ও বলের ঘাত (J = Ft = Δp)',
+        tag: 'বল প্রয়োগে বেগ ও ভরবেগের পরিবর্তন ঘটে',
+        svg: '<svg viewBox="0 0 360 110" aria-label="Force and momentum diagram">'
+          + '<line x1="24" y1="80" x2="336" y2="80" stroke="var(--text-primary)" stroke-width="2"/>'
+          + '<g class="anim-push-grp"><rect x="64" y="42" width="48" height="36" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="88" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-ink)">m · v</text><line x1="116" y1="60" x2="164" y2="60" stroke="#FBBF24" stroke-width="2.4"/><text x="140" y="50" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FBBF24">F →</text></g>'
+          + '<text x="266" y="46" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-ink)">p = mv</text>'
+          + '<text x="266" y="68" text-anchor="middle" font-size="9" fill="var(--text-secondary)">বলের ঘাত F×t = m(v−u)</text>'
+          + '</svg>'
+      };
+    case 'tension_rope':
+      return {
+        title: 'টান বল বা টেনশন (T): রশি বা তারের উভয় দিকে সমান টান',
+        tag: 'রশি দিয়ে টানলে অভ্যন্তরীণ প্রতিরোধী টান বল T',
+        svg: '<svg viewBox="0 0 360 108" aria-label="Tension force in rope animation">'
+          + '<rect x="34" y="38" width="52" height="36" rx="4" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.8"/><text x="60" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">বস্তু m</text>'
+          + '<g class="anim-rope-pull"><line x1="86" y1="56" x2="236" y2="56" stroke="#FBBF24" stroke-width="3"/><text x="161" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FBBF24">← টেনশন T →</text>'
+          + ansPerson(258, 66, 'var(--accent)', 'টানা বল', true) + '</g>'
+          + '<text x="180" y="96" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">রশির প্রতিটি বিন্দুতে উভয় দিকে টান বল T ক্রিয়া করে</text>'
+          + '</svg>'
+      };
+    case 'earth_gravity_center':
+      return {
+        title: 'পৃথিবীর পৃষ্ঠে অভিকর্ষজ ত্বরণ (g = 9.8) ও কেন্দ্রে ওজন শূন্য (g = 0)',
+        tag: 'পৃষ্ঠে W = mg · কেন্দ্রে আকর্ষণ সুষম বলে g = 0 ⇒ W = 0',
+        svg: '<svg viewBox="0 0 360 116" aria-label="Earth gravity at surface vs center">'
+          + '<circle cx="110" cy="58" r="40" fill="#38BDF8" opacity="0.18" stroke="#38BDF8" stroke-width="2"/>'
+          + '<circle cx="110" cy="58" r="5" fill="#FBBF24" class="anim-pulse-soft"/><text x="110" y="48" text-anchor="middle" font-size="8" font-weight="700" fill="#FBBF24">কেন্দ্র g=0</text>'
+          + '<circle cx="110" cy="18" r="5" fill="var(--accent)"/><text x="110" y="12" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent-ink)">পৃষ্ঠে g=9.8</text>'
+          + '<text x="255" y="44" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">পৃষ্ঠে g সমত্বরণ (9.8 ms⁻²)</text>'
+          + '<text x="255" y="68" text-anchor="middle" font-size="9" fill="#FB7185">কেন্দ্রে সব দিকের আকর্ষণ সমান</text>'
+          + '<text x="255" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">∴ কেন্দ্রে g = 0 ⇒ ওজন W = 0</text>'
+          + '</svg>'
+      };
+    case 'ke_vs_pe_intro':
+      return {
+        title: 'যান্ত্রিক শক্তি: গতিশক্তি (গতির কারণে) ও বিভবশক্তি (অবস্থানের কারণে)',
+        tag: 'E_k = ½mv² · E_p = mgh',
+        svg: '<svg viewBox="0 0 360 110" aria-label="Kinetic vs Potential energy diagram">'
+          + '<rect x="28" y="30" width="136" height="46" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="96" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-ink)">গতিশক্তি E_k = ½mv²</text><text x="96" y="66" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">গতির ফলে কাজ করার ক্ষমতা</text>'
+          + '<rect x="196" y="30" width="136" height="46" rx="8" fill="#38BDF8" opacity="0.2" stroke="#38BDF8" stroke-width="1.8"/><text x="264" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#38BDF8">বিভবশক্তি E_p = mgh</text><text x="264" y="66" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">উচ্চতা/অবস্থানের কারণে সঞ্চিত</text>'
+          + '</svg>'
+      };
+    case 'flag_pulley_work':
+      return {
+        title: 'রশি টেনে পতাকা উত্তোলন: অভিকর্ষের বিরুদ্ধে ধনাত্মক কাজ',
+        tag: 'বল ও সরণ উভয়ই ঊর্ধ্বমুখী (θ = 0° ⇒ W = mgh > 0)',
+        svg: '<svg viewBox="0 0 340 116" aria-label="Raising flag work animation">'
+          + '<line x1="120" y1="16" x2="120" y2="100" stroke="var(--text-primary)" stroke-width="2.6"/>'
+          + '<g class="anim-pulley-r"><rect x="122" y="46" width="44" height="24" rx="2" fill="#16A34A"/><circle cx="144" cy="58" r="6" fill="#DC2626"/></g>'
+          + ansPerson(68, 92, 'var(--accent)', 'রশি টানা', false)
+          + '<text x="245" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#16A34A">উপরে উঠা (F ও সরণ একমুখী)</text>'
+          + '<text x="245" y="72" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">প্রযুক্ত বলের দিকে ধনাত্মক কাজ</text>'
+          + '</svg>'
+      };
+    case 'e_mc2_mass_energy':
+      return {
+        title: 'আইনস্টাইনের ভর-শক্তি সমীকরণ: পদার্থের ভরই শক্তি',
+        tag: 'E = m c² (c = 3×10⁸ ms⁻¹)',
+        svg: '<svg viewBox="0 0 340 106" aria-label="Einstein mass energy E=mc2">'
+          + '<circle cx="80" cy="52" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="80" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-ink)">ভর m</text>'
+          + '<line x1="108" y1="52" x2="198" y2="52" stroke="#FBBF24" stroke-width="2.6" class="anim-sig-flow"/><text x="153" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">× c²</text>'
+          + '<rect x="206" y="30" width="106" height="44" rx="8" fill="#FB7185" opacity="0.22" stroke="#FB7185" stroke-width="2" class="anim-pulse-soft"/><text x="259" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FB7185">শক্তি E = mc²</text>'
+          + '</svg>'
+      };
+    case 'control_rod_reactor':
+      return {
+        title: 'নিউক্লিয়ার রিঅ্যাক্টরে কন্ট্রোল রড (বাড়তি নিউট্রন শোষণ)',
+        tag: 'বোরন/ক্যাডমিয়াম দণ্ড চেইন বিক্রিয়া নিয়ন্ত্রণ করে',
+        svg: '<svg viewBox="0 0 340 112" aria-label="Nuclear control rod animation">'
+          + '<rect x="64" y="34" width="212" height="58" rx="6" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.8"/>'
+          + '<g class="anim-pist-dn"><rect x="116" y="16" width="14" height="50" rx="2" fill="#38BDF8"/><rect x="163" y="16" width="14" height="50" rx="2" fill="#38BDF8"/><rect x="210" y="16" width="14" height="50" rx="2" fill="#38BDF8"/></g>'
+          + '<text x="170" y="104" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">কন্ট্রোল রড নামালে অতিরিক্ত নিউট্রন শোষিত হয়ে বিক্রিয়া নিয়ন্ত্রিত থাকে</text>'
+          + '</svg>'
+      };
+    case 'density_mass_vol':
+      return {
+        title: 'ঘনত্ব (একক আয়তনের ভর) ও বস্তুর ভর-আয়তন সম্পর্ক',
+        tag: 'ρ = m / V (একক: kg m⁻³)',
+        svg: '<svg viewBox="0 0 340 108" aria-label="Density mass and volume diagram">'
+          + '<circle cx="88" cy="54" r="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" class="anim-pulse-soft"/><text x="88" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-ink)">V = ⁴⁄₃πr³</text>'
+          + '<text x="228" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">ঘনত্ব ρ = m / V</text>'
+          + '<text x="228" y="68" text-anchor="middle" font-size="9" fill="var(--text-secondary)">1 m³ আয়তনে পদার্থের মোট ভর</text>'
+          + '</svg>'
+      };
+    case 'liquid_depth_pressure':
+      return {
+        title: 'তরলের অভ্যন্তরে h গভীরতায় চাপ নির্ণয়',
+        tag: 'P = h ρ g',
+        svg: '<svg viewBox="0 0 340 114" aria-label="Liquid depth pressure diagram">'
+          + '<rect x="54" y="22" width="130" height="78" rx="4" fill="#38BDF8" opacity="0.16" stroke="var(--text-primary)" stroke-width="1.8"/>'
+          + '<line x1="54" y1="30" x2="184" y2="30" stroke="#38BDF8" stroke-width="2"/>'
+          + '<line x1="119" y1="30" x2="119" y2="96" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 3"/>'
+          + '<rect x="86" y="76" width="66" height="22" class="anim-blink-area"/><text x="119" y="91" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent-ink)">গভীরতা h</text>'
+          + '<text x="260" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">P = h ρ g</text>'
+          + '<text x="260" y="74" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">গভীরতা h বাড়লে চাপ ↑</text>'
+          + '</svg>'
+      };
+    case 'ice_water_float':
+      return {
+        title: 'বরফ পানিতে ভাসে কেন? (বরফের ঘনত্ব 920 < পানির ঘনত্ব 1000)',
+        tag: 'বরফের ~11/12 অংশ ডুবে ও ~1/12 অংশ ভেসে থাকে',
+        svg: '<svg viewBox="0 0 340 116" aria-label="Ice floating in water animation">'
+          + '<rect x="34" y="54" width="272" height="50" rx="5" fill="#38BDF8" opacity="0.18" stroke="#38BDF8"/>'
+          + '<g class="anim-float-bob"><rect x="120" y="42" width="100" height="44" rx="4" fill="#E0F2FE" opacity="0.72" stroke="#38BDF8" stroke-width="2"/><text x="170" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369A1">বরফ (920 kg/m³)</text></g>'
+          + '<text x="170" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#38BDF8">1/12 অংশ পানির উপরে ভাসে (পানি 1000 kg/m³)</text>'
+          + '</svg>'
+      };
+    case 'stress_strain_hooke':
+      return {
+        title: 'স্থিতিস্থাপকতা: পীড়ন (F/A), বিকৃতি (ΔL/L) ও হুকের সূত্র',
+        tag: 'স্থিতিস্থাপক সীমার মধ্যে পীড়ন ∝ বিকৃতি (Y = পীড়ন/বিকৃতি)',
+        svg: '<svg viewBox="0 0 340 110" aria-label="Stress strain and Hooke law animation">'
+          + '<line x1="28" y1="54" x2="108" y2="54" stroke="var(--text-primary)" stroke-width="4"/>'
+          + '<line x1="108" y1="54" x2="178" y2="54" stroke="#FBBF24" stroke-width="4" class="anim-rail-cu"/>'
+          + '<text x="142" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">দৈর্ঘ্য বৃদ্ধি Δl</text>'
+          + '<text x="260" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-ink)">পীড়ন = F / A</text>'
+          + '<text x="260" y="64" text-anchor="middle" font-size="9" fill="#38BDF8">বিকৃতি = ΔL / L (মাত্রাহীন)</text>'
+          + '<text x="260" y="84" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">ইয়ংস মডুলাসের একক = পীড়নের একক</text>'
+          + '</svg>'
+      };
+    case 'plasma_4th_state':
+      return {
+        title: 'পদার্থের চতুর্থ অবস্থা — প্লাজমা (আয়নিত গ্যাস ও মুক্ত ইলেকট্রন)',
+        tag: 'অতি উচ্চ তাপমাত্রায় ধনাত্মক আয়ন ও মুক্ত e⁻ এর মিশ্রণ',
+        svg: '<svg viewBox="0 0 340 108" aria-label="Plasma fourth state of matter">'
+          + '<rect x="52" y="22" width="236" height="60" rx="12" fill="var(--accent)" opacity="0.16" stroke="var(--accent)" stroke-width="2" class="anim-pulse-soft"/>'
+          + '<circle cx="100" cy="52" r="9" fill="#FB7185" opacity="0.35" stroke="#FB7185"/><text x="100" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">+</text>'
+          + '<circle cx="170" cy="44" r="9" fill="#FB7185" opacity="0.35" stroke="#FB7185"/><text x="170" y="47" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">+</text>'
+          + '<circle cx="240" cy="54" r="9" fill="#FB7185" opacity="0.35" stroke="#FB7185"/><text x="240" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">+</text>'
+          + '<circle cx="135" cy="60" r="4" fill="#38BDF8" class="anim-pulse-dot"/><circle cx="205" cy="40" r="4" fill="#FBBF24" class="anim-pulse-dot"/>'
+          + '<text x="170" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">বিদ্যুৎ সুপরিবাহী ও চৌম্বক ক্ষেত্র দ্বারা প্রভাবিত (নক্ষত্র/বজ্র)</text>'
+          + '</svg>'
+      };
+    case 'earth_pot_evap_cooling':
+      return {
+        title: 'মাটির কলসের সূক্ষ্ম ছিদ্রে বাষ্পীভবনে সুপ্ততাপ শোষণ → পানি ঠান্ডা',
+        tag: 'বাষ্পায়নে কলসের পানি থেকে সুপ্ততাপ শোষিত হয় (পিতলে ছিদ্র নেই)',
+        svg: '<svg viewBox="0 0 340 112" aria-label="Earthen pot evaporative cooling">'
+          + '<circle cx="110" cy="60" r="28" fill="#D97706" opacity="0.35" stroke="#D97706" stroke-width="2"/><text x="110" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">মাটির কলস</text>'
+          + '<path d="M 138 44 Q 152 36 164 24" fill="none" stroke="#38BDF8" stroke-width="2" class="anim-heat-rise"/><path d="M 142 60 Q 158 52 170 40" fill="none" stroke="#38BDF8" stroke-width="2" class="anim-heat-rise"/>'
+          + '<text x="248" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#38BDF8">ছিদ্র দিয়ে পানি বাষ্পীভূত হয়</text>'
+          + '<text x="248" y="68" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">সুপ্ততাপ হারানোয় পানি ঠান্ডা থাকে</text>'
+          + '</svg>'
+      };
+    case 'pressure_cooker_steam':
+      return {
+        title: 'প্রেসার কুকারে আবদ্ধ বাষ্পচাপ বেড়ে স্ফুটনাঙ্ক (>100°C) বৃদ্ধি',
+        tag: 'চাপ বেশি হলে পানি ~120°C-এ ফোটে ⇒ রান্না দ্রুত হয়',
+        svg: '<svg viewBox="0 0 340 112" aria-label="Pressure cooker high boiling point">'
+          + '<rect x="64" y="40" width="96" height="52" rx="6" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="2"/><rect x="58" y="32" width="108" height="10" rx="3" fill="var(--accent)"/>'
+          + '<path d="M 90 66 Q 112 52 134 66" fill="none" stroke="#FB7185" stroke-width="2" class="anim-heat-rise"/>'
+          + '<text x="248" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FB7185">চাপ ↑ ⇒ স্ফুটনাঙ্ক ~120°C</text>'
+          + '<text x="248" y="72" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">উচ্চ তাপমাত্রায় খাদ্য দ্রুত সিদ্ধ হয়</text>'
+          + '</svg>'
+      };
+    case 'ice_wire_cut_regelation':
+      return {
+        title: 'পুনঃশিলীভবন: চাপে বরফ গলে ও তার পার হলে পুনরায় জমে যায়',
+        tag: 'চাপ বাড়লে বরফের গলনাঙ্ক 0°C-এর নিচে নামে',
+        svg: '<svg viewBox="0 0 340 110" aria-label="Ice regelation wire animation">'
+          + '<rect x="92" y="28" width="110" height="58" rx="6" fill="#E0F2FE" opacity="0.28" stroke="#38BDF8" stroke-width="2"/>'
+          + '<g class="anim-pist-dn"><line x1="72" y1="46" x2="222" y2="46" stroke="#FBBF24" stroke-width="2.4"/></g>'
+          + '<text x="147" y="20" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">উপরে পুনরায় জমে একখণ্ড বরফ থাকে</text>'
+          + '<text x="170" y="102" text-anchor="middle" font-size="8.5" fill="#FBBF24">তারের নিচে চাপে গলনাঙ্ক কমে গলে, চাপ সরে গেলে জমে যায়</text>'
+          + '</svg>'
+      };
+    case 'longitudinal_wave_anim':
+      return {
+        title: 'অনুদৈর্ঘ্য তরঙ্গ (সংকোচন ও প্রসারণ: কম্পন তরঙ্গ প্রবাহের সমান্তরাল)',
+        tag: 'শব্দ তরঙ্গ বা স্প্রিংয়ের সংকোচন–প্রসারণ',
+        svg: '<svg viewBox="0 0 340 106" aria-label="Longitudinal wave compression animation">'
+          + '<line x1="20" y1="54" x2="320" y2="54" stroke="var(--text-secondary)" stroke-dasharray="3 3"/>'
+          + '<g class="anim-sig-flow"><line x1="40" y1="36" x2="40" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="47" y1="36" x2="47" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="54" y1="36" x2="54" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="78" y1="36" x2="78" y2="72" stroke="#38BDF8" stroke-width="2"/><line x1="102" y1="36" x2="102" y2="72" stroke="#38BDF8" stroke-width="2"/><line x1="130" y1="36" x2="130" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="137" y1="36" x2="137" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="144" y1="36" x2="144" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="176" y1="36" x2="176" y2="72" stroke="#38BDF8" stroke-width="2"/><line x1="210" y1="36" x2="210" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="217" y1="36" x2="217" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="224" y1="36" x2="224" y2="72" stroke="#FB7185" stroke-width="3"/><line x1="260" y1="36" x2="260" y2="72" stroke="#38BDF8" stroke-width="2"/><line x1="294" y1="36" x2="294" y2="72" stroke="#FB7185" stroke-width="3"/></g>'
+          + '<text x="170" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">ঘন অঞ্চল = সংকোচন · ফাঁকা অঞ্চল = প্রসারণ</text>'
+          + '<text x="170" y="94" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">কণাগুলো তরঙ্গ প্রবাহের সমান্তরালে কম্পিত হয়</text>'
+          + '</svg>'
+      };
+    case 'convex_mirror_virtual':
+      return {
+        title: 'উত্তল দর্পণে প্রতিফলিত রশ্মি অপসারী ⇒ বাস্তব বিম্ব গঠিত হয় না',
+        tag: 'প্রতিফলিত রশ্মি দর্পণের পেছনে মিলিত হয়ে সর্বদা অবাস্তব বিম্ব দেয়',
+        svg: '<svg viewBox="0 0 340 112" aria-label="Convex mirror virtual image">'
+          + '<line x1="20" y1="60" x2="310" y2="60" stroke="var(--text-secondary)" stroke-width="1.3"/>'
+          + '<path d="M 196 18 Q 176 60 196 102" fill="none" stroke="var(--text-primary)" stroke-width="2.6"/>'
+          + '<line x1="78" y1="60" x2="78" y2="32" stroke="var(--accent)" stroke-width="2.2"/>'
+          + '<polyline points="78,32 186,32 110,12" fill="none" stroke="#FBBF24" stroke-width="1.8" class="anim-ray-draw"/>'
+          + '<line x1="186" y1="32" x2="254" y2="60" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="3 2"/>'
+          + '<text x="254" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">অবাস্তব ও খর্বিত</text>'
+          + '</svg>'
+      };
+    case 'dentist_mirror_zoom':
+      return {
+        title: 'দন্ত চিকিৎসায় অবতল দর্পণ (ফোকাসের ভেতরে সোজা ও বিবর্ধিত বিম্ব)',
+        tag: 'দাঁত F ও P-এর মাঝে রাখলে বড় ও সোজা বিম্ব দেখা যায়',
+        svg: '<svg viewBox="0 0 340 112" aria-label="Dentist concave mirror magnification">'
+          + '<line x1="20" y1="60" x2="310" y2="60" stroke="var(--text-secondary)" stroke-width="1.3"/>'
+          + '<path d="M 210 18 Q 230 60 210 102" fill="none" stroke="var(--text-primary)" stroke-width="2.6"/>'
+          + '<line x1="170" y1="60" x2="170" y2="42" stroke="var(--accent)" stroke-width="2.4"/><text x="170" y="76" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">দাঁত (&lt;F)</text>'
+          + '<polyline points="170,42 218,42 135,60" fill="none" stroke="#FBBF24" stroke-width="1.6" class="anim-ray-draw"/>'
+          + '<line x1="218" y1="42" x2="275" y2="24" stroke="#16A34A" stroke-dasharray="3 2"/><line x1="275" y1="60" x2="275" y2="24" stroke="#16A34A" stroke-width="2.4"/><text x="275" y="78" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">বিবর্ধিত বিম্ব</text>'
+          + '</svg>'
+      };
+    case 'principal_axis_focus':
+      return {
+        title: 'গোলীয় দর্পণের মেরু (P), বক্রতার কেন্দ্র (C), একটিমাত্র প্রধান অক্ষ ও ফোকাস (F)',
+        tag: 'C ও P নির্দিষ্ট বিন্দু বলে এদের সংযোগকারী প্রধান অক্ষ মাত্র ১টি; f = r/2',
+        svg: '<svg viewBox="0 0 340 110" aria-label="Spherical mirror pole, focus, center">'
+          + '<line x1="26" y1="56" x2="306" y2="56" stroke="#16A34A" stroke-width="2" class="anim-sig-flow"/>'
+          + '<path d="M 262 18 Q 288 56 262 94" fill="none" stroke="var(--text-primary)" stroke-width="2.8"/>'
+          + '<circle cx="110" cy="56" r="4" fill="#FB7185"/><text x="110" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">C (কেন্দ্র)</text>'
+          + '<circle cx="192" cy="56" r="4" fill="#FBBF24" class="anim-pulse-soft"/><text x="192" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">F (ফোকাস)</text>'
+          + '<circle cx="274" cy="56" r="4" fill="#38BDF8"/><text x="288" y="46" font-size="9" font-weight="700" fill="#38BDF8">P</text>'
+          + '<text x="170" y="92" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">C ও P-এর সংযোগকারী একমাত্র সরলরেখা = প্রধান অক্ষ</text>'
+          + '</svg>'
+      };
+    case 'normal_incidence_mirror':
+      return {
+        title: 'দর্পণে লম্বভাবে আপতিত রশ্মি একই পথে ফিরে আসে',
+        tag: 'আপতন কোণ ∠i = 0° ⇒ প্রতিফলন কোণ ∠r = 0°',
+        svg: '<svg viewBox="0 0 340 106" aria-label="Normal incidence reflection">'
+          + '<line x1="60" y1="84" x2="280" y2="84" stroke="var(--text-primary)" stroke-width="2.6"/>'
+          + '<line x1="170" y1="20" x2="170" y2="84" stroke="#FBBF24" stroke-width="2.6" class="anim-sig-flow"/>'
+          + '<text x="170" y="14" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">∠i = 0° ও ∠r = 0° (অভিলম্ব বরাবর)</text>'
+          + '<text x="170" y="100" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">প্রতিফলন সূত্র ∠i = ∠r মেনে একই পথে ফিরে আসে</text>'
+          + '</svg>'
+      };
+    case 'two_mirrors_90deg':
+      return {
+        title: '৯০° কোণে দুটি দর্পণে প্রতিফলনে বিম্বের পার্শ্ব পরিবর্তন রোধ',
+        tag: 'দুইবার প্রতিফলনের ফলে বাম–ডান পুনরায় সোজা হয়ে যায়',
+        svg: '<svg viewBox="0 0 340 112" aria-label="Two perpendicular mirrors 90 degrees">'
+          + '<polyline points="110,20 110,88 230,88" fill="none" stroke="var(--text-primary)" stroke-width="2.6"/>'
+          + '<text x="122" y="78" font-size="9" font-weight="700" fill="#FBBF24">90°</text>'
+          + '<polyline points="62,38 110,56 170,88 228,44" fill="none" stroke="#38BDF8" stroke-width="2" class="anim-ray-draw"/>'
+          + '<text x="170" y="104" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">পরপর দুবার প্রতিফলন ⇒ পার্শ্ব পরিবর্তন দূর হয়</text>'
+          + '</svg>'
+      };
+    case 'mirage_desert_road':
+      return {
+        title: 'মরীচিকা: উত্তপ্ত স্তরের কাছাকাছি আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন',
+        tag: 'উপরে শীতল ঘন বায়ু → নিচে উষ্ণ হালকা বায়ু → রশ্মি বেঁকে উপরে ওঠে',
+        svg: '<svg viewBox="0 0 340 112" aria-label="Mirage total internal reflection">'
+          + '<line x1="20" y1="88" x2="320" y2="88" stroke="#FB7185" stroke-width="2.4"/>'
+          + '<rect x="20" y="70" width="300" height="18" class="anim-blink-area-alt"/>'
+          + '<path d="M 60 28 Q 160 88 270 36" fill="none" stroke="#38BDF8" stroke-width="2.2" class="anim-ray-draw"/>'
+          + '<text x="60" y="20" text-anchor="middle" font-size="8.5" fill="var(--text-primary)">আকাশ / গাছ</text>'
+          + '<text x="275" y="24" text-anchor="middle" font-size="8.5" font-weight="700" fill="#38BDF8">দর্শকের চোখ</text>'
+          + '<text x="170" y="104" text-anchor="middle" font-size="8.5" fill="#FBBF24">উত্তপ্ত রাস্তা ভেজা দেখায় (পূর্ণ প্রতিফলনে উল্টো ছায়া)</text>'
+          + '</svg>'
+      };
+    case 'rainbow_sun_angle':
+      return {
+        title: 'রোদ্রোজ্জ্বল দুপুরে রংধনু দেখা যায় না কেন?',
+        tag: 'রংধনুর জন্য সূর্য দিগন্তের দিকে (<42° কোণে) এবং বিপরীতে বৃষ্টি থাকতে হয়',
+        svg: '<svg viewBox="0 0 340 108" aria-label="Rainbow sun elevation angle">'
+          + '<circle cx="170" cy="24" r="12" fill="#FBBF24" class="anim-pulse-soft"/><text x="170" y="28" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">☀</text>'
+          + '<line x1="170" y1="38" x2="170" y2="86" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="4 3"/>'
+          + '<line x1="36" y1="88" x2="304" y2="88" stroke="var(--text-primary)" stroke-width="2"/>'
+          + '<text x="170" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FB7185">দুপুরে সূর্য মাথার ওপরে থাকায় 42° পূর্ণ প্রতিফলন ঘটে না</text>'
+          + '</svg>'
+      };
+    case 'optical_fiber_anim':
+      return {
+        title: 'অপটিক্যাল ফাইবার: পূর্ণ অভ্যন্তরীণ প্রতিফলনে আলোক সংকেত প্রেরণ',
+        tag: 'সরু কাচ নলের ভেতর আলোর শক্তি ক্ষয় ছাড়াই সংকেত পৌঁছায়',
+        svg: '<svg viewBox="0 0 340 104" aria-label="Optical fiber animation">'
+          + '<rect x="34" y="34" width="272" height="36" rx="10" fill="#38BDF8" opacity="0.16" stroke="#38BDF8" stroke-width="2"/>'
+          + '<polyline points="38,52 84,36 130,68 176,36 222,68 268,36 302,52" fill="none" stroke="#FBBF24" stroke-width="2.2" class="anim-ray-draw"/>'
+          + '<text x="170" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">বারবার পূর্ণ অভ্যন্তরীণ প্রতিফলনের মাধ্যমে আলোক গমন</text>'
+          + '</svg>'
+      };
+    case 'hyperopia_convex_fix':
+      return {
+        title: 'দীর্ঘদৃষ্টি ত্রুটি (রেটিনার পেছনে ফোকাস) ও উত্তল লেন্সে সংশোধন',
+        tag: 'অভিসারী উত্তল লেন্স আলোকরশ্মিকে আগে বাঁকিয়ে রেটিনায় ফোকাস করে',
+        svg: '<svg viewBox="0 0 340 110" aria-label="Hyperopia convex lens correction">'
+          + '<path d="M 136 22 Q 150 56 136 90 Q 122 56 136 22 Z" fill="#16A34A" opacity="0.28" stroke="#16A34A" stroke-width="2"/>'
+          + '<circle cx="222" cy="56" r="32" fill="none" stroke="var(--text-primary)" stroke-width="2"/>'
+          + '<polyline points="40,42 136,42 196,46 254,56" fill="none" stroke="#16A34A" stroke-width="2" class="anim-ray-draw"/>'
+          + '<polyline points="40,70 136,70 196,66 254,56" fill="none" stroke="#16A34A" stroke-width="2" class="anim-ray-draw-2"/>'
+          + '<circle cx="254" cy="56" r="4" fill="#16A34A"/><text x="254" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">উত্তল লেন্সে ঠিক রেটিনার ওপর ফোকাস হয়</text>'
+          + '</svg>'
+      };
+    case 'binocular_vision_3d':
+      return {
+        title: 'মানুষের দুটি চোখের সুবিধা (ত্রিমাত্রিক গভীরতা ও সঠিক দূরত্ব অনুভব)',
+        tag: 'বাম ও ডান চোখ সামান্য ভিন্ন কোণে দেখে মস্তিষ্কে ৩ডি চিত্র গড়ে',
+        svg: '<svg viewBox="0 0 340 106" aria-label="Binocular 3D vision">'
+          + '<circle cx="96" cy="40" r="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="96" y="43" text-anchor="middle" font-size="8">বাম</text>'
+          + '<circle cx="244" cy="40" r="10" fill="#38BDF8" opacity="0.25" stroke="#38BDF8" stroke-width="2"/><text x="244" y="43" text-anchor="middle" font-size="8">ডান</text>'
+          + '<line x1="106" y1="44" x2="170" y2="76" stroke="var(--accent)" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<line x1="234" y1="44" x2="170" y2="76" stroke="#38BDF8" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<circle cx="170" cy="76" r="8" fill="#FBBF24"/><text x="170" y="100" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent-ink)">দুই চোখের কোণ মিলে দূরত্ব ও ৩ডি গভীরতা বোঝা যায়</text>'
+          + '</svg>'
+      };
+    case 'electric_field_lines':
+      return {
+        title: 'তড়িৎ ক্ষেত্র, তীব্রতা (E = F/q) ও ধনাত্মক চার্জের বলরেখা',
+        tag: 'তড়িৎক্ষেত্র একটি অঞ্চল · তীব্রতা ঐ ক্ষেত্রের যেকোনো বিন্দুর মান',
+        svg: '<svg viewBox="0 0 340 110" aria-label="Electric field lines animation">'
+          + '<circle cx="170" cy="55" r="14" fill="var(--accent)" opacity="0.3" stroke="var(--accent)" stroke-width="2"/><text x="170" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-ink)">+Q</text>'
+          + '<line x1="186" y1="55" x2="270" y2="55" stroke="#FBBF24" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<line x1="154" y1="55" x2="70" y2="55" stroke="#FBBF24" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<line x1="170" y1="39" x2="170" y2="12" stroke="#FBBF24" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<line x1="170" y1="71" x2="170" y2="98" stroke="#FBBF24" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<circle cx="170" cy="55" r="28" fill="none" stroke="var(--accent)" stroke-dasharray="3 3" class="anim-wave-ring"/>'
+          + '</svg>'
+      };
+    case 'petrol_truck_chain':
+      return {
+        title: 'জ্বালানি ট্যাংকারে ঝুলানো ধাতব শিকল (স্থির চার্জ ভূমিতে নিঃসরণ)',
+        tag: 'টায়ার ও বাতাসের ঘর্ষণে উৎপন্ন চার্জ শিকল দিয়ে মাটিতে চলে যায়',
+        svg: '<svg viewBox="0 0 340 112" aria-label="Petrol tanker grounding chain animation">'
+          + '<line x1="20" y1="88" x2="320" y2="88" stroke="var(--text-primary)" stroke-width="2"/>'
+          + '<rect x="74" y="34" width="144" height="36" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="146" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-ink)">জ্বালানি ট্যাংকার</text>'
+          + '<circle cx="100" cy="78" r="8" fill="var(--text-primary)"/><circle cx="192" cy="78" r="8" fill="var(--text-primary)"/>'
+          + '<line x1="214" y1="64" x2="230" y2="88" stroke="#FBBF24" stroke-width="2.6" stroke-dasharray="3 2"/><circle cx="230" cy="88" r="4" fill="#FBBF24" class="anim-pulse-dot"/>'
+          + '<text x="275" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16A34A">চার্জ মাটিতে নিরাপদ</text>'
+          + '</svg>'
+      };
+    case 'ohm_law_iv_graph':
+      return {
+        title: 'ওহমের সূত্র (স্থির তাপমাত্রায় V ∝ I), রোধ ও রিওস্টেট',
+        tag: 'I = V / R (পরিবর্তী রোধ/রিওস্টেট দিয়ে I নিয়ন্ত্রণ করা যায়)',
+        svg: '<svg viewBox="0 0 340 108" aria-label="Ohms law I-V graph animation">'
+          + '<line x1="48" y1="88" x2="176" y2="88" stroke="var(--text-primary)" stroke-width="1.8"/><line x1="48" y1="18" x2="48" y2="88" stroke="var(--text-primary)" stroke-width="1.8"/>'
+          + '<line x1="48" y1="88" x2="162" y2="24" stroke="#16A34A" stroke-width="2.4" class="anim-ray-draw"/>'
+          + '<text x="36" y="24" font-size="9" fill="var(--accent-ink)">I</text><text x="182" y="92" font-size="9" fill="var(--accent-ink)">V</text>'
+          + '<text x="256" y="46" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16A34A">মূলবিন্দুগামী সরলরেখা</text>'
+          + '<text x="256" y="68" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">R বাড়লে I কমে · রিওস্টেট = পরিবর্তী R</text>'
+          + '</svg>'
+      };
+    case 'temp_resistance_metal':
+      return {
+        title: 'তাপমাত্রা বৃদ্ধিতে ধাতব পরিবাহীর পরিবাহকত্ব কমে কেন?',
+        tag: 'তাপমাত্রা ↑ ⇒ পরমাণুর কম্পন ↑ ⇒ মুক্ত ইলেকট্রন চলাচলে বাধা (R ↑)',
+        svg: '<svg viewBox="0 0 340 106" aria-label="Temperature increase reduces conductivity">'
+          + '<rect x="34" y="34" width="272" height="36" rx="8" fill="#FB7185" opacity="0.18" stroke="#FB7185" stroke-width="1.8"/>'
+          + '<circle cx="96" cy="52" r="7" fill="#FB7185" class="anim-pulse-soft"/><circle cx="170" cy="52" r="7" fill="#FB7185" class="anim-pulse-soft"/><circle cx="244" cy="52" r="7" fill="#FB7185" class="anim-pulse-soft"/>'
+          + '<line x1="40" y1="42" x2="300" y2="62" stroke="#38BDF8" stroke-width="1.8" class="anim-sig-flow"/>'
+          + '<text x="170" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FB7185">পরমাণুর কম্পন বাড়ায় ইলেকট্রনের সাথে সংঘর্ষ বাড়ে ⇒ পরিবাহকত্ব ↓</text>'
+          + '</svg>'
+      };
+    case 'solenoid_magnetic_field':
+      return {
+        title: 'সলিনয়েড: তড়িৎবাহী পেঁচানো তারের কুণ্ডলী ও চৌম্বকক্ষেত্র',
+        tag: 'তড়িৎ প্রবাহিত হলে এটি দণ্ড চুম্বকের মতো N–S মেরু তৈরি করে',
+        svg: '<svg viewBox="0 0 340 110" aria-label="Solenoid magnetic field animation">'
+          + '<rect x="86" y="42" width="168" height="26" rx="4" fill="var(--bg-subtle)" stroke="var(--text-primary)" stroke-width="1.6"/>'
+          + '<path d="M 98 38 C 106 38 106 72 114 72 C 122 72 122 38 130 38 C 138 38 138 72 146 72 C 154 72 154 38 162 38 C 170 38 170 72 178 72 C 186 72 186 38 194 38 C 202 38 202 72 210 72 C 218 72 218 38 226 38" fill="none" stroke="var(--accent)" stroke-width="2.2" class="anim-ray-draw"/>'
+          + '<text x="64" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#FB7185">S</text><text x="276" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#16A34A">N</text>'
+          + '<text x="170" y="96" text-anchor="middle" font-size="8.5" fill="var(--accent-ink)">প্যাঁচ ও তড়িৎ প্রবাহ বাড়ালে চৌম্বকত্ব বাড়ে</text>'
+          + '</svg>'
+      };
+    case 'em_induction_magnet_coil':
+      return {
+        title: 'তাড়িতচৌম্বক আবেশ: চুম্বক ও কুণ্ডলীর আপেক্ষিক গতিতে তড়িৎ সৃষ্টি',
+        tag: 'চৌম্বক ফ্লাক্সের পরিবর্তন হলে কুণ্ডলীতে আবিষ্ট তড়িচ্চালক শক্তি তৈরি হয়',
+        svg: '<svg viewBox="0 0 340 110" aria-label="Electromagnetic induction magnet and coil">'
+          + '<g class="anim-magnet-slide"><rect x="34" y="40" width="70" height="28" rx="4" fill="#FB7185" opacity="0.28" stroke="#FB7185" stroke-width="1.8"/><text x="52" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#FB7185">S</text><text x="86" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#16A34A">N</text></g>'
+          + '<rect x="178" y="32" width="76" height="44" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="216" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-ink)">কুণ্ডলী (G)</text>'
+          + '<circle cx="294" cy="54" r="14" fill="var(--bg-subtle)" stroke="#FBBF24" stroke-width="2" class="anim-pulse-soft"/><text x="294" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#FBBF24">I</text>'
+          + '<text x="170" y="98" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)">চুম্বক এগিয়ে বা সরিয়ে নিলে গ্যালভানোমিটারে বিক্ষেপ ঘটে</text>'
           + '</svg>'
       };
     default:
