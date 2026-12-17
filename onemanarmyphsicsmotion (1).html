@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>উচ্চতর গণিত · ১৩শ অধ্যায় — ঘন জ্যামিতি | ইন্টারেক্টিভ নোট ও টেস্ট</title>
+  <meta name="description" content="নবম-দশম শ্রেণি উচ্চতর গণিত ১৩শ অধ্যায় (ঘন জ্যামিতি) — সম্পূর্ণ তত্ত্ব, এনিমেশন, ২৬টি সৃজনশীল (CQ) উত্তর যাচাই ও ৪৬টি বোর্ড MCQ কুইজ।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-muted: #f1f5f9;
+      --cover-bg: #f6f7fb;
+      --diagram-bg: #f8fafc;
+      --topbar-bg: rgba(255, 255, 255, 0.96);
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --emerald-ink: #065f46;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-ink: #78350f;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-ink: #881337;
+      --violet: #6d28d9;
+    }
+
+    html[data-theme="dark-green"] {
+      --bg: #05110d;
+      --surface: #0a1b15;
+      --surface-soft: #0f261e;
+      --surface-muted: #143328;
+      --cover-bg: #0c221a;
+      --diagram-bg: #eef7f3;
+      --topbar-bg: rgba(8, 22, 17, 0.95);
+      --ink: #ecfdf5;
+      --ink-soft: #cbd5e1;
+      --muted: #a7f3d0;
+      --subtle: #6ee7b7;
+      --border: #173d30;
+      --border-strong: #235845;
+      --blue: #10b981;
+      --blue-dark: #34d399;
+      --blue-soft: #082d22;
+      --blue-border: #1f634c;
+      --emerald: #10b981;
+      --emerald-soft: #07291f;
+      --emerald-border: #1b5e46;
+      --emerald-ink: #6ee7b7;
+      --amber: #f59e0b;
+      --amber-soft: #261c0a;
+      --amber-border: #634614;
+      --amber-ink: #fde68a;
+      --rose: #fb7185;
+      --rose-soft: #2d1118;
+      --rose-ink: #fecdd3;
+      --violet: #34d399;
+    }
+
+    html[data-theme="dark-ocean"] {
+      --bg: #060b16;
+      --surface: #0d1526;
+      --surface-soft: #131f38;
+      --surface-muted: #1b2b4b;
+      --cover-bg: #0f192d;
+      --diagram-bg: #f1f5f9;
+      --topbar-bg: rgba(11, 18, 34, 0.95);
+      --ink: #f0f9ff;
+      --ink-soft: #cbd5e1;
+      --muted: #bae6fd;
+      --subtle: #7dd3fc;
+      --border: #1e293b;
+      --border-strong: #2c3d59;
+      --blue: #38bdf8;
+      --blue-dark: #7dd3fc;
+      --blue-soft: #0c223c;
+      --blue-border: #1d4d7c;
+      --emerald: #10b981;
+      --emerald-soft: #082821;
+      --emerald-border: #185745;
+      --emerald-ink: #6ee7b7;
+      --amber: #fbbf24;
+      --amber-soft: #241b0a;
+      --amber-border: #5c4314;
+      --amber-ink: #fde68a;
+      --rose: #fb7185;
+      --rose-soft: #2c1119;
+      --rose-ink: #fecdd3;
+      --violet: #60a5fa;
+    }
+
+    html[data-theme="dark-amber"] {
+      --bg: #110d08;
+      --surface: #19140d;
+      --surface-soft: #231c12;
+      --surface-muted: #2e2517;
+      --cover-bg: #1d170f;
+      --diagram-bg: #fbf8f3;
+      --topbar-bg: rgba(22, 17, 11, 0.95);
+      --ink: #fefce8;
+      --ink-soft: #e7e5e4;
+      --muted: #fde68a;
+      --subtle: #fcd34d;
+      --border: #33291b;
+      --border-strong: #473925;
+      --blue: #f59e0b;
+      --blue-dark: #fbbf24;
+      --blue-soft: #281e0c;
+      --blue-border: #5e4414;
+      --emerald: #10b981;
+      --emerald-soft: #0a261c;
+      --emerald-border: #1c5540;
+      --emerald-ink: #6ee7b7;
+      --amber: #fbbf24;
+      --amber-soft: #2b200c;
+      --amber-border: #694b16;
+      --amber-ink: #fef08a;
+      --rose: #fb7185;
+      --rose-soft: #2e1217;
+      --rose-ink: #fecdd3;
+      --violet: #fbbf24;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .font-serif-bn { font-family: "Noto Serif Bengali", "Noto Sans Bengali", serif; }
+    .font-mono-num { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title { font-weight: 700; font-size: 16px; color: var(--ink); }
+    .brand-sub { font-size: 12px; color: var(--subtle); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-muted); color: var(--ink); }
+
+    .score-strip {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-soft);
+    }
+    .score-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
+    .score-chip { padding: 4px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); }
+    .score-chip strong { color: var(--blue-dark); }
+    .toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .theme-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .theme-btn:hover { background: var(--surface-muted); color: var(--ink); }
+    .theme-btn.active { background: var(--blue); color: #0b1116; font-weight: 700; }
+    html:not([data-theme^="dark"]) .theme-btn.active { color: #ffffff; }
+    .theme-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; border: 1px solid rgba(128,128,128,0.4); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-muted); }
+    .btn-primary { background: var(--blue); color: #0b1116; border-color: var(--blue); font-weight: 700; }
+    html:not([data-theme^="dark"]) .btn-primary { color: #ffffff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-emerald { background: var(--emerald); color: #ffffff; border-color: var(--emerald); }
+    .btn-emerald:hover { filter: brightness(1.08); }
+    .btn-anim {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border-color: var(--blue);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .btn-anim:hover { filter: brightness(1.1); }
+
+    .page-wrap { max-width: 960px; margin: 20px auto 48px; padding: 0 14px; }
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    }
+    @media (max-width: 640px) { .sheet { padding: 16px; } }
+
+    .cover-box {
+      border-radius: 16px;
+      background: var(--cover-bg);
+      border: 2px dashed var(--border-strong);
+      padding: 36px 24px;
+      text-align: center;
+    }
+    .badge-pill { display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid; }
+    .badge-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-ink); }
+    .badge-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-ink); }
+    .cover-subject { font-size: 26px; color: var(--blue-dark); margin: 14px 0 8px; }
+    .cover-title { font-size: 46px; color: var(--violet); margin: 14px 0 8px; line-height: 1.15; }
+    @media (max-width: 640px) { .cover-title { font-size: 36px; } }
+    .cover-divider { width: 140px; height: 3px; background: var(--amber); margin: 16px auto 12px; border-radius: 999px; }
+    .cover-en { font-size: 11px; letter-spacing: 0.2em; color: var(--subtle); font-weight: 700; text-transform: uppercase; margin-bottom: 22px; }
+    .hero-formulas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 680px; margin: 0 auto 24px; }
+    @media (max-width: 720px) { .hero-formulas { grid-template-columns: 1fr; } }
+    .hero-f-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; color: var(--ink); }
+    .hero-f-label { font-size: 11px; color: var(--subtle); font-weight: 600; margin-bottom: 4px; }
+    .svg-frame { background: var(--diagram-bg); border-radius: 10px; padding: 10px; border: 1px solid var(--border-strong); }
+    .svg-hero { width: 100%; max-width: 520px; display: block; margin: 0 auto; }
+    .svg-section { width: 100%; max-width: 580px; display: block; margin: 0 auto; }
+    .svg-mini { width: 100%; max-width: 205px; display: block; margin: 0 auto; }
+    .cover-topics { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .topic-tag { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+
+    .sec-block { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .sec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .sec-title { font-size: 21px; font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--blue); padding-bottom: 2px; display: inline-block; margin: 0; }
+    .sec-sub { font-size: 12.5px; color: var(--subtle); margin: 4px 0 0; }
+    .sec-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .page-tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border: 1px solid var(--border-strong); border-radius: 5px; color: var(--ink-soft); }
+    .sec-lead { font-size: 14px; color: var(--ink-soft); }
+    .def-row { margin: 8px 0; font-size: 14px; color: var(--ink); }
+    .def-term { font-weight: 700; color: var(--blue-dark); }
+    .diagram-box { margin: 14px 0; padding: 12px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--diagram-bg); }
+    .deriv-box { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
+    .deriv-title { font-size: 14px; font-weight: 700; margin: 0 0 8px; color: var(--ink); }
+    .deriv-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+    .deriv-list li { margin-bottom: 5px; }
+    .deriv-concl { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+    .formula-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 700px) { .formula-grid { grid-template-columns: 1fr; } }
+    .formula-card { border: 1px solid var(--border-strong); background: var(--surface-soft); border-radius: 8px; padding: 10px 12px; text-align: center; color: var(--ink); }
+    .formula-label { font-size: 11px; color: var(--subtle); font-weight: 600; margin-bottom: 4px; }
+    .formula-note { font-size: 11px; color: var(--ink-soft); margin-top: 4px; }
+
+    .callout-intuition { border: 1px solid var(--blue-border); background: var(--blue-soft); border-radius: 8px; padding: 11px 14px; font-size: 13.5px; margin-top: 10px; color: var(--ink); }
+    .callout-intuition strong.c-lbl { color: var(--blue-dark); }
+    .callout-caution { border: 1px solid var(--amber-border); background: var(--amber-soft); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--amber-ink); margin-top: 8px; }
+    .callout-caution strong.c-lbl { color: var(--amber); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-strong); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; color: var(--ink); }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead tr { background: var(--surface-muted); font-weight: 700; }
+    tbody tr:nth-child(even) { background: var(--surface-soft); }
+    .td-solid { font-weight: 700; color: var(--blue-dark); }
+
+    .cq-card { border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); padding: 16px 18px; margin-bottom: 18px; }
+    .cq-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .cq-badge { padding: 3px 10px; border-radius: 6px; border: 1px solid var(--blue); background: var(--blue-soft); color: var(--blue-dark); font-size: 12px; font-weight: 700; }
+    .cq-topic { font-size: 12px; color: var(--subtle); font-weight: 600; }
+    .cq-ref { font-size: 11px; color: var(--subtle); font-weight: 600; }
+    .cq-statement { font-size: 14.5px; font-weight: 600; margin: 0 0 12px; color: var(--ink); }
+
+    .cq-test-box { border: 1px solid var(--emerald-border); background: var(--emerald-soft); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+    .cq-test-title { font-size: 12px; font-weight: 700; color: var(--emerald-ink); margin-bottom: 8px; }
+    .cq-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; }
+    .cq-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 3px; }
+    .cq-input { width: 100%; padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: 6px; font-size: 13px; font-family: inherit; background: var(--surface); color: var(--ink); }
+    .cq-input:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+    .cq-input.ok { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-ink); }
+    .cq-input.bad { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-ink); }
+    .cq-feedback { font-size: 11.5px; font-weight: 700; margin-top: 3px; }
+    .cq-feedback.ok { color: var(--emerald-ink); }
+    .cq-feedback.bad { color: var(--rose); }
+    .cq-test-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+
+    .cq-solution { border-top: 1px dashed var(--border-strong); padding-top: 12px; margin-top: 8px; }
+    .cq-solution.hidden { display: none; }
+    .cq-sol-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .cq-sol-grid.has-diagram { grid-template-columns: 2fr 1fr; align-items: start; }
+    @media (max-width: 720px) { .cq-sol-grid.has-diagram { grid-template-columns: 1fr; } }
+    .cq-given { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 6px; }
+    .cq-given strong { color: var(--blue-dark); }
+    .cq-step-h { font-weight: 700; font-size: 13.5px; margin-top: 6px; color: var(--ink); }
+    .cq-step-l { font-size: 13.5px; color: var(--ink-soft); margin: 2px 0; }
+    .cq-mini-box { border: 1px solid var(--border-strong); background: var(--diagram-bg); border-radius: 8px; padding: 8px; }
+    .ans-box { display: inline-block; margin-top: 6px; padding: 5px 12px; border: 1.5px solid var(--blue); background: var(--surface-soft); color: var(--ink); border-radius: 6px; font-size: 13.5px; font-weight: 700; }
+
+    .mcq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 760px) { .mcq-grid { grid-template-columns: 1fr; } }
+    .mcq-card { border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface-soft); padding: 13px 14px; }
+    .mcq-top { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .mcq-num { width: 24px; height: 24px; flex-shrink: 0; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+    .mcq-q { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+    .mcq-board { font-size: 11px; font-weight: 400; color: var(--subtle); }
+    .mcq-sub { padding-left: 32px; margin-bottom: 8px; font-size: 12.5px; color: var(--ink-soft); }
+    .mcq-opts { padding-left: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .mcq-opt-btn { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); font-family: inherit; font-size: 12.5px; color: var(--ink); cursor: pointer; text-align: left; transition: all 0.12s; }
+    .mcq-opt-btn:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .mcq-opt-btn.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-ink); font-weight: 700; }
+    .mcq-opt-btn.wrong { background: var(--rose-soft); border-color: var(--rose); color: var(--rose-ink); font-weight: 600; }
+    .opt-lbl { width: 18px; height: 18px; border-radius: 999px; border: 1px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; flex-shrink: 0; }
+    .mcq-expl { margin: 8px 0 0 32px; padding: 7px 10px; border: 1px solid var(--blue-border); background: var(--surface); border-radius: 7px; font-size: 12px; color: var(--ink-soft); }
+    .mcq-expl strong { color: var(--blue-dark); }
+    .mcq-expl.hidden { display: none; }
+
+    .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 720px) { .check-grid { grid-template-columns: 1fr; } }
+    .check-col { background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 10px; padding: 14px; color: var(--ink); }
+    .check-col-title { font-size: 12.5px; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; }
+    .check-list { list-style: none; padding: 0; margin: 0; font-size: 13px; color: var(--ink-soft); }
+    .check-list li { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 8px; }
+    .check-mark { color: var(--emerald); font-weight: 700; flex-shrink: 0; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 660px; background: var(--surface); border-radius: 16px; border: 1px solid var(--border-strong); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); overflow: hidden; }
+    .modal-head { padding: 12px 16px; background: var(--surface-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-eyebrow { font-size: 11px; font-weight: 700; color: var(--blue-dark); }
+    .modal-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .modal-body { padding: 14px 16px; }
+    .modal-desc { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 8px; }
+    .anim-canvas { width: 100%; height: auto; display: block; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface-soft); }
+    .modal-controls { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 13mm; }
+      html, html[data-theme] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --surface-muted: #f1f5f9;
+        --cover-bg: #f6f7fb;
+        --diagram-bg: #f8fafc;
+        --ink: #0f172a;
+        --ink-soft: #334155;
+        --muted: #475569;
+        --subtle: #64748b;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --blue: #1d4ed8;
+        --blue-dark: #1e3a8a;
+        --blue-soft: #eff6ff;
+        --blue-border: #bfdbfe;
+        --emerald: #047857;
+        --emerald-soft: #ecfdf5;
+        --emerald-ink: #065f46;
+        --amber: #b45309;
+        --amber-soft: #fffbeb;
+        --amber-border: #fde68a;
+        --amber-ink: #78350f;
+        --violet: #6d28d9;
+      }
+      body { background: #fff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .page-wrap { max-width: 100%; margin: 0; padding: 0; }
+      .sheet { border: none; box-shadow: none; padding: 0; }
+      .cq-solution { display: block !important; }
+      .mcq-expl { display: block !important; }
+      .cq-card, .deriv-box, .formula-card, .callout-intuition, .callout-caution, .mcq-card, .diagram-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div>
+          <div class="brand-title">উচ্চতর গণিত · ১৩শ অধ্যায় — ঘন জ্যামিতি</div>
+          <div class="brand-sub">ধাপে ধাপে পাঠ, ইন্টারেক্টিভ এনিমেশন ও সেলফ-টেস্ট</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Chapter Sections">
+        <a href="#cover" class="nav-btn">কভার</a>
+        <a href="#theory" class="nav-btn">১–৯ বেসিক ও প্রমাণ</a>
+        <a href="#formula-sheet" class="nav-btn">মাস্টার সূত্র</a>
+        <a href="#problems" class="nav-btn">CQ টেস্ট (২৬)</a>
+        <a href="#mcq" class="nav-btn">MCQ কুইজ (৪৬)</a>
+        <a href="#checklist" class="nav-btn">চেকলিস্ট</a>
+      </nav>
+    </div>
+    <div class="score-strip">
+      <div class="score-badges">
+        <span class="score-chip">CQ সঠিক: <strong id="cq-score" class="font-mono-num">0 / 26</strong></span>
+        <span class="score-chip">MCQ স্কোর: <strong id="mcq-score" class="font-mono-num">0 / 46</strong></span>
+        <button type="button" id="btn-reset-test" class="btn">রিসেট টেস্ট</button>
+      </div>
+      <div class="toolbar-actions">
+        <div class="theme-group" role="group" aria-label="থিম নির্বাচন">
+          <button type="button" class="theme-btn active" data-theme-set="light"><span class="theme-dot" style="background:#ffffff;"></span>হালকা</button>
+          <button type="button" class="theme-btn" data-theme-set="dark-green"><span class="theme-dot" style="background:#10b981;"></span>ডার্ক সবুজ</button>
+          <button type="button" class="theme-btn" data-theme-set="dark-ocean"><span class="theme-dot" style="background:#38bdf8;"></span>ডার্ক নীল</button>
+          <button type="button" class="theme-btn" data-theme-set="dark-amber"><span class="theme-dot" style="background:#f59e0b;"></span>ডার্ক সোনালি</button>
+        </div>
+        <button type="button" id="btn-toggle-solutions" class="btn">পূর্ণ সমাধান দেখাও (PDF মোড)</button>
+        <button type="button" onclick="window.print()" class="btn btn-primary">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div id="app-sheet" class="sheet"></div>
+  </main>
+
+  <div id="anim-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow">ইন্টারেক্টিভ জ্যামিতিক এনিমেশন</div>
+          <div id="anim-modal-title" class="modal-title"></div>
+        </div>
+        <button type="button" id="anim-close" class="btn" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="anim-modal-desc" class="modal-desc"></div>
+        <canvas id="anim-canvas" width="580" height="250" class="anim-canvas"></canvas>
+        <div class="modal-controls">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" id="anim-play-btn" class="btn btn-primary">বিরতি</button>
+            <button type="button" id="anim-reset-btn" class="btn">পুনরায়</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:170px;max-width:250px;">
+            <span style="font-size:11.5px;font-weight:600;color:var(--ink-soft);">ধাপ:</span>
+            <input id="anim-slider" type="range" min="0" max="1" step="0.01" value="0" style="width:100%;accent-color:var(--blue);" />
+          </div>
+          <div id="cube-scale-controls" style="display:none;align-items:center;gap:4px;">
+            <span style="font-size:11px;font-weight:700;color:var(--blue-dark);">স্কেল k:</span>
+            <button type="button" class="btn scale-k-btn" data-k="0.2">1×</button>
+            <button type="button" class="btn btn-primary scale-k-btn" data-k="0.5">2×</button>
+            <button type="button" class="btn scale-k-btn" data-k="0.85">3×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="ch13-data" type="application/json">{"meta":{"gradeBadge":"৯ম–১০ম শ্রেণি","subjectTitle":"উচ্চতর গণিত","chapterBadge":"১৩শ অধ্যায়","mainTitle":"ঘন জ্যামিতি","englishSubtitle":"HIGHER MATH · CHAPTER 13 · SOLID GEOMETRY","heroFormulas":[{"label":"আয়তাকার ঘনবস্তু","latex":"V = abc \\;\\;|\\;\\; d = \\sqrt{a^2+b^2+c^2}"},{"label":"গোলক","latex":"A = 4\\pi r^2 \\;\\;|\\;\\; V = \\frac{4}{3}\\pi r^3"},{"label":"কোণক ও সিলিন্ডার","latex":"V_{\\text{কোণক}} = \\frac{1}{3}\\pi r^2 h"}],"coverTopics":["আয়তাকার ঘনবস্তু ও ঘনক","গোলক ও সিলিন্ডার","কোণক ও প্রিজম","পিরামিড ও যৌগিক ঘনবস্তু"]},"theory":[{"id":"sec-dimensions","pageTag":"Page: 01","number":"১","title":"মাত্রা ধারণা (Dimensions: 0D, 1D, 2D ও 3D)","subtitle":"ঘন জ্যামিতির মূল ভিত্তি — বিন্দু থেকে ত্রিমাত্রিক বস্তু","lead":"জ্যামিতিতে কোনো বস্তু শূন্যস্থানে কতগুলো স্বাধীন দিকে বিস্তৃত হতে পারে, তাকে তার মাত্রা (Dimension) বলে। উচ্চতর গণিতের ঘন জ্যামিতি মূলত ত্রিমাত্রিক ($3\\text{D}$) বস্তুর তল, ধার, পৃষ্ঠতলের ক্ষেত্রফল এবং আয়তন নিয়ে আলোচনা করে।","definitions":[{"term":"শূন্যমাত্রিক (0D — বিন্দু)","text":"বিন্দুর কেবল অবস্থান আছে; এর কোনো দৈর্ঘ্য, প্রস্থ বা উচ্চতা নেই। তাই এর ক্ষেত্রফল বা আয়তন শূন্য।"},{"term":"একমাত্রিক (1D — রেখা)","text":"সরলরেখা বা বক্ররেখার কেবল দৈর্ঘ্য আছে, প্রস্থ বা উচ্চতা নেই।"},{"term":"দ্বিমাত্রিক (2D — সমতল ক্ষেত্র)","text":"ত্রিভুজ, বর্গ, আয়ত বা বৃত্তের মতো সমতল ক্ষেত্রের দৈর্ঘ্য ও প্রস্থ আছে, কিন্তু উচ্চতা বা পুরুত্ব নেই। এগুলোর ক্ষেত্রফল আছে, আয়তন নেই।"},{"term":"ত্রিমাত্রিক (3D — ঘনবস্তু)","text":"যে বস্তু শূন্যস্থানে কিছু স্থান দখল করে অর্থাৎ যার দৈর্ঘ্য ($a$), প্রস্থ ($b$) ও উচ্চতা বা বেধ ($c$) তিনটিই বিদ্যমান, তাকে ঘনবস্তু বলে। যেমন: ইট, গোলক, সিলিন্ডার, কোণক, প্রিজম ও পিরামিড।"}],"derivations":[{"title":"এককের মাত্রিক রূপান্তর (Dimensional Consistency)","steps":["দৈর্ঘ্য বা কর্ণ (1D): একক $\\text{cm}$ বা $\\text{m}$। মাত্রা = $L$।","পৃষ্ঠতলের ক্ষেত্রফল (2D): দুইটি দৈর্ঘ্যের গুণফল, তাই একক $\\text{cm}^2$ বা $\\text{m}^2$। মাত্রা = $L^2$।","আয়তন (3D): তিনটি দৈর্ঘ্যের গুণফল (বা ক্ষেত্রফল $\\times$ উচ্চতা), তাই একক $\\text{cm}^3$ বা $\\text{m}^3$। মাত্রা = $L^3$।"],"conclusion":"যেকোনো ঘনবস্তু গলিয়ে নতুন আকৃতি তৈরি করলে ধাতু বা পদার্থের মোট আয়তন ($V$) অপরিবর্তিত থাকে।"}],"formulas":[{"label":"দৈর্ঘ্য / কর্ণ","latex":"[L] \\;\\rightarrow\\; \\text{cm}, \\; \\text{m}","note":"স্কেলের ১টি মাত্রা রৈখিক"},{"label":"ক্ষেত্রফল","latex":"[L^2] \\;\\rightarrow\\; \\text{cm}^2, \\; \\text{m}^2","note":"পৃষ্ঠতলের মোট আবরণ"},{"label":"আয়তন","latex":"[L^3] \\;\\rightarrow\\; \\text{cm}^3, \\; \\text{m}^3","note":"দখলকৃত ত্রিমাত্রিক স্থান"}],"intuition":"একটি কাগজের পাতার দৈর্ঘ্য ও প্রস্থ আছে ($2\\text{D}$), কিন্তু এমন হাজারটি কাগজ একটার ওপর আরেকটা রাখলে উচ্চতা তৈরি হয়ে একটি বই ($3\\text{D}$ ঘনবস্তু) গঠিত হয়। অর্থাৎ ক্ষেত্রফলের সাথে উচ্চতা গুণ করলেই ঘনবস্তুর আয়তন পাওয়া যায়।","diagramKey":"dimensions"},{"id":"sec-cuboid","pageTag":"Page: 02","number":"২","title":"আয়তাকার ঘনবস্তু (Rectangular Parallelopiped / Cuboid)","subtitle":"৬টি আয়তাকার তল, ১২টি ধার ও ৮টি শীর্ষবিন্দু বিশিষ্ট সুষম ঘনবস্তু","lead":"যে ঘনবস্তুর বিপরীত তলগুলো পরস্পর সমান্তরাল ও সর্বসম আয়তক্ষেত্র এবং সন্নিহিত তলগুলো পরস্পর লম্ব, তাকে আয়তাকার ঘনবস্তু বলে। এর দৈর্ঘ্য $a$, প্রস্থ $b$ এবং উচ্চতা $c$।","definitions":[{"term":"মৌলিক গাঠনিক উপাদান","text":"মোট তল = $6$টি (৩ জোড়া বিপরীত সর্বসম আয়তক্ষেত্র); মোট ধার (Edges) = $12$টি (৪টি $a$, ৪টি $b$, ৪টি $c$); মোট শীর্ষবিন্দু = $8$টি; মোট কর্ণ (Space Diagonals) = $4$টি।"},{"term":"পৃষ্ঠের কর্ণ বনাম ঘনবস্তুর কর্ণ","text":"একই তলের বিপরীত শীর্ষের সংযোগরেখা হলো তলের কর্ণ (যেমন ভূমির কর্ণ $= \\sqrt{a^2 + b^2}$)। আর বিপরীত কোণার শীর্ষবিন্দুদ্বয়ের সংযোগরেখা হলো ঘনবস্তুর মূল কর্ণ।"}],"derivations":[{"title":"১. সমগ্রতলের ক্ষেত্রফল ও ঢাকনাবিহীন তলের ক্ষেত্রফল","steps":["ভূমি ও ছাদের ক্ষেত্রফল: $ab + ab = 2ab$","ডান ও বাম পার্শ্বতলের ক্ষেত্রফল: $bc + bc = 2bc$","সামনে ও পেছনের তলের ক্ষেত্রফল: $ca + ca = 2ca$","বদ্ধ ঘনবস্তুর সমগ্রতলের ক্ষেত্রফল $= 2(ab + bc + ca)$ বর্গ একক।","যদি বাক্স বা চৌবাচ্চা ঢাকনাবিহীন (খোলা) হয়, তবে উপরের ছাদ ($ab$) বাদ যাবে; তখন ক্ষেত্রফল $= ab + 2(bc + ca)$।"]},{"title":"২. ঘনবস্তুর কর্ণের দৈর্ঘ্য নির্ণয় (দুইবার পিথাগোরাসের উপপাদ্য)","steps":["ভূমি আয়তক্ষেত্রের দৈর্ঘ্য $a$ ও প্রস্থ $b$ হলে ভূমির কর্ণ $d_{\\text{base}}^2 = a^2 + b^2$।","উচ্চতা $c$ ভূমির কর্ণের ওপর লম্ব। তাই ভূমির কর্ণ, উচ্চতা $c$ এবং ঘনবস্তুর কর্ণ $d$ মিলে একটি সমকোণী ত্রিভুজ গঠন করে।","পিথাগোরাস অনুযায়ী: $d^2 = d_{\\text{base}}^2 + c^2 = a^2 + b^2 + c^2$"],"conclusion":"আয়তাকার ঘনবস্তুর কর্ণ $d = \\sqrt{a^2 + b^2 + c^2}$ এবং আয়তন $V = \\text{ভূমির ক্ষেত্রফল} \\times \\text{উচ্চতা} = abc$।"}],"formulas":[{"label":"সমগ্রতলের ক্ষেত্রফল (বদ্ধ)","latex":"A = 2(ab + bc + ca)","note":"ঢাকনাবিহীন হলে: ab + 2(bc + ca)"},{"label":"ঘনবস্তুর কর্ণ","latex":"d = \\sqrt{a^2 + b^2 + c^2}","note":"১২টি ধারের সমষ্টি = 4(a + b + c)"},{"label":"আয়তন","latex":"V = a \\cdot b \\cdot c","note":"যেকোনো দুটি কর্ণ থেকে $V$ নয়, মাত্রা চাই"}],"intuition":"পুরুত্ব $t$ বিশিষ্ট বাক্স বা দেয়ালের ক্ষেত্রে ভিতরের মাপ চাইলে বাইরের দৈর্ঘ্য, প্রস্থ ও উচ্চতা প্রতিটি থেকে $2t$ বিয়োগ করতে হয়—কারণ ডান-বাম, সামনে-পেছনে এবং ওপর-নিচ প্রতিদিকেই $t + t = 2t$ পুরুত্ব থাকে। তবে ঢাকনাবিহীন খোলা বাক্স হলে উচ্চতা থেকে কেবল $t$ বাদ যাবে।","caution":"বাগানের চারদিকে প্রাচীর বা রাস্তা থাকলে কোণার অংশ যেন দুবার হিসাব না হয়—দৈর্ঘ্য বরাবর দুটি দেয়াল পুরো $L$ ধরলে প্রস্থ বরাবর দুটি দেয়ালের দৈর্ঘ্য $(B - 2t)$ ধরতে হবে।","diagramKey":"cuboid"},{"id":"sec-cube","pageTag":"Page: 03","number":"৩","title":"ঘনক (Cube)","subtitle":"দৈর্ঘ্য, প্রস্থ ও উচ্চতা সমান — ৬টি বর্গাকার তলবিশিষ্ট সুষম ঘনবস্তু","lead":"যে আয়তাকার ঘনবস্তুর দৈর্ঘ্য, প্রস্থ ও উচ্চতা পরস্পর সমান ($a = b = c$), তাকে ঘনক বলে। ঘনকের প্রতিটি তলই একেকটি সর্বসম বর্গক্ষেত্র।","definitions":[{"term":"ঘনকের বিশেষ বৈশিষ্ট্য","text":"প্রতিটি ধারের দৈর্ঘ্য $a$ হলে ৬টি তলের প্রতিটি বর্গক্ষেত্রের ক্ষেত্রফল $a^2$। একটি তলের কর্ণ $= \\sqrt{a^2+a^2} = \\sqrt{2}a$ এবং সম্পূর্ণ ঘনকের কর্ণ $= \\sqrt{a^2+a^2+a^2} = \\sqrt{3}a$।"}],"derivations":[{"title":"বাহু পরিবর্তন করলে ক্ষেত্রফল ও আয়তনের আনুপাতিক বৃদ্ধি","steps":["যদি প্রতিটি বাহু $k$ গুণ করা হয় (নতুন বাহু $= ka$):","নতুন সমগ্রতলের ক্ষেত্রফল $= 6(ka)^2 = k^2 (6a^2)$ অর্থাৎ মূল ক্ষেত্রফলের $k^2$ গুণ হয়।","কিন্তু “কত গুণ বৃদ্ধি পাবে?” জিজ্ঞাসা করলে বৃদ্ধি $= k^2 A - A = (k^2 - 1)A$, অর্থাৎ $(k^2 - 1)$ গুণ বৃদ্ধি পায়!","উদাহরণস্বরূপ, বাহু দ্বিগুণ ($k=2$) করলে সমগ্রপৃষ্ঠ $2^2 = 4$ গুণ হবে, কিন্তু বৃদ্ধি পাবে $(4-1) = 3$ গুণ।"]}],"formulas":[{"label":"সমগ্রতলের ক্ষেত্রফল","latex":"A = 6a^2","note":"১টি তলের কর্ণ = \\sqrt{2}a"},{"label":"ঘনকের কর্ণ","latex":"d = \\sqrt{3}\\,a","note":"তাই a = d / \\sqrt{3}"},{"label":"আয়তন","latex":"V = a^3","note":"বাহু k গুণ হলে আয়তন k^3 গুণ হয়"}],"intuition":"পরীক্ষায় প্রায়ই “কত গুণ হবে” আর “কত গুণ বৃদ্ধি পাবে” শব্দ দুটোতে শিক্ষার্থীরা ভুল করে। $A_{\\text{new}} = 4A$ মানে নতুন মান $4$ গুণ; আর পরিবর্তন $\\Delta A = 4A - A = 3A$ মানে বৃদ্ধি $3$ গুণ। প্রশ্নটি দুবার পড়ে নিশ্চিত হওয়া জরুরি।"},{"id":"sec-sphere","pageTag":"Page: 04","number":"৪","title":"গোলক ও ফাঁপা গোলক (Sphere & Hollow Sphere)","subtitle":"কেন্দ্র থেকে সমদূরবর্তী বক্রতল, তলচ্ছেদ ও ধাতব খোলক","lead":"কোনো অর্ধবৃত্তকে এর ব্যাসের চতুর্দিকে একপাক ঘোরালে যে সম্পূর্ণ বক্রতল বিশিষ্ট ঘনবস্তু উৎপন্ন হয়, তাকে গোলক বলে।","definitions":[{"term":"নিরেট গোলক ($r$)","text":"ব্যাসার্ধ $r$ হলে এর পৃষ্ঠতলের ক্ষেত্রফল $4\\pi r^2$, বৃহৎ বৃত্তের পরিধি $2\\pi r$, এবং আয়তন $\\frac{4}{3}\\pi r^3$।"},{"term":"তলচ্ছেদ (Cross-section)","text":"গোলকের কেন্দ্র থেকে $h$ দূরত্বে সমতল দ্বারা গোলককে কাটলে যে বৃত্তাকার প্রস্থচ্ছেদ পাওয়া যায়, তার ব্যাসার্ধ $r' = \\sqrt{r^2 - h^2}$ (পিথাগোরাস থেকে)।"},{"term":"ফাঁপা গোলক (Hollow Sphere)","text":"যার বহির্ব্যাসার্ধ $r_1$ ও অন্তর্ব্যাসার্ধ $r_2$। এর খোলকের পুরুত্ব $= r_1 - r_2$ এবং ধাতব অংশের আয়তন $= \\frac{4}{3}\\pi(r_1^3 - r_2^3)$।"}],"derivations":[{"title":"তলচ্ছেদের ক্ষেত্রফল ও গলিয়ে নতুন গোলক তৈরির নীতি","steps":["কেন্দ্র $O$, তলচ্ছেদ বৃত্তের কেন্দ্র $C$ এবং পরিধির একটি বিন্দু $P$ নিয়ে $\\triangle OCP$ সমকোণী ত্রিভুজ গঠিত হয়, যেখানে অতিভুজ $OP = r$, লম্ব $OC = h$ এবং ভূমি $CP = r'$।","সুতরাং $(r')^2 = r^2 - h^2 \\implies$ তলচ্ছেদের ক্ষেত্রফল $= \\pi (r')^2 = \\pi(r^2 - h^2)$।","আবার $r_1, r_2, r_3$ ব্যাসার্ধের তিনটি গোলক গলিয়ে $R$ ব্যাসার্ধের একটি গোলক বানালে $\\frac{4}{3}\\pi R^3 = \\frac{4}{3}\\pi(r_1^3 + r_2^3 + r_3^3) \\implies R^3 = r_1^3 + r_2^3 + r_3^3$।"]}],"formulas":[{"label":"পৃষ্ঠতলের ক্ষেত্রফল","latex":"A = 4\\pi r^2","note":"অর্ধগোলকের বক্রতল 2\\pi r^2, সমগ্রতল 3\\pi r^2"},{"label":"আয়তন ও খোলক","latex":"V = \\frac{4}{3}\\pi r^3 \\;\\;|\\;\\; V_{\\text{খোলক}} = \\frac{4}{3}\\pi(r_1^3 - r_2^3)","note":"অর্ধগোলকের আয়তন = \\frac{2}{3}\\pi r^3"},{"label":"তলচ্ছেদের ক্ষেত্রফল","latex":"A_{\\text{cut}} = \\pi(r^2 - h^2)","note":"কেন্দ্র থেকে h দূরে কাটা বৃত্ত"}],"intuition":"একটি নিরেট অর্ধগোলকের বক্রতলের ক্ষেত্রফল $2\\pi r^2$, কিন্তু এটিকে সমতলের ওপর রাখলে নিচের সমতল বৃত্তটির ক্ষেত্রফল $\\pi r^2$ যুক্ত হয়ে অর্ধগোলকের সমগ্রতলের ক্ষেত্রফল হয় $2\\pi r^2 + \\pi r^2 = 3\\pi r^2$। তবে বাটি বা ফাঁপা অর্ধগোলকের কেবল বক্রতল চাইলে $2\\pi r^2$ হবে।","caution":"প্রশ্নে ব্যাস ($d$) দেওয়া থাকলে প্রথমে $r = d/2$ করে নিতে ভুলবে না। আর $16$ নং অঙ্কের মতো প্রশ্নে “ব্যাস কত?” চাইলে $r$ বের করে শেষে $2r$ নির্ণয় করতে হবে।","diagramKey":"sphere"},{"id":"sec-cylinder","pageTag":"Page: 05","number":"৫","title":"সমবৃত্তভূমিক সিলিন্ডার বা বেলন (Right Circular Cylinder)","subtitle":"আয়তক্ষেত্রকে এক বাহু অক্ষ ধরে ঘূর্ণনের ফলে সৃষ্ট ঘনবস্তু","lead":"কোনো আয়তক্ষেত্রের যেকোনো একটি বাহুকে স্থির রেখে তার চতুর্দিকে আয়তক্ষেত্রটিকে একপাক ঘোরালে যে ঘনবস্তু সৃষ্টি হয়, তাকে সমবৃত্তভূমিক সিলিন্ডার বলে। স্থির বাহুটি হয় উচ্চতা ($h$) এবং ঘূর্ণায়মান অপর বাহুটি হয় ভূমির ব্যাসার্ধ ($r$)।","definitions":[{"term":"অন্তর্লিখিত গোলক শর্ত","text":"একটি $r$ ব্যাসার্ধের গোলক কোনো সিলিন্ডারে ঠিকভাবে এঁটে গেলে সিলিন্ডারের ব্যাসার্ধ $= r$ এবং উচ্চতা $h = 2r$ (গোলকের ব্যাসের সমান) হবে।"}],"derivations":[{"title":"বক্রতলকে আয়তক্ষেত্রে খুলে ফেলার জ্যামিতিক প্রমাণ","steps":["সিলিন্ডারের বক্রপৃষ্ঠকে সোজা বরাবর কেটে মেলে ধরলে একটি আয়তক্ষেত্র পাওয়া যায়।","এই আয়তক্ষেত্রের দৈর্ঘ্য হয় বৃত্তাকার ভূমির পরিধি $= 2\\pi r$ এবং প্রস্থ হয় সিলিন্ডারের উচ্চতা $= h$।","সুতরাং বক্রতলের ক্ষেত্রফল $= 2\\pi r \\times h = 2\\pi rh$।","দুটি বৃত্তাকার প্রান্ততলের ক্ষেত্রফল $= \\pi r^2 + \\pi r^2 = 2\\pi r^2$।","সুতরাং সমগ্রতলের ক্ষেত্রফল $= 2\\pi rh + 2\\pi r^2 = 2\\pi r(r + h)$।"]}],"formulas":[{"label":"বক্রতলের ক্ষেত্রফল","latex":"A_{\\text{curved}} = 2\\pi rh","note":"খোলা পাইপের বাইরের পৃষ্ঠতল"},{"label":"সমগ্রতলের ক্ষেত্রফল","latex":"A_{\\text{total}} = 2\\pi r(r + h)","note":"একপাশ খোলা হলে \\pi r^2 + 2\\pi rh"},{"label":"আয়তন","latex":"V = \\pi r^2 h","note":"ভূমির ক্ষেত্রফল \\pi r^2 \\times উচ্চতা h"}],"intuition":"আয়তাকার কাগজকে যে বাহুর চারদিকে ঘোরানো হয় সেটি অক্ষ হিসেবে স্থির থাকে—তাই সেটিই উচ্চতা $h$, আর তার সাথে লম্ব অপর বাহুটি বৃত্ত আঁকে বলে সেটিই ব্যাসার্ধ $r$। একই আয়তকে দৈর্ঘ্য অক্ষ ধরে ঘোরালে এক রকম, আর প্রস্থ অক্ষ ধরে ঘোরালে বড় ব্যাসার্ধের আরেক রকম সিলিন্ডার পাওয়া যায়।","diagramKey":"cylinder"},{"id":"sec-cone","pageTag":"Page: 06","number":"৬","title":"সমবৃত্তভূমিক কোণক (Right Circular Cone)","subtitle":"সমকোণী ত্রিভুজ ঘূর্ণনে সৃষ্ট শঙ্কু ও ১:২:৩ আয়তন সম্পর্ক","lead":"কোনো সমকোণী ত্রিভুজের সমকোণ সংলগ্ন একটি বাহুকে স্থির রেখে ত্রিভুজটিকে একপাক ঘোরালে যে ঘনবস্তু উৎপন্ন হয়, তাকে সমবৃত্তভূমিক কোণক বলে। স্থির বাহুটি লম্ব উচ্চতা ($h$), অপর সমকোণ-সংলগ্ন বাহুটি ব্যাসার্ধ ($r$) এবং অতিভুজটি হেলানো উচ্চতা ($l$) নির্দেশ করে।","definitions":[{"term":"হেলানো উচ্চতা বা তির্যক উন্নতি ($l$)","text":"শীর্ষবিন্দু থেকে ভূমির পরিধি পর্যন্ত রেখাংশের দৈর্ঘ্য $l = \\sqrt{h^2 + r^2}$। খেয়াল রাখবে, $h, r, l$ সর্বদা একটি সমকোণী ত্রিভুজ তৈরি করে।"}],"derivations":[{"title":"সমান ভূমি ($r$) ও সমান উচ্চতা ($h=r$) বিশিষ্ট কোণক, অর্ধগোলক ও সিলিন্ডারের আয়তন অনুপাত","steps":["কোণকের আয়তন $= \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi r^3$ (যেহেতু $h = r$)","অর্ধগোলকের আয়তন $= \\frac{2}{3}\\pi r^3$","সিলিন্ডারের আয়তন $= \\pi r^2 h = \\pi r^3$"],"conclusion":"অনুপাত $V_{\\text{কোণক}} : V_{\\text{অর্ধগোলক}} : V_{\\text{সিলিন্ডার}} = \\frac{1}{3} : \\frac{2}{3} : 1 = 1 : 2 : 3$। অর্থাৎ একই ভূমির একটি সিলিন্ডার পূর্ণ করতে ৩টি কোণক বা ১টি কোণক ও ১টি অর্ধগোলকের পানি লাগে।"}],"formulas":[{"label":"হেলানো উচ্চতা","latex":"l = \\sqrt{h^2 + r^2}","note":"(3,4,5), (5,12,13), (6,8,10), (8,15,17) ত্রয়ী"},{"label":"বক্রতল ও সমগ্রতল","latex":"A_{\\text{curved}} = \\pi rl \\;\\;|\\;\\; A_{\\text{total}} = \\pi r(r + l)","note":"তাঁবুর ক্যানভাস = বক্রতল \\pi rl"},{"label":"আয়তন","latex":"V = \\frac{1}{3}\\pi r^2 h","note":"সমান ভূমি ও উচ্চতার সিলিন্ডারের \\frac{1}{3} অংশ"}],"intuition":"তাঁবুর কাপড় বা ক্যানভাসের হিসাবের সময় মাটিতে কাপড় বিছানো হয় না, তাই কেবল বক্রতল $\\pi rl$ ধরতে হয়; কিন্তু মাটির ক্ষেত্রফল বা বসার জায়গা চাইলে ভূমির ক্ষেত্রফল $\\pi r^2$ হিসাব করতে হয়।","diagramKey":"cone"},{"id":"sec-prism","pageTag":"Page: 07","number":"৭","title":"প্রিজম (Prism)","subtitle":"সর্বসম সমান্তরাল বহুভুজ প্রান্ততল ও আয়তাকার পার্শ্বতল","lead":"যে ঘনবস্তুর দুই প্রান্তে দুটি সর্বসম ও সমান্তরাল বহুভুজ থাকে এবং পার্শ্বতলগুলো সামান্তরিক (খাড়া প্রিজমের ক্ষেত্রে আয়তক্ষেত্র) হয়, তাকে প্রিজম বলে। এর উচ্চতা $h$।","definitions":[{"term":"ভূমির আকৃতি অনুযায়ী নামকরণ","text":"ভূমি ত্রিভুজ হলে ত্রিভুজাকার প্রিজম, সুষম ষড়ভুজ হলে সুষম ষড়ভুজাকার প্রিজম, পঞ্চভুজ হলে পঞ্চভুজাকার প্রিজম। আয়তাকার ঘনবস্তু নিজেও একটি আয়তভূমিক প্রিজম।"},{"term":"সুষম বহুভুজ ভূমির ক্ষেত্রফল","text":"সুষম ষড়ভুজের প্রতিটি বাহু $a$ হলে এটি ৬টি সর্বসম সমবাহু ত্রিভুজে বিভক্ত হয়, তাই ক্ষেত্রফল $= 6 \\times \\frac{\\sqrt{3}}{4}a^2 = \\frac{3\\sqrt{3}}{2}a^2$। যেকোনো $n$-বাহু বিশিষ্ট সুষম বহুভুজের ক্ষেত্রফল $= \\frac{na^2}{4}\\cot\\left(\\frac{180^\\circ}{n}\\right)$।"}],"derivations":[{"title":"খাড়া প্রিজমের সমগ্রতল ও আয়তন নির্ণয়","steps":["সব পার্শ্বতল মেলে ধরলে একটি বড় আয়তক্ষেত্র পাওয়া যায় যার দৈর্ঘ্য = ভূমির পরিসীমা ($P$) এবং প্রস্থ = উচ্চতা ($h$)।","পার্শ্বতলের ক্ষেত্রফল $= \\text{ভূমির পরিসীমা} \\times h$।","সমগ্রতলের ক্ষেত্রফল $= 2 \\times \\text{ভূমির ক্ষেত্রফল} + \\text{ভূমির পরিসীমা} \\times h$।","আয়তন $= \\text{ভূমির ক্ষেত্রফল} \\times h$।"]}],"formulas":[{"label":"পার্শ্বতলের ক্ষেত্রফল","latex":"A_{\\text{lateral}} = P_{\\text{base}} \\cdot h","note":"সমজাতীয় সমান্তরাল প্রস্থচ্ছেদ"},{"label":"সমগ্রতলের ক্ষেত্রফল","latex":"A_{\\text{total}} = 2A_{\\text{base}} + P_{\\text{base}} \\cdot h","note":"উভয় প্রান্তের তল ২টি সমান"},{"label":"আয়তন","latex":"V = A_{\\text{base}} \\cdot h","note":"সিলিন্ডারের মতোই ক্ষেত্রফল \\times উচ্চতা"}],"intuition":"প্রিজম ও সিলিন্ডারের দর্শন হুবহু এক—নিচ থেকে উপর পর্যন্ত প্রস্থচ্ছেদ একই থাকে বলে উভয়েরই আয়তন $= \\text{ভূমির ক্ষেত্রফল} \\times \\text{উচ্চতা}$ এবং পার্শ্বতল $= \\text{ভূমির পরিসীমা} \\times \\text{উচ্চতা}$।"},{"id":"sec-pyramid","pageTag":"Page: 08","number":"৮","title":"পিরামিড ও সুষম চতুস্তলক (Pyramid & Regular Tetrahedron)","subtitle":"বহুভুজ ভূমির ওপর একটি শীর্ষবিন্দুতে মিলিত ত্রিভুজাকার পার্শ্বতল","lead":"যে ঘনবস্তুর ভূমি যেকোনো বহুভুজ এবং পার্শ্বতলগুলো সবগুলো একই শীর্ষবিন্দুতে মিলিত ত্রিভুজাকার ক্ষেত্র, তাকে পিরামিড বলে। পার্শ্বতলগুলো সর্বসম সমদ্বিবাহু ত্রিভুজ হলে তাকে সুষম পিরামিড বলে।","definitions":[{"term":"পিরামিডের তিনটি উচ্চতা চিহ্ন ($h, x, l$)","text":"পিরামিডের লম্ব উচ্চতা $h$ (শীর্ষ থেকে ভূমির কেন্দ্র), ভূমির অন্তর্বৃত্তের ব্যাসার্ধ বা কেন্দ্র থেকে বাহুর লম্ব দূরত্ব $x$, এবং প্রতিটি ত্রিভুজাকার পার্শ্বতলের হেলানো উচ্চতা $l$ মিলে সমকোণী ত্রিভুজ গঠন করে: $l^2 = h^2 + x^2$।"},{"term":"বিভিন্ন সুষম ভূমির ক্ষেত্রে $x$-এর মান","text":"বর্গাকার ভূমি (বাহু $a$): $x = \\frac{a}{2}$। সুষম ষড়ভুজাকার ভূমি (বাহু $a$): $x = \\frac{\\sqrt{3}a}{2}$। সমবাহু ত্রিভুজাকার ভূমি (বাহু $a$): $x = \\frac{a}{2\\sqrt{3}}$।"}],"derivations":[{"title":"সুষম চতুস্তলক (Regular Tetrahedron) — ৪টি সর্বসম সমবাহু ত্রিভুজ","steps":["প্রত্যেক ধার $a$ হলে প্রতিটি তলের ক্ষেত্রফল $= \\frac{\\sqrt{3}}{4}a^2$। সুতরাং সমগ্রতলের ক্ষেত্রফল $= 4 \\times \\frac{\\sqrt{3}}{4}a^2 = \\sqrt{3}a^2$।","পার্শ্বতলের হেলানো উচ্চতা $l = \\frac{\\sqrt{3}}{2}a$ এবং সমবাহু ভূমির অন্তর্বৃত্তের ব্যাসার্ধ $x = \\frac{1}{3} \\cdot \\frac{\\sqrt{3}}{2}a = \\frac{a}{2\\sqrt{3}}$।","পিরামিডের উচ্চতা $h = \\sqrt{l^2 - x^2} = \\sqrt{\\frac{3}{4}a^2 - \\frac{1}{12}a^2} = \\sqrt{\\frac{8}{12}a^2} = \\sqrt{\\frac{2}{3}}\\,a$।","আয়তন $V = \\frac{1}{3} \\times \\frac{\\sqrt{3}}{4}a^2 \\times \\sqrt{\\frac{2}{3}}\\,a = \\frac{\\sqrt{2}}{12}a^3$।"]}],"formulas":[{"label":"সুষম পিরামিডের সমগ্রতল","latex":"A = A_{\\text{base}} + \\frac{1}{2} P_{\\text{base}} \\cdot l","note":"যেখানে l = \\sqrt{h^2 + x^2}"},{"label":"পিরামিডের আয়তন","latex":"V = \\frac{1}{3} A_{\\text{base}} \\cdot h","note":"সমান ভূমি ও উচ্চতার প্রিজমের \\frac{1}{3} অংশ"},{"label":"সুষম চতুস্তলক (ধার a)","latex":"A = \\sqrt{3}a^2 \\;\\;|\\;\\; h = \\sqrt{\\frac{2}{3}}\\,a \\;\\;|\\;\\; V = \\frac{\\sqrt{2}}{12}a^3","note":"সব সূত্র সরাসরি MCQ-তে আসে"}],"intuition":"শিক্ষার্থীরা পিরামিডের ত্রিভুজাকার তলের উচ্চতা $l$-কে প্রায়ই পিরামিডের লম্ব উচ্চতা $h$-এর সাথে গুলিয়ে ফেলে। মনে রাখবে: $h$ বাতাসের ভেতর দিয়ে কেন্দ্র বরাবর সোজা নিচে নামে, আর $l$ ত্রিভুজাকার দেয়ালের গা বেয়ে তির্যকভাবে নিচে নামে; সর্বদা $l > h$।","diagramKey":"prism-pyramid"},{"id":"sec-compound","pageTag":"Page: 09","number":"৯","title":"যৌগিক ঘনবস্তু (Compound Solids)","subtitle":"ক্যাপসুল, দোচালা ঘর এবং একাধিক ঘনবস্তুর সংযুক্ত কাঠামো","lead":"দুই বা ততোধিক সাধারণ ঘনবস্তু পরস্পর যুক্ত হয়ে একটি যৌগিক ঘনবস্তু গঠিত হয়—যেমন সিলিন্ডারের দুই প্রান্তে অর্ধগোলক (ক্যাপসুল), আয়তাকার ঘরের ওপরে পিরামিড, কিংবা ঘরের ওপরে ত্রিভুজাকার প্রিজম আকৃতির দোচালা।","definitions":[{"term":"দুইটি স্বর্ণালী নিয়ম","text":"(১) মোট আয়তন = প্রতিটি অংশের আয়তনের সরাসরি যোগফল ($V_{\\text{total}} = V_1 + V_2 + \\dots$)। (২) বাইরের সমগ্রতলের ক্ষেত্রফল হিসাবের সময় সংযোগস্থলের যে তলগুলো ভেতরে ঢাকা পড়ে, সেগুলো অবশ্যই বাদ দিতে হবে।"}],"derivations":[{"title":"ক্যাপসুল ও সংযুক্ত ঘনবস্তুর ক্ষেত্রফল বিশ্লেষণ","steps":["ক্যাপসুল (সিলিন্ডার + দুই প্রান্তে দুটি অর্ধগোলক): মোট দৈর্ঘ্য $L$ ও ব্যাসার্ধ $r$ হলে সিলিন্ডার অংশের দৈর্ঘ্য $h = L - 2r$।","বাইরের সমগ্রতলের ক্ষেত্রফল = দুটি অর্ধগোলকের বক্রতল ($2\\pi r^2 + 2\\pi r^2 = 4\\pi r^2$) + সিলিন্ডারের বক্রতল ($2\\pi rh$) $= 2\\pi r(2r + h) = 2\\pi r L$! (চমৎকার শর্টকাট যাচাই!)","ক্যাপসুলের আয়তন $= \\frac{4}{3}\\pi r^3 + \\pi r^2 h$।","আয়তাকার ঘরের ওপর পিরামিড থাকলে সংযোগস্থলের ছাদ/ভূমি ভেতরে ঢাকা পড়ে, তাই কেবল মেঝে ($ab$), ৪ দেয়াল ($2ac+2bc$) এবং পিরামিডের ৪টি পার্শ্বতল যোগ হয়।"]}],"formulas":[{"label":"ক্যাপসুলের সমগ্রতল","latex":"A = 4\\pi r^2 + 2\\pi rh = 2\\pi r L","note":"যেখানে L = h + 2r মোট দৈর্ঘ্য"},{"label":"ক্যাপসুলের আয়তন","latex":"V = \\frac{4}{3}\\pi r^3 + \\pi r^2 h","note":"দুই প্রান্তের ২টি অর্ধগোলক = ১টি পূর্ণ গোলক"}],"intuition":"যৌগিক বস্তুর ক্ষেত্রফল বের করতে নিজেকে প্রশ্ন করো—“বস্তুটির বাইরে রং করতে চাইলে ব্রাশ কোন কোন তল স্পর্শ করবে?” ভেতরের যে তলে ব্রাশ লাগবে না, সেই তলের ক্ষেত্রফল কখনোই সমগ্রতলে যোগ হবে না।"}],"formulaRows":[{"solid":"আয়তাকার ঘনবস্তু ($a,b,c$)","baseOrShape":"আয়ত ($ab$)","lateralArea":"$2(a+b)c$ (৪ দেয়াল)","totalArea":"$2(ab+bc+ca)$","volume":"$abc$","extra":"কর্ণ $d = \\sqrt{a^2+b^2+c^2}$"},{"solid":"ঘনক ($a$)","baseOrShape":"বর্গ ($a^2$)","lateralArea":"$4a^2$","totalArea":"$6a^2$","volume":"$a^3$","extra":"কর্ণ $\\sqrt{3}a$, তলের কর্ণ $\\sqrt{2}a$"},{"solid":"নিরেট গোলক ($r$)","baseOrShape":"মহা-বৃত্ত ($\\pi r^2$)","lateralArea":"$4\\pi r^2$","totalArea":"$4\\pi r^2$","volume":"$\\frac{4}{3}\\pi r^3$","extra":"তলচ্ছেদ: $\\pi(r^2-h^2)$"},{"solid":"ফাঁপা গোলক ($r_1, r_2$)","baseOrShape":"পুরুত্ব $t = r_1 - r_2$","lateralArea":"বহিঃপৃষ্ঠ $4\\pi r_1^2$","totalArea":"$4\\pi r_1^2$ (বাহিরে)","volume":"$\\frac{4}{3}\\pi(r_1^3-r_2^3)$","extra":"ভেতরের ফাঁপা $\\frac{4}{3}\\pi r_2^3$"},{"solid":"সিলিন্ডার ($r, h$)","baseOrShape":"বৃত্ত ($\\pi r^2$)","lateralArea":"$2\\pi rh$","totalArea":"$2\\pi r(r+h)$","volume":"$\\pi r^2 h$","extra":"অন্তর্লিখিত গোলকে $h=2r$"},{"solid":"কোণক ($r, h, l$)","baseOrShape":"বৃত্ত ($\\pi r^2$)","lateralArea":"$\\pi rl$","totalArea":"$\\pi r(r+l)$","volume":"$\\frac{1}{3}\\pi r^2 h$","extra":"হেলানো উচ্চতা $l=\\sqrt{h^2+r^2}$"},{"solid":"খাড়া প্রিজম ($A_b, P_b, h$)","baseOrShape":"বহুভুজ ($A_b$)","lateralArea":"$P_b \\cdot h$","totalArea":"$2A_b + P_b \\cdot h$","volume":"$A_b \\cdot h$","extra":"সুষম ষড়ভুজ $A_b = \\frac{3\\sqrt{3}}{2}a^2$"},{"solid":"সুষম পিরামিড ($A_b, P_b, h, l$)","baseOrShape":"বহুভুজ ($A_b$)","lateralArea":"$\\frac{1}{2}P_b \\cdot l$","totalArea":"$A_b + \\frac{1}{2}P_b \\cdot l$","volume":"$\\frac{1}{3}A_b \\cdot h$","extra":"$l=\\sqrt{h^2+x^2}$ ($x=$ অন্তর্ব্যসার্ধ)"},{"solid":"সুষম চতুস্তলক ($a$)","baseOrShape":"সমবাহু $\\triangle$ ($\\frac{\\sqrt{3}}{4}a^2$)","lateralArea":"$3 \\cdot \\frac{\\sqrt{3}}{4}a^2$","totalArea":"$\\sqrt{3}a^2$","volume":"$\\frac{\\sqrt{2}}{12}a^3$","extra":"উচ্চতা $h = \\sqrt{\\frac{2}{3}}\\,a$"}],"problems":[{"number":"০১","topicTag":"আয়তাকার ঘনবস্তু","sourceRef":"পাঠ্যবই উদাহরণ ১","animKey":"cuboid","statement":"একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য, প্রস্থ ও উচ্চতার অনুপাত $4:3:2$ এবং এর সমগ্রতলের ক্ষেত্রফল $468$ বর্গমিটার। ঘনবস্তুটির আয়তন ও কর্ণের দৈর্ঘ্য নির্ণয় কর।","given":"ধরি, ঘনবস্তুর দৈর্ঘ্য $a = 4x\\text{ m}$, প্রস্থ $b = 3x\\text{ m}$ এবং উচ্চতা $c = 2x\\text{ m}$ ($x > 0$)।","solutionBlocks":[{"heading":"মাত্রা ও $x$ নির্ণয়","lines":["সমগ্রতলের ক্ষেত্রফল $= 2(ab + bc + ca) = 468$","$\\implies 2(4x\\cdot 3x + 3x\\cdot 2x + 2x\\cdot 4x) = 468$","$\\implies 2(12x^2 + 6x^2 + 8x^2) = 468 \\implies 52x^2 = 468$","$\\implies x^2 = \\frac{468}{52} = 9 \\implies x = 3$","অতএব, দৈর্ঘ্য $a = 12\\text{ m}$, প্রস্থ $b = 9\\text{ m}$, উচ্চতা $c = 6\\text{ m}$।"]},{"heading":"আয়তন ও কর্ণ নির্ণয়","lines":["আয়তন $V = abc = 12 \\times 9 \\times 6 = 648\\text{ m}^3$","কর্ণ $d = \\sqrt{a^2+b^2+c^2} = \\sqrt{12^2+9^2+6^2} = \\sqrt{144+81+36} = \\sqrt{261} = 3\\sqrt{29} \\approx 16.16\\text{ m}$"]}],"finalAnswer":"আয়তন = $648\\text{ m}^3$ এবং কর্ণ = $3\\sqrt{29}\\text{ m}$ (প্রায় $16.16\\text{ m}$)","alternativeOrCheck":"যাচাই: $2(12\\times 9 + 9\\times 6 + 6\\times 12) = 2(108 + 54 + 72) = 2 \\times 234 = 468\\text{ m}^2$ (শর্তের সাথে সম্পূর্ণ মিল)।","cqInputs":[{"label":"আয়তন","expected":648,"unit":"m³","tolerance":0.5},{"label":"কর্ণের দৈর্ঘ্য","expected":16.16,"unit":"m","tolerance":0.15}]},{"number":"০২","topicTag":"আয়তাকার ঘনবস্তু","sourceRef":"অনুশীলনী ৭","animKey":"cuboid","statement":"একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য $16\\text{ m}$, প্রস্থ $12\\text{ m}$ ও উচ্চতা $4.5\\text{ m}$ হলে, এর পৃষ্ঠতলের ক্ষেত্রফল, কর্ণের দৈর্ঘ্য ও আয়তন নির্ণয় কর।","given":"$a = 16\\text{ m}$, $b = 12\\text{ m}$, $c = 4.5\\text{ m}$।","solutionBlocks":[{"lines":["পৃষ্ঠতলের ক্ষেত্রফল $= 2(ab + bc + ca) = 2(16\\times 12 + 12\\times 4.5 + 4.5\\times 16)$","$= 2(192 + 54 + 72) = 2 \\times 318 = 636\\text{ m}^2$","কর্ণ $d = \\sqrt{16^2 + 12^2 + 4.5^2} = \\sqrt{256 + 144 + 20.25} = \\sqrt{420.25} = 20.5\\text{ m}$","আয়তন $V = abc = 16 \\times 12 \\times 4.5 = 864\\text{ m}^3$"]}],"finalAnswer":"পৃষ্ঠতল = $636\\text{ m}^2$ | কর্ণ = $20.5\\text{ m}$ | আয়তন = $864\\text{ m}^3$","cqInputs":[{"label":"পৃষ্ঠতলের ক্ষেত্রফল","expected":636,"unit":"m²","tolerance":0.5},{"label":"কর্ণ","expected":20.5,"unit":"m","tolerance":0.1},{"label":"আয়তন","expected":864,"unit":"m³","tolerance":0.5}]},{"number":"০৩","topicTag":"খোলা বনাম বদ্ধ জলাধার","sourceRef":"অনুশীলনী ৮","animKey":"cuboid","statement":"একটি আয়তাকার ঘনাকার জলাধারের ভিতরের দৈর্ঘ্য $2.5\\text{ m}$, প্রস্থ $1\\text{ m}$ ও উচ্চতা $0.4\\text{ m}$। জলাধারটির আয়তন এবং ভিতরের তলের ক্ষেত্রফল নির্ণয় কর।","given":"$a = 2.5\\text{ m}$, $b = 1\\text{ m}$, $c = 0.4\\text{ m}$।","solutionBlocks":[{"lines":["আয়তন $V = 2.5 \\times 1 \\times 0.4 = 1\\text{ m}^3$ ($1000\\text{ লিটার}$)।","ক্ষেত্র (ক) — জলাধারটি বদ্ধ বা ঢাকনাযুক্ত (৬ তল): $A = 2(2.5\\times 1 + 1\\times 0.4 + 0.4\\times 2.5) = 2(2.5 + 0.4 + 1) = 7.8\\text{ m}^2$।","ক্ষেত্র (খ) — জলাধারটি উপরের দিক খোলা বা ঢাকনাবিহীন (৫ তল): $A_{\\text{open}} = ab + 2(bc + ca) = 2.5 + 2(0.4 + 1) = 5.3\\text{ m}^2$।"]}],"finalAnswer":"আয়তন = $1\\text{ m}^3$ | বদ্ধ হলে ক্ষেত্রফল = $7.8\\text{ m}^2$ (খোলা হলে $5.3\\text{ m}^2$)","intuitionNote":"প্রশ্নে খোলা বা ঢাকনাযুক্ত উল্লেখ না থাকলে সাধারণ বদ্ধ ঘনবস্তুর ক্ষেত্রফল ($7.8\\text{ m}^2$) দেখিয়ে বিকল্প হিসেবে খোলা অবস্থার মান উল্লেখ করে দেওয়া উত্তম।","cqInputs":[{"label":"আয়তন","expected":1,"unit":"m³","tolerance":0.05},{"label":"বদ্ধ ক্ষেত্রফল (৬ তল)","expected":7.8,"unit":"m²","tolerance":0.05},{"label":"খোলা ক্ষেত্রফল (৫ তল)","expected":5.3,"unit":"m²","tolerance":0.05}]},{"number":"০৪","topicTag":"ঘনবস্তু ও ঘনক","sourceRef":"অনুশীলনী ৯","animKey":"cube-scale","statement":"একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য, প্রস্থ ও উচ্চতা যথাক্রমে $5\\text{ cm}$, $4\\text{ cm}$ ও $3\\text{ cm}$। ঘনবস্তুটির কর্ণের দৈর্ঘ্যের সমান ধারবিশিষ্ট একটি ঘনকের সমগ্রতলের ক্ষেত্রফল নির্ণয় কর।","given":"$a = 5\\text{ cm}$, $b = 4\\text{ cm}$, $c = 3\\text{ cm}$।","solutionBlocks":[{"lines":["আয়তাকার ঘনবস্তুর কর্ণ $d = \\sqrt{5^2 + 4^2 + 3^2} = \\sqrt{25 + 16 + 9} = \\sqrt{50}\\text{ cm}$।","প্রশ্নমতে, ঘনকের ধার $x = d = \\sqrt{50}\\text{ cm}$।","ঘনকের সমগ্রতলের ক্ষেত্রফল $= 6x^2 = 6 \\times (\\sqrt{50})^2 = 6 \\times 50 = 300\\text{ cm}^2$।"]}],"finalAnswer":"ঘনকের সমগ্রতলের ক্ষেত্রফল = $300\\text{ cm}^2$","cqInputs":[{"label":"ঘনকের সমগ্রতল","expected":300,"unit":"cm²","tolerance":0.5}]},{"number":"০৫","topicTag":"আয়তাকার কক্ষের মাত্রা","sourceRef":"অনুশীলনী ১০","animKey":"cuboid","statement":"একটি শ্রেণিকক্ষে $70$ জন ছাত্রের প্রত্যেকের জন্য মেঝেতে $4.25\\text{ m}^2$ স্থান এবং কক্ষে $13.6\\text{ m}^3$ শূন্যস্থান থাকা আবশ্যক। কক্ষটির দৈর্ঘ্য $34\\text{ m}$ হলে, প্রস্থ ও উচ্চতা কত?","given":"ছাত্রসংখ্যা $= 70$; জনপ্রতি মেঝে $= 4.25\\text{ m}^2$; জনপ্রতি শূন্যস্থান $= 13.6\\text{ m}^3$; দৈর্ঘ্য $L = 34\\text{ m}$।","solutionBlocks":[{"lines":["মেঝের মোট ক্ষেত্রফল $= 70 \\times 4.25 = 297.5\\text{ m}^2$","যেহেতু $L \\times b = 297.5 \\implies b = \\frac{297.5}{34} = 8.75\\text{ m}$","কক্ষের মোট আয়তন $V = 70 \\times 13.6 = 952\\text{ m}^3$","উচ্চতা $h = \\frac{\\text{আয়তন}}{\\text{মেঝের ক্ষেত্রফল}} = \\frac{952}{297.5} = 3.2\\text{ m}$"]}],"finalAnswer":"প্রস্থ = $8.75\\text{ m}$ এবং উচ্চতা = $3.2\\text{ m}$","alternativeOrCheck":"দ্রুত পদ্ধতি: $h = \\frac{70 \\times 13.6}{70 \\times 4.25} = \\frac{13.6}{4.25} = 3.2\\text{ m}$ (ছাত্রসংখ্যা কেটে যায়!)।","cqInputs":[{"label":"প্রস্থ","expected":8.75,"unit":"m","tolerance":0.05},{"label":"উচ্চতা","expected":3.2,"unit":"m","tolerance":0.05}]},{"number":"০৬","topicTag":"পুরুত্ববিশিষ্ট কাঠের বাক্স","sourceRef":"অনুশীলনী ২১","animKey":"wooden-box","statement":"ঢাকনাসহ একটি কাঠের বাক্সের বাইরের মাপ যথাক্রমে $1.6\\text{ m}$, $1.2\\text{ m}$ ও $0.8\\text{ m}$। কাঠের পুরুত্ব $3\\text{ cm}$ এবং প্রতি বর্গমিটার রং করতে $14.44$ টাকা খরচ হলে বাক্সটির ভিতরের সমগ্রতল রং করতে মোট কত খরচ হবে?","given":"বাইরের মাপ: $L=1.6\\text{ m}$, $B=1.2\\text{ m}$, $H=0.8\\text{ m}$; কাঠের পুরুত্ব $t = 3\\text{ cm} = 0.03\\text{ m}$।","diagramKey":"wooden-box","solutionBlocks":[{"lines":["উভয় পাশ থেকে $2t = 2 \\times 0.03 = 0.06\\text{ m}$ বাদ দিলে ভিতরের মাপ:","$a = 1.6 - 0.06 = 1.54\\text{ m}$, $b = 1.2 - 0.06 = 1.14\\text{ m}$, $c = 0.8 - 0.06 = 0.74\\text{ m}$","ভিতরের সমগ্রতলের ক্ষেত্রফল $= 2(ab + bc + ca)$","$= 2(1.54\\times 1.14 + 1.14\\times 0.74 + 0.74\\times 1.54)$","$= 2(1.7556 + 0.8436 + 1.1396) = 2 \\times 3.7388 = 7.4776\\text{ m}^2$","মোট রং করার খরচ $= 7.4776 \\times 14.44 = 107.9765\\dots \\approx 107.98\\text{ টাকা}$"]}],"finalAnswer":"ভিতরের ক্ষেত্রফল = $7.4776\\text{ m}^2$ এবং মোট খরচ $\\approx 107.98\\text{ টাকা}$","cqInputs":[{"label":"ভিতরের ক্ষেত্রফল","expected":7.4776,"unit":"m²","tolerance":0.03},{"label":"মোট খরচ","expected":107.98,"unit":"টাকা","tolerance":0.25}]},{"number":"০৭","topicTag":"খরচ থেকে মাত্রা নির্ণয়","sourceRef":"অনুশীলনী ২৩","animKey":"cuboid","statement":"একটি আয়তাকার বাক্সের প্রস্থ দৈর্ঘ্যের $\\frac{3}{4}$ অংশ এবং আয়তন $2304\\text{ cm}^3$। বাক্সটির তলায় সীসার প্রলেপ দিতে প্রতি বর্গসেমিতে $10$ টাকা হিসেবে মোট $1920$ টাকা খরচ হলে বাক্সটির দৈর্ঘ্য, প্রস্থ ও উচ্চতা কত?","given":"$a:b = 4:3 \\implies a = 4x$, $b = 3x$; আয়তন $= 2304\\text{ cm}^3$।","solutionBlocks":[{"lines":["তলার ক্ষেত্রফল $= \\frac{\\text{মোট খরচ}}{\\text{প্রতি বর্গসেমি খরচ}} = \\frac{1920}{10} = 192\\text{ cm}^2$","শর্তমতে, $ab = 192 \\implies (4x)(3x) = 192 \\implies 12x^2 = 192 \\implies x^2 = 16 \\implies x = 4$","সুতরাং দৈর্ঘ্য $a = 4(4) = 16\\text{ cm}$ এবং প্রস্থ $b = 3(4) = 12\\text{ cm}$","আয়তন $abc = 2304 \\implies c = \\frac{2304}{16 \\times 12} = \\frac{2304}{192} = 12\\text{ cm}$"]}],"finalAnswer":"দৈর্ঘ্য = $16\\text{ cm}$, প্রস্থ = $12\\text{ cm}$, উচ্চতা = $12\\text{ cm}$","cqInputs":[{"label":"দৈর্ঘ্য","expected":16,"unit":"cm","tolerance":0.1},{"label":"প্রস্থ","expected":12,"unit":"cm","tolerance":0.1},{"label":"উচ্চতা","expected":12,"unit":"cm","tolerance":0.1}]},{"number":"০৮","topicTag":"প্রাচীর ও ইটের সংখ্যা","sourceRef":"অনুশীলনী ২২","animKey":"garden-wall","statement":"$120\\text{ m}$ দৈর্ঘ্য ও $90\\text{ m}$ প্রস্থ বিশিষ্ট একটি আয়তাকার বাগানের চারদিকে $2\\text{ m}$ উঁচু ও $25\\text{ cm}$ পুরু একটি প্রাচীর নির্মাণ করতে $25\\text{ cm} \\times 12.5\\text{ cm} \\times 8\\text{ cm}$ আকারের কয়টি ইট লাগবে?","given":"বাগানের বাইরের মাপ $120\\text{ m} \\times 90\\text{ m}$, উচ্চতা $h = 2\\text{ m}$, পুরুত্ব $t = 0.25\\text{ m}$।","diagramKey":"garden-wall","solutionBlocks":[{"heading":"কোণায় দ্বিগুণ গণনা এড়িয়ে প্রাচীরের মোট আয়তন","lines":["দৈর্ঘ্য বরাবর ২টি দেয়াল পুরো $120\\text{ m}$ ধরলে আয়তন $V_1 = 2 \\times (120 \\times 0.25 \\times 2) = 120\\text{ m}^3$","তখন প্রস্থ বরাবর ২টি দেয়ালের উভয় প্রান্ত থেকে $0.25\\text{ m}$ বাদ যায়: দৈর্ঘ্য $= 90 - 2(0.25) = 89.5\\text{ m}$","প্রস্থ বরাবর ২টি দেয়ালের আয়তন $V_2 = 2 \\times (89.5 \\times 0.25 \\times 2) = 89.5\\text{ m}^3$","মোট প্রাচীরের আয়তন $V = V_1 + V_2 = 120 + 89.5 = 209.5\\text{ m}^3$"]},{"heading":"ইটের সংখ্যা নির্ণয়","lines":["১টি ইটের আয়তন $= 0.25 \\times 0.125 \\times 0.08 = 0.0025\\text{ m}^3$","মোট ইট $= \\frac{209.5}{0.0025} = 83,800\\text{ টি}$"]}],"finalAnswer":"মোট $83,800$ টি ইট প্রয়োজন","alternativeOrCheck":"বিকল্প পদ্ধতি (বাইরের আয়ত $-$ ভিতরের আয়ত): $[120\\times 90 - (119.5 \\times 89.5)] \\times 2 = (10800 - 10695.25) \\times 2 = 209.5\\text{ m}^3$।","cqInputs":[{"label":"প্রয়োজনীয় ইটের সংখ্যা","expected":83800,"unit":"টি","tolerance":1}]},{"number":"০৯","topicTag":"সৃজনশীল (ঘনবস্তু + গোলক)","sourceRef":"অনুশীলনী ৩১ (ক ও খ)","animKey":"cube-scale","statement":"(ক) চিত্রের আয়তাকার ঘনবস্তুটির মাত্রা যথাক্রমে $4\\text{ cm}, 5\\text{ cm}, 3\\text{ cm}$ হলে সমগ্রতলের ক্ষেত্রফল নির্ণয় কর। (খ) $3\\text{ cm}, 5\\text{ cm}, 8\\text{ cm}$ মাত্রার একটি ঘনবস্তুর কর্ণের সমান ধারবিশিষ্ট নিরেট ঘনককে গলিয়ে $1.8\\text{ cm}$ ব্যাসের কয়টি গোলক তৈরি করা যাবে?","given":"(ক) $a=4, b=5, c=3\\text{ cm}$; (খ) $a=3, b=5, c=8\\text{ cm}$, গোলকের ব্যাসার্ধ $r = 0.9\\text{ cm}$।","solutionBlocks":[{"heading":"(ক) সমগ্রতলের ক্ষেত্রফল","lines":["$A = 2(4\\times 5 + 5\\times 3 + 3\\times 4) = 2(20 + 15 + 12) = 94\\text{ cm}^2$"]},{"heading":"(খ) ঘনক গলিয়ে গোলকের সংখ্যা","lines":["আয়তাকার ঘনবস্তুর কর্ণ $d = \\sqrt{3^2 + 5^2 + 8^2} = \\sqrt{9+25+64} = \\sqrt{98}\\text{ cm}$","ঘনকের আয়তন $V_{\\text{cube}} = d^3 = (\\sqrt{98})^3 = 98\\sqrt{98} \\approx 970.15\\text{ cm}^3$","১টি গোলকের আয়তন $V_{\\text{sphere}} = \\frac{4}{3}\\pi (0.9)^3 = 0.972\\pi \\approx 3.0536\\text{ cm}^3$","গোলকের সংখ্যা $N = \\frac{970.15}{3.0536} \\approx 317.7 \\implies 317\\text{ টি পূর্ণ গোলক}$"]}],"finalAnswer":"(ক) $94\\text{ cm}^2$ | (খ) $317$ টি পূর্ণ গোলক","cqInputs":[{"label":"(ক) সমগ্রতলের ক্ষেত্রফল","expected":94,"unit":"cm²","tolerance":0.5},{"label":"(খ) পূর্ণ গোলকের সংখ্যা","expected":317,"unit":"টি","tolerance":0.5}]},{"number":"১০","topicTag":"নিরেট গোলক","sourceRef":"অনুশীলনী ১৪","animKey":"sphere-section","statement":"$6\\text{ cm}$ ব্যাসার্ধবিশিষ্ট একটি নিরেট গোলকের পৃষ্ঠতলের ক্ষেত্রফল ও আয়তন নির্ণয় কর।","given":"ব্যাসার্ধ $r = 6\\text{ cm}$।","solutionBlocks":[{"lines":["পৃষ্ঠতলের ক্ষেত্রফল $= 4\\pi r^2 = 4\\pi (6)^2 = 144\\pi \\approx 452.39\\text{ cm}^2$","আয়তন $= \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi (6)^3 = 288\\pi \\approx 904.78\\text{ cm}^3$"]}],"finalAnswer":"পৃষ্ঠতল = $144\\pi \\approx 452.39\\text{ cm}^2$ | আয়তন = $288\\pi \\approx 904.78\\text{ cm}^3$","cqInputs":[{"label":"পৃষ্ঠতলের ক্ষেত্রফল","expected":452.39,"unit":"cm²","tolerance":0.5},{"label":"আয়তন","expected":904.78,"unit":"cm³","tolerance":0.8}]},{"number":"১১","topicTag":"গোলক গলিয়ে নতুন গোলক","sourceRef":"অনুশীলনী ১৫ ও কুমিল্লা বো. ২৫","animKey":"sphere-section","statement":"(১) অনুশীলনী ১৫: $6\\text{ cm}, 8\\text{ cm}$ এবং $r\\text{ cm}$ ব্যাসার্ধের ৩টি নিরেট গোলক গলিয়ে $9\\text{ cm}$ ব্যাসার্ধের একটি গোলক তৈরি করা হলো, $r$ কত? (২) কুমিল্লা বো. ২৫: $12\\text{ cm}, 16\\text{ cm}$ ও $r\\text{ cm}$ **ব্যাসের** ৩টি গোলক গলিয়ে $18\\text{ cm}$ ব্যাসের গোলক বানানো হলো; $r$ কত?","given":"আয়তন সংরক্ষণ সূত্র: $V_{\\text{total}} = V_1 + V_2 + V_3$।","solutionBlocks":[{"heading":"(১) ব্যাসার্ধ দেওয়া থাকলে (অনুশীলনী ১৫)","lines":["$\\frac{4}{3}\\pi (6^3 + 8^3 + r^3) = \\frac{4}{3}\\pi \\cdot 9^3$","$\\implies 216 + 512 + r^3 = 729 \\implies r^3 = 729 - 728 = 1 \\implies r = 1\\text{ cm}$"]},{"heading":"(২) ব্যাস দেওয়া থাকলে (কুমিল্লা বো. ২৫)","lines":["ব্যাসার্ধগুলো যথাক্রমে $6\\text{ cm}, 8\\text{ cm}, \\frac{r}{2}\\text{ cm}$ এবং নতুন ব্যাসার্ধ $9\\text{ cm}$।","$\\implies 6^3 + 8^3 + \\left(\\frac{r}{2}\\right)^3 = 9^3 \\implies \\left(\\frac{r}{2}\\right)^3 = 1 \\implies \\frac{r}{2} = 1 \\implies r = 2\\text{ cm}$"]}],"finalAnswer":"(১) $r = 1\\text{ cm}$ | (২) $r = 2\\text{ cm}$","cqInputs":[{"label":"(১) ব্যাসার্ধ r","expected":1,"unit":"cm","tolerance":0.05},{"label":"(২) ব্যাস r","expected":2,"unit":"cm","tolerance":0.05}]},{"number":"১২","topicTag":"ফাঁপা গোলক থেকে নিরেট গোলক","sourceRef":"অনুশীলনী ১৬","animKey":"sphere-section","statement":"একটি ফাঁপা ধাতব গোলকের বাইরের ব্যাস $13\\text{ cm}$ এবং বেধ $2\\text{ cm}$। ঐ গোলকের সমান পরিমাণ ধাতু দিয়ে গঠিত নিরেট গোলকের **ব্যাস** কত?","given":"বাইরের ব্যাস $= 13\\text{ cm} \\implies r_1 = 6.5\\text{ cm}$; বেধ $t = 2\\text{ cm} \\implies$ ভেতরের ব্যাসার্ধ $r_2 = 6.5 - 2 = 4.5\\text{ cm}$।","solutionBlocks":[{"lines":["ধাতব অংশের আয়তন $= \\frac{4}{3}\\pi(r_1^3 - r_2^3) = \\frac{4}{3}\\pi(6.5^3 - 4.5^3)$","$= \\frac{4}{3}\\pi(274.625 - 91.125) = \\frac{4}{3}\\pi(183.5)$","ধরি, নতুন নিরেট গোলকের ব্যাসার্ধ $r$; শর্তমতে $\\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi (183.5)$","$\\implies r = \\sqrt[3]{183.5} \\approx 5.6825\\text{ cm}$","অতএব, নিরেট গোলকের **ব্যাস** $d = 2r = 2 \\times 5.6825 = 11.365 \\approx 11.37\\text{ cm}$"]}],"finalAnswer":"নিরেট গোলকের ব্যাস $d \\approx 11.37\\text{ cm}$","cqInputs":[{"label":"নিরেট গোলকের ব্যাস d","expected":11.37,"unit":"cm","tolerance":0.1}]},{"number":"১৩","topicTag":"ফাঁপা গোলকের পুরুত্ব নির্ণয়","sourceRef":"অনুশীলনী ১৭ ও কুমিল্লা বো. ২০","animKey":"sphere-section","statement":"(১) অনুশীলনী ১৭: $4\\text{ cm}$ ব্যাসার্ধের একটি নিরেট লোহার গোলককে গলিয়ে $5\\text{ cm}$ বহির্ব্যাসার্ধবিশিষ্ট একটি ফাঁপা গোলকে পরিণত করা হলে এর পুরুত্ব কত হবে? (২) কুমিল্লা বো. ২০: $9\\text{ cm}$ ব্যাসার্ধের গোলক গলিয়ে $11\\text{ cm}$ বহির্ব্যাসার্ধের ফাঁপা গোলক বানালে পুরুত্ব কত?","given":"ধরি ফাঁপা গোলকের অন্তর্ব্যাসার্ধ $r_2$; পুরুত্ব $= r_1 - r_2$।","solutionBlocks":[{"heading":"(১) অনুশীলনী ১৭","lines":["$\\frac{4}{3}\\pi(5^3 - r_2^3) = \\frac{4}{3}\\pi \\cdot 4^3 \\implies 125 - r_2^3 = 64 \\implies r_2^3 = 61 \\implies r_2 \\approx 3.936\\text{ cm}$","পুরুত্ব $= 5 - 3.936 = 1.064 \\approx 1.06\\text{ cm}$"]},{"heading":"(২) কুমিল্লা বো. ২০","lines":["$11^3 - r_2^3 = 9^3 \\implies 1331 - r_2^3 = 729 \\implies r_2^3 = 602 \\implies r_2 \\approx 8.444\\text{ cm}$","পুরুত্ব $= 11 - 8.444 = 2.556 \\approx 2.56\\text{ cm}$"]}],"finalAnswer":"(১) পুরুত্ব $\\approx 1.06\\text{ cm}$ | (২) পুরুত্ব $\\approx 2.56\\text{ cm}$","cqInputs":[{"label":"(১) পুরুত্ব","expected":1.06,"unit":"cm","tolerance":0.05},{"label":"(২) পুরুত্ব","expected":2.56,"unit":"cm","tolerance":0.05}]},{"number":"১৪","topicTag":"ঘনকে অন্তর্লিখিত গোলক","sourceRef":"অনুশীলনী ১৯","animKey":"sphere-in-cube","statement":"$\\frac{22}{\\pi}\\text{ cm}$ ব্যাসার্ধের একটি গোলক একটি ঘনাকার বাক্সে ঠিকভাবে এঁটে যায়। বাক্সটির অনধিকৃত অংশের আয়তন নির্ণয় কর।","given":"গোলকের ব্যাসার্ধ $r = \\frac{22}{\\pi}\\text{ cm}$।","diagramKey":"sphere-in-cube","solutionBlocks":[{"lines":["গোলকটি ঘনকের ভেতরে ঠিকভাবে এঁটে যাওয়ায় ঘনকের প্রতিটি বাহু $a = 2r = \\frac{44}{\\pi}\\text{ cm}$।","ঘনকের আয়তন $a^3 = \\left(\\frac{44}{\\pi}\\right)^3 \\approx (14.0056)^3 \\approx 2747.31\\text{ cm}^3$","গোলকের আয়তন $V_{\\text{sphere}} = \\frac{4}{3}\\pi \\left(\\frac{22}{\\pi}\\right)^3 \\approx 1438.49\\text{ cm}^3$","অনধিকৃত অংশের আয়তন $= 2747.31 - 1438.49 = 1308.82\\text{ cm}^3$"]}],"finalAnswer":"অনধিকৃত অংশের আয়তন $\\approx 1308.82\\text{ cm}^3$","intuitionNote":"যেকোনো ঘনকে গোলক আঁটলে ঘনকের অনধিকৃত অংশ সবসময় $a^3\\left(1 - \\frac{\\pi}{6}\\right) \\approx 47.64\\%$ হয়।","cqInputs":[{"label":"অনধিকৃত আয়তন","expected":1308.82,"unit":"cm³","tolerance":2}]},{"number":"১৫","topicTag":"ফাঁপা গোলক ও তলচ্ছেদ","sourceRef":"উদাহরণ ১০, উদাহরণ ৭ ও অনুশীলনী ২০","animKey":"sphere-section","statement":"(ক) উদাহরণ ১০: $15\\text{ cm}$ বহির্ব্যাস ও $2\\text{ cm}$ বেধবিশিষ্ট ফাঁপা লোহার গোলকের (i) ফাঁপা অংশের আয়তন, (ii) লোহা গলিয়ে তৈরি নিরেট গোলকের পৃষ্ঠতল এবং (iii) ঘনকে অনধিকৃত আয়তন বের কর। (খ) অনুশীলনী ২০: $13\\text{ cm}$ ব্যাসার্ধের গোলকের কেন্দ্র থেকে $12\\text{ cm}$ দূরে লম্ব তলচ্ছেদের ক্ষেত্রফল কত?","given":"(ক) $r_1 = 7.5\\text{ cm}, r_2 = 5.5\\text{ cm}$; (খ) $r = 13\\text{ cm}, h = 12\\text{ cm}$।","solutionBlocks":[{"heading":"(ক) উদাহরণ ১০","lines":["(i) ভেতরের ফাঁপা অংশের আয়তন $= \\frac{4}{3}\\pi (5.5)^3 \\approx 696.91\\text{ cm}^3$","(ii) লোহার আয়তন $= \\frac{4}{3}\\pi(7.5^3 - 5.5^3) = \\frac{4}{3}\\pi(255.5) \\implies$ নিরেট গোলকের $r = \\sqrt[3]{255.5} \\approx 6.345\\text{ cm}$","পৃষ্ঠতলের ক্ষেত্রফল $= 4\\pi r^2 = 4\\pi (6.345)^2 \\approx 506.00\\text{ cm}^2$","(iii) ঘনকের বাহু $2r \\approx 12.69\\text{ cm} \\implies$ অনধিকৃত অংশ $= (2r)^3 - \\frac{4}{3}\\pi r^3 \\approx 2043.99 - 1070.24 = 973.76\\text{ cm}^3$"]},{"heading":"(খ) তলচ্ছেদ (অনুশীলনী ২০) ও গুলি তৈরি (উদাহরণ ৭)","lines":["তলচ্ছেদের ব্যাসার্ধ $r' = \\sqrt{13^2 - 12^2} = \\sqrt{25} = 5\\text{ cm} \\implies$ ক্ষেত্রফল $= \\pi(5)^2 = 25\\pi \\approx 78.54\\text{ cm}^2$","উদাহরণ ৭: $10\\times 8\\times 5.5 = 440\\text{ cm}^3$ ধাতু থেকে $0.5\\text{ cm}$ ব্যাসার্ধের গুলি $N = \\frac{440}{\\frac{4}{3}\\pi (0.5)^3} \\approx 840.34 \\implies 840\\text{ টি}$।"]}],"finalAnswer":"(ক) $696.91\\text{ cm}^3$, $506.00\\text{ cm}^2$, $973.76\\text{ cm}^3$ | (খ) $78.54\\text{ cm}^2$","cqInputs":[{"label":"(ক-i) ফাঁপা অংশের আয়তন","expected":696.91,"unit":"cm³","tolerance":1.5},{"label":"(ক-ii) নিরেট গোলকের পৃষ্ঠতল","expected":506,"unit":"cm²","tolerance":1.5},{"label":"(খ) তলচ্ছেদের ক্ষেত্রফল","expected":78.54,"unit":"cm²","tolerance":0.5}]},{"number":"১৬","topicTag":"সিলিন্ডার ও ঘনক/গোলক রূপান্তর","sourceRef":"সিলেট বো. ২৪ ও উদাহরণ ৫","animKey":"cylinder-unroll","statement":"(১) সিলেট বো. ২৪: $h = 4\\text{ cm}$ এবং $r = 6\\text{ cm}$ বিশিষ্ট সিলিন্ডারের সমগ্রতলের ক্ষেত্রফল সমান পৃষ্ঠবিশিষ্ট ঘনকের ধার $a$ এবং এই সিলিন্ডার গলিয়ে $6\\text{ cm}$ ব্যাসের কয়টি গোলক বানানো যাবে? (২) উদাহরণ ৫: $4\\text{ cm}$ ব্যাসের একটি গোলক গলিয়ে $\\frac{2}{3}\\text{ cm}$ পুরু একটি বৃত্তাকার পাত তৈরি করলে তার ব্যাসার্ধ কত?","given":"(১) $r=6, h=4\\text{ cm}$; গোলকের ব্যাসার্ধ $r'=3\\text{ cm}$; (২) গোলকের ব্যাসার্ধ $2\\text{ cm}$, পাতের পুরুত্ব $h=\\frac{2}{3}\\text{ cm}$।","solutionBlocks":[{"heading":"(১) সিলেট বো. ২৪","lines":["(খ) সিলিন্ডারের সমগ্রতল $= 2\\pi(6)(6+4) = 120\\pi \\approx 376.99\\text{ cm}^2$। শর্তমতে $6a^2 = 120\\pi \\implies a^2 = 20\\pi \\implies a \\approx 7.93\\text{ cm}$","(গ) গোলকের সংখ্যা $N = \\frac{\\pi r^2 h}{\\frac{4}{3}\\pi (r')^3} = \\frac{\\pi (6)^2(4)}{\\frac{4}{3}\\pi (3)^3} = \\frac{144\\pi}{36\\pi} = 4\\text{ টি}$"]},{"heading":"(২) উদাহরণ ৫ ও অনুশীলনী ১৮","lines":["উদাহরণ ৫: পাত একটি ছোট উচ্চতার সিলিন্ডার। $\\frac{4}{3}\\pi (2)^3 = \\pi R^2 \\left(\\frac{2}{3}\\right) \\implies R^2 = 16 \\implies R = 4\\text{ cm}$","অনুশীলনী ১৮: $6\\text{ cm}$ ব্যাসার্ধের গোলক গলিয়ে $8\\text{ cm}$ উচ্চতা ও $6\\text{ cm}$ ব্যাসের ($r'=3$) সিলিন্ডার $N = \\frac{\\frac{4}{3}\\pi(6)^3}{\\pi(3)^2(8)} = \\frac{288}{72} = 4\\text{ টি}$।"]}],"finalAnswer":"(১) $a \\approx 7.93\\text{ cm}$, $4$ টি গোলক | (২) পাতের ব্যাসার্ধ $4\\text{ cm}$","cqInputs":[{"label":"(১) ঘনকের ধার a","expected":7.93,"unit":"cm","tolerance":0.1},{"label":"(১) গোলকের সংখ্যা","expected":4,"unit":"টি","tolerance":0.1},{"label":"(২) পাতের ব্যাসার্ধ R","expected":4,"unit":"cm","tolerance":0.1}]},{"number":"১৭","topicTag":"গোলক থেকে সিলিন্ডার","sourceRef":"রাজশাহী বো. ২৫ ও সিলেট বো. ২৫","animKey":"cylinder-unroll","statement":"(১) রা. বো. ২৫: $4, 5, 7\\text{ cm}$ ব্যাসার্ধের ৩টি গোলক গলিয়ে $6\\text{ cm}$ ব্যাসার্ধের একটি সিলিন্ডার তৈরি করা হলে এর বক্রতলের ক্ষেত্রফল কত? (২) সি. বো. ২৫: $15\\text{ cm}$ বহির্ব্যাস ও $3\\text{ cm}$ পুরুত্বের ফাঁপা গোলক গলিয়ে $21\\text{ cm}$ উচ্চতার সিলিন্ডার তৈরি করলে তার ভূমির ব্যাসার্ধ কত?","given":"(১) $r=6\\text{ cm}$; (২) $r_1=7.5\\text{ cm}, r_2=4.5\\text{ cm}, h=21\\text{ cm}$।","solutionBlocks":[{"heading":"(১) রাজশাহী বো. ২৫","lines":["$\\pi (6)^2 h = \\frac{4}{3}\\pi (4^3 + 5^3 + 7^3) \\implies 36h = \\frac{4}{3}(64 + 125 + 343) = \\frac{4 \\times 532}{3}$","$\\implies h = \\frac{532}{27} \\approx 19.704\\text{ cm}$","বক্রতলের ক্ষেত্রফল $= 2\\pi r h = 2\\pi(6)\\left(\\frac{532}{27}\\right) = \\frac{2128\\pi}{9} \\approx 742.81\\text{ cm}^2$"]},{"heading":"(২) সিলেট বো. ২৫","lines":["$\\pi R^2 (21) = \\frac{4}{3}\\pi (7.5^3 - 4.5^3) \\implies 21R^2 = \\frac{4}{3}(421.875 - 91.125) = \\frac{4}{3}(330.75) = 441$","$\\implies R^2 = \\frac{441}{21} = 21 \\implies R = \\sqrt{21} \\approx 4.58\\text{ cm}$"]}],"finalAnswer":"(১) বক্রতল $\\approx 742.81\\text{ cm}^2$ | (২) $R = \\sqrt{21} \\approx 4.58\\text{ cm}$","cqInputs":[{"label":"(১) বক্রতলের ক্ষেত্রফল","expected":742.81,"unit":"cm²","tolerance":1.5},{"label":"(২) ভূমির ব্যাসার্ধ R","expected":4.58,"unit":"cm","tolerance":0.06}]},{"number":"১৮","topicTag":"সিলিন্ডারে অন্তর্লিখিত গোলক ও আয়তের ঘূর্ণন","sourceRef":"কুমিল্লা বো. ২৫, কুমিল্লা বো. ২০ ও দিনাজপুর বো. ১৭","animKey":"sphere-in-cylinder","statement":"(ক) কু. বো. ২৫: $18\\text{ cm}$ ব্যাসের গোলক একটি সিলিন্ডার বাক্সে ঠিকভাবে আঁটলে অনধিকৃত আয়তন কত? (খ) কু. বো. ২০: $9\\text{ cm}$ ব্যাসার্ধের গোলক গলিয়ে $3\\text{ cm}$ ব্যাসার্ধ ও $8\\text{ cm}$ উচ্চতার কয়টি সিলিন্ডার বানানো যাবে? (গ) দি. বো. ১৭: $5\\text{ cm} \\times 4\\text{ cm}$ আয়তকে বৃহত্তর বাহু ঘিরে ঘোরালে উৎপন্ন সিলিন্ডারের সমগ্রতল ও আয়তন কত?","given":"(ক) $r=9\\text{ cm}, h=18\\text{ cm}$; (গ) স্থির বৃহত্তর বাহু $= 5\\text{ cm} = h$, প্রস্থ $r = 4\\text{ cm}$।","diagramKey":"sphere-in-cylinder","solutionBlocks":[{"heading":"(ক) অনধিকৃত আয়তন (কুমিল্লা বো. ২৫)","lines":["$V_{\\text{unoccupied}} = \\pi r^2(2r) - \\frac{4}{3}\\pi r^3 = \\frac{2}{3}\\pi r^3 = \\frac{2}{3}\\pi (9)^3 = 486\\pi \\approx 1526.81\\text{ cm}^3$"]},{"heading":"(খ) সিলিন্ডার সংখ্যা (কুমিল্লা বো. ২০)","lines":["$N = \\frac{\\frac{4}{3}\\pi(9)^3}{\\pi(3)^2(8)} = \\frac{972}{72} = 13.5 \\implies \\text{পূর্ণ সিলিন্ডার } 13\\text{ টি}$"]},{"heading":"(গ) আয়তের ঘূর্ণন (দিনাজপুর বো. ১৭)","lines":["সমগ্রতলের ক্ষেত্রফল $= 2\\pi(4)(4+5) = 72\\pi \\approx 226.19\\text{ cm}^2$","আয়তন $= \\pi(4)^2(5) = 80\\pi \\approx 251.33\\text{ cm}^3$"]}],"finalAnswer":"(ক) $486\\pi \\approx 1526.81\\text{ cm}^3$ | (খ) $13$টি পূর্ণ সিলিন্ডার | (গ) $226.19\\text{ cm}^2$ ও $251.33\\text{ cm}^3$","cqInputs":[{"label":"(ক) অনধিকৃত আয়তন","expected":1526.81,"unit":"cm³","tolerance":1.5},{"label":"(খ) পূর্ণ সিলিন্ডার সংখ্যা","expected":13,"unit":"টি","tolerance":0.1},{"label":"(গ) আয়তন","expected":251.33,"unit":"cm³","tolerance":0.5}]},{"number":"১৯","topicTag":"সমবৃত্তভূমিক কোণক","sourceRef":"উদাহরণ ৪ ও অনুশীলনী ১১","animKey":"cone-ratio","statement":"(১) উদাহরণ ৪: $12\\text{ cm}$ উচ্চতা ও $10\\text{ cm}$ ব্যাসবিশিষ্ট কোণকের হেলানো উচ্চতা, বক্রতল, সমগ্রতল ও আয়তন নির্ণয় কর। (২) অনুশীলনী ১১: $8\\text{ cm}$ উচ্চতা ও $6\\text{ cm}$ ব্যাসার্ধবিশিষ্ট কোণকের সমগ্রতলের ক্ষেত্রফল ও আয়তন নির্ণয় কর।","given":"(১) $h=12\\text{ cm}, r=5\\text{ cm}$; (২) $h=8\\text{ cm}, r=6\\text{ cm}$।","solutionBlocks":[{"heading":"(১) উদাহরণ ৪","lines":["$l = \\sqrt{12^2 + 5^2} = 13\\text{ cm}$","বক্রতল $= \\pi rl = 65\\pi \\approx 204.20\\text{ cm}^2$ | সমগ্রতল $= \\pi r(r+l) = 90\\pi \\approx 282.74\\text{ cm}^2$","আয়তন $= \\frac{1}{3}\\pi(5)^2(12) = 100\\pi \\approx 314.16\\text{ cm}^3$"]},{"heading":"(২) অনুশীলনী ১১","lines":["$l = \\sqrt{8^2 + 6^2} = 10\\text{ cm}$","সমগ্রতল $= \\pi(6)(6+10) = 96\\pi \\approx 301.59\\text{ cm}^2$","আয়তন $= \\frac{1}{3}\\pi(6)^2(8) = 96\\pi \\approx 301.59\\text{ cm}^3$ (সংখ্যাসূচক মান উভয়ই $96\\pi$!)"]}],"finalAnswer":"(১) $13\\text{ cm}, 204.20\\text{ cm}^2, 282.74\\text{ cm}^2, 314.16\\text{ cm}^3$ | (২) $301.59\\text{ cm}^2$ ও $301.59\\text{ cm}^3$","cqInputs":[{"label":"(১) হেলানো উচ্চতা l","expected":13,"unit":"cm","tolerance":0.1},{"label":"(১) আয়তন","expected":314.16,"unit":"cm³","tolerance":0.5},{"label":"(২) সমগ্রতল","expected":301.59,"unit":"cm²","tolerance":0.5}]},{"number":"২০","topicTag":"কোণকের আয়তন ও ত্রিভুজ ঘূর্ণন","sourceRef":"অনুশীলনী ১২, ১৩, চট্টগ্রাম বো. ২৫ ও ময়মনসিংহ বো. ২৫","animKey":"cone-ratio","statement":"(ক) অনু. ১২: কোণকের $h=24\\text{ cm}, V=1232\\text{ cm}^3$ হলে $l$ কত? (খ) অনু. ১৩: $5\\text{ cm}$ ও $3.5\\text{ cm}$ সমকোণ-সংলগ্ন বাহুবিশিষ্ট ত্রিভুজকে বৃহত্তর বাহু ঘিরে ঘোরালে কোণকের আয়তন কত? (গ) ম. বো. ২৫: $\\triangle ABC$-এ $\\angle B=90^\\circ, AB=6, AC=10$ হলে $BC$-এর চতুর্দিকে ঘোরালে সৃষ্ট কোণকের সমগ্রতল ও আয়তন কত?","given":"সমকোণী ত্রিভুজে স্থির বাহু $= h$, অপর সমকোণ-সংলগ্ন বাহু $= r$, অতিভুজ $= l$।","solutionBlocks":[{"heading":"(ক) অনুশীলনী ১২ ও চট্টগ্রাম বো. ২৫","lines":["অনু. ১২: $\\frac{1}{3}\\pi r^2(24) = 1232 \\implies r = \\sqrt{\\frac{1232}{8\\pi}} \\approx 7.0014\\text{ cm}$ ($\\pi = \\frac{22}{7}$ নিলে ঠিক $7\\text{ cm}$) $\\implies l = \\sqrt{24^2 + 7^2} = 25.00\\text{ cm}$।","চট্টগ্রাম বো. ২৫: $h=12, V=100\\pi \\implies \\frac{1}{3}\\pi r^2(12) = 100\\pi \\implies r=5\\text{ cm} \\implies l = \\sqrt{12^2+5^2} = 13\\text{ cm}$।"]},{"heading":"(খ) অনুশীলনী ১৩ ও (গ) ময়মনসিংহ বো. ২৫","lines":["অনু. ১৩: $h=5, r=3.5 \\implies V = \\frac{1}{3}\\pi(3.5)^2(5) = \\frac{245\\pi}{12} \\approx 64.14\\text{ cm}^3$","ম. বো. ২৫: $BC = \\sqrt{10^2 - 6^2} = 8\\text{ cm}$। $BC$ স্থির থাকায় $h=8, r=6, l=10 \\implies$ সমগ্রতল $= 6\\pi(6+10) = 96\\pi \\approx 301.59\\text{ cm}^2$, আয়তন $= \\frac{1}{3}\\pi(36)(8) = 96\\pi \\approx 301.59\\text{ cm}^3$।"]}],"finalAnswer":"(ক) $l = 25\\text{ cm}$ ($13\\text{ cm}$ চ.বো.) | (খ) $64.14\\text{ cm}^3$ | (গ) $301.59\\text{ cm}^2$ ও $301.59\\text{ cm}^3$","cqInputs":[{"label":"(ক) হেলানো উচ্চতা l","expected":25,"unit":"cm","tolerance":0.1},{"label":"(খ) আয়তন","expected":64.14,"unit":"cm³","tolerance":0.3},{"label":"(গ) আয়তন","expected":301.59,"unit":"cm³","tolerance":0.5}]},{"number":"২১","topicTag":"কোণক-আকৃতির তাঁবু ও গোলক রূপান্তর","sourceRef":"অনুশীলনী ২৪, ঢাকা বো. ১৭ ও অনুশীলনী ৩২","animKey":"cone-ratio","statement":"(ক) অনু. ২৪: $7.5\\text{ m}$ উচ্চতার কোণকাকার তাঁবু দিয়ে $2000\\text{ m}^2$ জমি ঘেরা হলে কতটুকু ক্যানভাস লাগবে? (খ) ঢা. বো. ১৭: $8\\text{ cm}$ উচ্চতা ও $6\\text{ cm}$ ব্যাসার্ধের কোণক গলিয়ে $4\\text{ cm}$ ব্যাসের কয়টি গোলক হবে? (গ) অনু. ৩২: $8\\text{ m}$ উঁচু ও $50\\text{ m}$ ব্যাসের তাঁবুর তির্যক উচ্চতা, জমির পরিমাণ, শূন্যস্থান এবং $125\\text{ টাকা/m}^2$ দরে ক্যানভাসের খরচ নির্ণয় কর।","given":"(ক) $h=7.5\\text{ m}, \\pi r^2=2000$; (খ) $h=8\\text{ cm}, r=6\\text{ cm}, r'=2\\text{ cm}$; (গ) $h=8\\text{ m}, r=25\\text{ m}$।","solutionBlocks":[{"heading":"(ক) অনুশীলনী ২৪ ও (খ) ঢাকা বো. ১৭","lines":["অনু. ২৪: $r = \\sqrt{2000/\\pi} \\approx 25.231\\text{ m} \\implies l = \\sqrt{7.5^2 + 25.231^2} \\approx 26.322\\text{ m} \\implies \\text{ক্যানভাস} = \\pi rl \\approx 2086.47\\text{ m}^2$","ঢা. বো. ১৭: $N = \\frac{\\frac{1}{3}\\pi(6)^2(8)}{\\frac{4}{3}\\pi(2)^3} = \\frac{36 \\times 8}{4 \\times 8} = 9\\text{ টি}$"]},{"heading":"(গ) অনুশীলনী ৩২ (সৃজনশীল পূর্ণ সমাধান)","lines":["১. হেলানো উচ্চতা $l = \\sqrt{8^2 + 25^2} = \\sqrt{64 + 625} = \\sqrt{689} \\approx 26.2488\\text{ m}$","২. জমির ক্ষেত্রফল $= \\pi(25)^2 = 625\\pi \\approx 1963.50\\text{ m}^2$; শূন্যস্থান $= \\frac{1}{3}\\pi(625)(8) \\approx 5235.99\\text{ m}^3$","৩. বক্রতল $= \\pi(25)(26.2488) \\approx 2061.58\\text{ m}^2 \\implies \\text{খরচ} = 2061.58 \\times 125 \\approx 2,57,697.5\\text{ টাকা}$"]}],"finalAnswer":"(ক) $2086.47\\text{ m}^2$ | (খ) $9$টি | (গ) $26.25\\text{ m}$, $1963.50\\text{ m}^2$, $5235.99\\text{ m}^3$, $\\approx 2,57,698\\text{ টাকা}$","cqInputs":[{"label":"(ক) ক্যানভাস","expected":2086.47,"unit":"m²","tolerance":2},{"label":"(খ) গোলক সংখ্যা","expected":9,"unit":"টি","tolerance":0.1},{"label":"(গ) ক্যানভাস খরচ","expected":257697.5,"unit":"টাকা","tolerance":50}]},{"number":"২২","topicTag":"প্রিজম","sourceRef":"উদাহরণ ২, অনুশীলনী ২৫ ও অনুশীলনী ২৬","animKey":"pentagonal-prism","statement":"(ক) উদাহরণ ২: $3, 4, 5\\text{ cm}$ বাহুবিশিষ্ট ত্রিভুজ ভূমির $8\\text{ cm}$ উচ্চতার প্রিজমের ক্ষেত্রফল ও আয়তন। (খ) অনু. ২৬: $4\\text{ cm}$ বাহুর সুষম ষড়ভুজ ভূমির $5\\text{ cm}$ উচ্চতার প্রিজমের সমগ্রতল ও আয়তন। (গ) অনু. ২৫: একটি পঞ্চভুজ ভূমির $3$টি বাহু $10\\text{ cm}$ করে এবং অপর দুটি বাহু $6\\text{ cm}$ ও $8\\text{ cm}$; প্রিজমটির উচ্চতা $12.5\\text{ cm}$ হলে সমগ্রতল ও আয়তন কত?","given":"(গ)-এ $10\\text{ cm}$ করে ৩টি বাহু বর্গ তৈরি করে যার কর্ণ/অপর বাহু $10\\text{ cm}$, এবং $6^2+8^2=10^2$ হওয়ায় যুক্ত ত্রিভুজটি সমকোণী।","diagramKey":"pentagonal-prism","solutionBlocks":[{"heading":"(ক) ত্রিভুজাকার ও (খ) ষড়ভুজাকার প্রিজম","lines":["উদাহরণ ২: $3^2+4^2=5^2 \\implies A_{\\text{base}} = \\frac{1}{2}(3)(4) = 6\\text{ cm}^2, P = 12\\text{ cm}$। সমগ্রতল $= 2(6)+12(8) = 108\\text{ cm}^2$, আয়তন $= 6\\times 8 = 48\\text{ cm}^3$।","অনু. ২৬: $A_{\\text{base}} = 6\\cdot\\frac{\\sqrt{3}}{4}(4)^2 = 24\\sqrt{3}\\text{ cm}^2, P = 24\\text{ cm}$। আয়তন $= 24\\sqrt{3}\\times 5 = 120\\sqrt{3} \\approx 207.85\\text{ cm}^3$; সমগ্রতল $= 48\\sqrt{3} + 24(5) \\approx 203.14\\text{ cm}^2$।"]},{"heading":"(গ) অনুশীলনী ২৫ (পঞ্চভুজাকার প্রিজম)","lines":["ভূমির ক্ষেত্রফল $A_{\\text{base}} = 10^2 + \\frac{1}{2}(6)(8) = 100 + 24 = 124\\text{ cm}^2$","ভূমির পরিসীমা $P = 10 + 10 + 10 + 6 + 8 = 44\\text{ cm}$","সমগ্রতলের ক্ষেত্রফল $= 2(124) + 44(12.5) = 248 + 550 = 798\\text{ cm}^2$","আয়তন $= 124 \\times 12.5 = 1550\\text{ cm}^3$"]}],"finalAnswer":"(ক) $108\\text{ cm}^2, 48\\text{ cm}^3$ | (খ) $203.14\\text{ cm}^2, 207.85\\text{ cm}^3$ | (গ) $798\\text{ cm}^2, 1550\\text{ cm}^3$","cqInputs":[{"label":"(ক) আয়তন","expected":48,"unit":"cm³","tolerance":0.5},{"label":"(খ) আয়তন","expected":207.85,"unit":"cm³","tolerance":0.5},{"label":"(গ) আয়তন","expected":1550,"unit":"cm³","tolerance":0.5}]},{"number":"২৩","topicTag":"বর্গাকার ও ষড়ভুজাকার পিরামিড","sourceRef":"উদাহরণ ৩, দিনাজপুর বো. ২৫ ও অনুশীলনী ২৭","animKey":"pyramid-slant","statement":"(ক) উদাহরণ ৩: $10\\text{ cm}$ বর্গাকার ভূমি ও $12\\text{ cm}$ উচ্চতার পিরামিডের সমগ্রতল ও আয়তন। (খ) দি. বো. ২৫: $12\\text{ cm}$ বর্গভূমি ও $8\\text{ cm}$ উচ্চতার পিরামিডের সমগ্রতলের সমান পৃষ্ঠের গোলকের আয়তন। (গ) অনু. ২৭: $6\\text{ cm}$ সুষম ষড়ভুজ ভূমি ও $10\\text{ cm}$ উচ্চতার পিরামিডের সমগ্রতল ও আয়তন নির্ণয় কর।","given":"বর্গ ভূমির $x = \\frac{a}{2}$, সুষম ষড়ভুজ ভূমির $x = \\frac{\\sqrt{3}a}{2}$।","diagramKey":"hexagonal-base","solutionBlocks":[{"heading":"(ক) উদাহরণ ৩ ও (খ) দিনাজপুর বো. ২৫","lines":["উদা. ৩: $x = 5\\text{ cm} \\implies l = \\sqrt{12^2+5^2} = 13\\text{ cm}$। সমগ্রতল $= 100 + \\frac{1}{2}(40)(13) = 360\\text{ cm}^2$; আয়তন $= \\frac{1}{3}(100)(12) = 400\\text{ cm}^3$।","দি. বো. ২৫: $x = 6, h = 8 \\implies l = 10\\text{ cm} \\implies A_{\\text{pyr}} = 144 + \\frac{1}{2}(48)(10) = 384\\text{ cm}^2$। এখন $4\\pi r^2 = 384 \\implies r \\approx 5.5279\\text{ cm} \\implies V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3 \\approx 707.57\\text{ cm}^3$।"]},{"heading":"(গ) অনুশীলনী ২৭ (সুষম ষড়ভুজাকার পিরামিড)","lines":["$A_{\\text{base}} = 6 \\cdot \\frac{\\sqrt{3}}{4}(6)^2 = 54\\sqrt{3} \\approx 93.531\\text{ cm}^2$; পরিসীমা $P = 36\\text{ cm}$","$x = \\frac{\\sqrt{3}(6)}{2} = 3\\sqrt{3}\\text{ cm} \\implies l = \\sqrt{10^2 + (3\\sqrt{3})^2} = \\sqrt{127} \\approx 11.269\\text{ cm}$","সমগ্রতল $= 54\\sqrt{3} + \\frac{1}{2}(36)(\\sqrt{127}) \\approx 93.531 + 202.850 = 296.38\\text{ cm}^2$","আয়তন $= \\frac{1}{3}(54\\sqrt{3})(10) = 180\\sqrt{3} \\approx 311.77\\text{ cm}^3$"]}],"finalAnswer":"(ক) $360\\text{ cm}^2, 400\\text{ cm}^3$ | (খ) $707.57\\text{ cm}^3$ | (গ) $296.38\\text{ cm}^2, 311.77\\text{ cm}^3$","cqInputs":[{"label":"(ক) আয়তন","expected":400,"unit":"cm³","tolerance":0.5},{"label":"(খ) গোলকের আয়তন","expected":707.57,"unit":"cm³","tolerance":1.5},{"label":"(গ) সমগ্রতল","expected":296.38,"unit":"cm²","tolerance":1}]},{"number":"২৪","topicTag":"সুষম চতুস্তলক","sourceRef":"অনুশীলনী ২৮","animKey":"pyramid-slant","statement":"$8\\text{ cm}$ ধারবিশিষ্ট একটি সুষম চতুস্তলকের সমগ্রতলের ক্ষেত্রফল, উচ্চতা ও আয়তন নির্ণয় কর।","given":"ধার $a = 8\\text{ cm}$।","solutionBlocks":[{"lines":["১. সমগ্রতলের ক্ষেত্রফল $= \\sqrt{3}a^2 = \\sqrt{3}(8)^2 = 64\\sqrt{3} \\approx 110.85\\text{ cm}^2$","২. পার্শ্বতলের তির্যক উচ্চতা $l = \\frac{\\sqrt{3}}{2}(8) = 4\\sqrt{3}\\text{ cm}$ এবং ভূমির অন্তর্বৃত্ত ব্যাসার্ধ $x = \\frac{8}{2\\sqrt{3}} = \\frac{4}{\\sqrt{3}}\\text{ cm}$","লম্ব উচ্চতা $h = \\sqrt{l^2 - x^2} = \\sqrt{48 - \\frac{16}{3}} = \\sqrt{\\frac{128}{3}} = 8\\sqrt{\\frac{2}{3}} \\approx 6.532\\text{ cm}$","৩. আয়তন $= \\frac{1}{3} A_{\\text{base}} h = \\frac{\\sqrt{2}}{12}(8)^3 = \\frac{128\\sqrt{2}}{3} \\approx 60.34\\text{ cm}^3$"]}],"finalAnswer":"সমগ্রতল = $110.85\\text{ cm}^2$ | উচ্চতা $\\approx 6.53\\text{ cm}$ | আয়তন $\\approx 60.34\\text{ cm}^3$","cqInputs":[{"label":"সমগ্রতল","expected":110.85,"unit":"cm²","tolerance":0.5},{"label":"উচ্চতা","expected":6.53,"unit":"cm","tolerance":0.1},{"label":"আয়তন","expected":60.34,"unit":"cm³","tolerance":0.5}]},{"number":"২৫","topicTag":"যৌগিক ঘনবস্তু (ক্যাপসুল ও পিরামিডযুক্ত ঘর)","sourceRef":"উদাহরণ ৯ ও অনুশীলনী ২৯","animKey":"compound-assembly","statement":"(ক) উদাহরণ ৯: একটি ক্যাপসুলের মোট দৈর্ঘ্য $15\\text{ cm}$ ও ব্যাসার্ধ $3\\text{ cm}$ হলে এর সমগ্রতলের ক্ষেত্রফল ও আয়তন কত? (খ) অনু. ২৯: নিচে $2\\text{ m}\\times 2\\text{ m}\\times 3\\text{ m}$ আয়তাকার ঘনবস্তুর ওপর $3\\text{ m}$ উচ্চতার পিরামিড বসানো আছে; এর বাইরের সমগ্রতলের ক্ষেত্রফল ও আয়তন কত?","given":"(ক) $L=15, r=3 \\implies h = 15-6 = 9\\text{ cm}$; (খ) পিরামিডের $a=2, h_p=3\\text{ m}$।","diagramKey":"capsule","solutionBlocks":[{"heading":"(ক) ক্যাপসুল (উদাহরণ ৯)","lines":["সমগ্রতল $= 4\\pi r^2 + 2\\pi rh = 4\\pi(3)^2 + 2\\pi(3)(9) = 36\\pi + 54\\pi = 90\\pi \\approx 282.74\\text{ cm}^2$","আয়তন $= \\frac{4}{3}\\pi(3)^3 + \\pi(3)^2(9) = 36\\pi + 81\\pi = 117\\pi \\approx 367.57\\text{ cm}^3$"]},{"heading":"(খ) আয়তাকার ঘনবস্তু + পিরামিড (অনুশীলনী ২৯)","lines":["মোট আয়তন $= (2\\times 2\\times 3) + \\frac{1}{3}(2\\times 2)(3) = 12 + 4 = 16\\text{ m}^3$","পিরামিডের হেলানো উচ্চতা $l = \\sqrt{3^2 + 1^2} = \\sqrt{10}\\text{ m}$ ($x = \\frac{2}{2} = 1\\text{ m}$)","বাইরের সমগ্রতল = নিচের তলা ($2\\times 2$) + ৪ দেয়াল ($4\\times 2\\times 3$) + পিরামিডের ৪ পার্শ্বতল ($\\frac{1}{2}\\times 8\\times \\sqrt{10}$)","$= 4 + 24 + 4\\sqrt{10} \\approx 28 + 12.649 = 40.65\\text{ m}^2$ (সংযোগতল ভেতরে থাকায় বাদ গেল)"]}],"finalAnswer":"(ক) $282.74\\text{ cm}^2$, $367.57\\text{ cm}^3$ | (খ) $40.65\\text{ m}^2$, $16\\text{ m}^3$","cqInputs":[{"label":"(ক) ক্যাপসুলের আয়তন","expected":367.57,"unit":"cm³","tolerance":0.8},{"label":"(খ) বাইরের সমগ্রতল","expected":40.65,"unit":"m²","tolerance":0.3},{"label":"(খ) মোট আয়তন","expected":16,"unit":"m³","tolerance":0.1}]},{"number":"২৬","topicTag":"যৌগিক ঘনবস্তু (দোচালা গুদামঘর)","sourceRef":"অনুশীলনী ৩০","animKey":"compound-house","statement":"$25\\text{ m}$ লম্বা, $18\\text{ m}$ প্রশস্ত ও $5\\text{ m}$ উঁচু একটি আয়তাকার গুদামঘরের ছাদটি দোচালা ও প্রতি চালার প্রস্থ $14\\text{ m}$। ছাদের দোচালা সমদ্বিবাহু ত্রিভুজাকার প্রিজম গঠিত হলে গুদামঘরটির সম্পূর্ণ আয়তন নির্ণয় কর।","given":"নিচের ঘর: $25\\text{ m}\\times 18\\text{ m}\\times 5\\text{ m}$; উপরের প্রিজম আকৃতির চালার দৈর্ঘ্য $h_{\\text{prism}} = 25\\text{ m}$ এবং প্রান্ততল ত্রিভুজের বাহু $14, 14, 18\\text{ m}$।","diagramKey":"compound-house","solutionBlocks":[{"lines":["১. সমদ্বিবাহু ত্রিভুজের ক্ষেত্রফল $= \\frac{b}{4}\\sqrt{4a^2 - b^2} = \\frac{18}{4}\\sqrt{4(14)^2 - 18^2} = 4.5\\sqrt{784 - 324} = 4.5\\sqrt{460} \\approx 96.514\\text{ m}^2$","২. চালার অংশের আয়তন $= 96.514 \\times 25 \\approx 2412.86\\text{ m}^3$","৩. নিচের আয়তাকার ঘরের আয়তন $= 25 \\times 18 \\times 5 = 2250\\text{ m}^3$","৪. গুদামঘরটির মোট আয়তন $= 2250 + 2412.86 = 4662.86\\text{ m}^3$"]}],"finalAnswer":"গুদামঘরটির মোট আয়তন $\\approx 4662.86\\text{ m}^3$","cqInputs":[{"label":"মোট আয়তন","expected":4662.86,"unit":"m³","tolerance":2}]}],"mcqGroups":[{"id":"mcq-group-1","title":"MCQ অনুশীলন — আয়তাকার ঘনবস্তু ও ঘনক (১–৬)","pageTag":"Page: 16","items":[{"number":1,"board":"য. বো. ২০১৫","question":"একটি ইটের ধার কয়টি?","options":[{"label":"ক","text":"$4$"},{"label":"খ","text":"$6$"},{"label":"গ","text":"$8$"},{"label":"ঘ","text":"$12$"}],"correctIndex":3,"explanation":"ইট একটি আয়তাকার ঘনবস্তু; এর ৬টি তল, ৮টি শীর্ষবিন্দু ও ১২টি ধার আছে।"},{"number":2,"board":"দাখিল ২০১৮","question":"$9\\text{ cm}, 8\\text{ cm}, 6\\text{ cm}$ ধারবিশিষ্ট আয়তাকার ঘনবস্তুর সমগ্রতলের ক্ষেত্রফল কত $\\text{cm}^2$?","options":[{"label":"ক","text":"$174$"},{"label":"খ","text":"$216$"},{"label":"গ","text":"$288$"},{"label":"ঘ","text":"$348$"}],"correctIndex":3,"explanation":"$2(9\\times 8 + 8\\times 6 + 6\\times 9) = 2(72 + 48 + 54) = 2\\times 174 = 348\\text{ cm}^2$।"},{"number":3,"board":"কু. বো. ২০১৯","question":"আয়তাকার ঘনবস্তুর মাত্রা $5\\text{ cm}, 4\\text{ cm}, 3\\text{ cm}$ হলে এর কর্ণের দৈর্ঘ্য কত?","options":[{"label":"ক","text":"$5\\sqrt{2}\\text{ cm}$"},{"label":"খ","text":"$\\sqrt{41}\\text{ cm}$"},{"label":"গ","text":"$5\\sqrt{3}\\text{ cm}$"},{"label":"ঘ","text":"$10\\text{ cm}$"}],"correctIndex":0,"explanation":"$d = \\sqrt{5^2+4^2+3^2} = \\sqrt{50} = 5\\sqrt{2}\\text{ cm}$।"},{"number":4,"board":"সি. বো. ২০২৪","question":"একটি ঘনকের সমগ্রপৃষ্ঠের ক্ষেত্রফল $54\\text{ cm}^2$ হলে কর্ণের দৈর্ঘ্য কত?","options":[{"label":"ক","text":"$3\\text{ cm}$"},{"label":"খ","text":"$5.20\\text{ cm}$"},{"label":"গ","text":"$9\\text{ cm}$"},{"label":"ঘ","text":"$4.24\\text{ cm}$"}],"correctIndex":1,"explanation":"$6a^2 = 54 \\implies a = 3\\text{ cm} \\implies d = 3\\sqrt{3} \\approx 5.196 \\approx 5.20\\text{ cm}$।"},{"number":5,"board":"কু. বো. ২০১৫","question":"একটি ঘনকের কর্ণ $5\\sqrt{3}\\text{ cm}$ হলে এর আয়তন কত ঘন সে.মি.?","options":[{"label":"ক","text":"$25$"},{"label":"খ","text":"$75$"},{"label":"গ","text":"$125$"},{"label":"ঘ","text":"$150$"}],"correctIndex":2,"explanation":"$\\sqrt{3}a = 5\\sqrt{3} \\implies a = 5 \\implies V = 5^3 = 125\\text{ cm}^3$।"},{"number":6,"board":"সি. বো. ২০১৯","question":"ঘনকের প্রতিটি বাহু দ্বিগুণ করলে এর সমগ্রপৃষ্ঠের ক্ষেত্রফল **কত গুণ বৃদ্ধি পাবে**?","options":[{"label":"ক","text":"$3$ গুণ"},{"label":"খ","text":"$4$ গুণ"},{"label":"গ","text":"$6$ গুণ"},{"label":"ঘ","text":"$8$ গুণ"}],"correctIndex":0,"explanation":"বাহু $2$ গুণ হলে নতুন ক্ষেত্রফল $2^2 = 4$ গুণ হয়; তাই বৃদ্ধি পায় $(4-1) = 3$ গুণ।"}]},{"id":"mcq-group-2","title":"MCQ অনুশীলন — গোলক ও তলচ্ছেদ (৭–১২)","pageTag":"Page: 17","items":[{"number":7,"board":"দি. বো. ২০১৬","question":"গোলকের মাত্রা কয়টি?","options":[{"label":"ক","text":"$2$"},{"label":"খ","text":"$3$"},{"label":"গ","text":"$4$"},{"label":"ঘ","text":"$1$"}],"correctIndex":1,"explanation":"গোলক একটি ত্রিমাত্রিক (3D) ঘনবস্তু।"},{"number":8,"board":"য. বো. ২০২৫","question":"$\\sqrt{3}\\text{ cm}$ ব্যাসার্ধবিশিষ্ট একটি গোলকের ক্ষেত্রে —","subStatements":["i. বৃহৎ বৃত্তের পরিধি $2\\sqrt{3}\\pi\\text{ cm}$","ii. পৃষ্ঠতলের ক্ষেত্রফল $12\\pi\\text{ cm}^2$","iii. আয়তন $4\\sqrt{3}\\pi\\text{ cm}^3$"],"options":[{"label":"ক","text":"i ও ii"},{"label":"খ","text":"i ও iii"},{"label":"গ","text":"ii ও iii"},{"label":"ঘ","text":"i, ii ও iii"}],"correctIndex":3,"explanation":"$A = 4\\pi(\\sqrt{3})^2 = 12\\pi$ এবং $V = \\frac{4}{3}\\pi(\\sqrt{3})^3 = 4\\sqrt{3}\\pi$; তিনটিই সঠিক।"},{"number":9,"board":"ম. বো. ২০২৫","question":"একটি গোলকের পরিধি $4\\pi\\text{ cm}$ হলে এর পৃষ্ঠতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$4\\pi\\text{ cm}^2$"},{"label":"খ","text":"$8\\pi\\text{ cm}^2$"},{"label":"গ","text":"$12\\pi\\text{ cm}^2$"},{"label":"ঘ","text":"$16\\pi\\text{ cm}^2$"}],"correctIndex":3,"explanation":"$2\\pi r = 4\\pi \\implies r = 2\\text{ cm} \\implies 4\\pi r^2 = 16\\pi\\text{ cm}^2$।"},{"number":10,"board":"সি. বো. ২০১৯","question":"ফুটবলের পৃষ্ঠতলের ক্ষেত্রফল $400\\pi\\text{ cm}^2$ হলে এর **ব্যাস** কত?","options":[{"label":"ক","text":"$10\\text{ cm}$"},{"label":"খ","text":"$20\\text{ cm}$"},{"label":"গ","text":"$40\\text{ cm}$"},{"label":"ঘ","text":"$100\\text{ cm}$"}],"correctIndex":1,"explanation":"$4\\pi r^2 = 400\\pi \\implies r = 10\\text{ cm} \\implies$ ব্যাস $2r = 20\\text{ cm}$।"},{"number":11,"board":"দি. ও ম. বো. ২০২০","question":"$4\\text{ cm}$ ব্যাসার্ধের গোলকের কেন্দ্র থেকে $1\\text{ cm}$ উচ্চতায় লম্ব তলচ্ছেদের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$9\\pi\\text{ cm}^2$"},{"label":"খ","text":"$15\\pi\\text{ cm}^2$"},{"label":"গ","text":"$16\\pi\\text{ cm}^2$"},{"label":"ঘ","text":"$17\\pi\\text{ cm}^2$"}],"correctIndex":1,"explanation":"$(r')^2 = r^2 - h^2 = 4^2 - 1^2 = 15 \\implies \\pi(r')^2 = 15\\pi\\text{ cm}^2$।"},{"number":12,"board":"য. বো. ২০১৭","question":"$6\\text{ cm}, 8\\text{ cm}$ ও $r\\text{ cm}$ ব্যাসার্ধের ৩টি গোলক গলিয়ে $9\\text{ cm}$ ব্যাসার্ধের গোলক বানানো হলে $r = ?$","options":[{"label":"ক","text":"$4\\text{ cm}$"},{"label":"খ","text":"$3\\text{ cm}$"},{"label":"গ","text":"$2\\text{ cm}$"},{"label":"ঘ","text":"$1\\text{ cm}$"}],"correctIndex":3,"explanation":"$r^3 = 9^3 - 6^3 - 8^3 = 729 - 216 - 512 = 1 \\implies r = 1\\text{ cm}$।"}]},{"id":"mcq-group-3","title":"MCQ অনুশীলন — সিলিন্ডার ও অন্তর্লিখিত ঘনবস্তু (১৩–২২)","pageTag":"Page: 18","items":[{"number":13,"board":"রা. বো. ২০২৫","question":"একটি সিলিন্ডারের ব্যাস $4\\text{ cm}$ ও উচ্চতা $3\\text{ cm}$ হলে এর বক্রতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$6\\pi\\text{ cm}^2$"},{"label":"খ","text":"$12\\pi\\text{ cm}^2$"},{"label":"গ","text":"$20\\pi\\text{ cm}^2$"},{"label":"ঘ","text":"$24\\pi\\text{ cm}^2$"}],"correctIndex":1,"explanation":"$r = 2\\text{ cm}, h = 3\\text{ cm} \\implies 2\\pi rh = 2\\pi(2)(3) = 12\\pi\\text{ cm}^2$।"},{"number":14,"board":"রা. বো. ২০২৫","question":"ব্যাসার্ধ $5\\text{ cm}$ ও উচ্চতা $6\\text{ cm}$ বিশিষ্ট বেলনের ক্ষেত্রে —","subStatements":["i. ভূমির ক্ষেত্রফল $25\\pi\\text{ cm}^2$","ii. আয়তন $150\\pi\\text{ cm}^3$","iii. বক্রতলের ক্ষেত্রফল $60\\pi\\text{ cm}^2$"],"options":[{"label":"ক","text":"i ও ii"},{"label":"খ","text":"i ও iii"},{"label":"গ","text":"ii ও iii"},{"label":"ঘ","text":"i, ii ও iii"}],"correctIndex":3,"explanation":"$\\pi r^2 = 25\\pi$, $\\pi r^2h = 150\\pi$, এবং $2\\pi rh = 60\\pi$ — সবগুলো সঠিক।"},{"number":15,"board":"ব. বো. ২০২৪","question":"একটি বেলনের ভূমির ব্যাসার্ধ ও উচ্চতা সমান হলে এর সমগ্রতল ও বক্রতলের ক্ষেত্রফলের অনুপাত কত?","options":[{"label":"ক","text":"$1:2$"},{"label":"খ","text":"$2:1$"},{"label":"গ","text":"$3:1$"},{"label":"ঘ","text":"$3:2$"}],"correctIndex":1,"explanation":"$h=r$ হলে সমগ্রতল $= 2\\pi r(r+r) = 4\\pi r^2$ এবং বক্রতল $= 2\\pi r^2$; অনুপাত $= 4:2 = 2:1$।"},{"number":16,"board":"কু. বো. ২০২৫","question":"$2\\text{ cm}$ ব্যাসার্ধের গোলক গলিয়ে $2\\text{ cm}$ ব্যাসার্ধের সিলিন্ডার বানালে তার উচ্চতা কত হবে?","options":[{"label":"ক","text":"$\\frac{4}{3}\\text{ cm}$"},{"label":"খ","text":"$2\\text{ cm}$"},{"label":"গ","text":"$\\frac{8}{3}\\text{ cm}$"},{"label":"ঘ","text":"$4\\text{ cm}$"}],"correctIndex":2,"explanation":"$\\pi(2)^2h = \\frac{4}{3}\\pi(2)^3 \\implies h = \\frac{8}{3}\\text{ cm}$।"},{"number":17,"board":"ঢা. বো. ২০২০","question":"$6\\text{ cm}$ ব্যাসের গোলক গলিয়ে $2\\text{ cm}$ ব্যাসার্ধের সিলিন্ডার তৈরি করলে এর সমগ্রপৃষ্ঠ কত?","options":[{"label":"ক","text":"$44\\pi\\text{ cm}^2$"},{"label":"খ","text":"$36\\pi\\text{ cm}^2$"},{"label":"গ","text":"$40\\pi\\text{ cm}^2$"},{"label":"ঘ","text":"$48\\pi\\text{ cm}^2$"}],"correctIndex":0,"explanation":"গোলকের $r=3$, সিলিন্ডারের $R=2 \\implies 4h = \\frac{4}{3}(27) \\implies h=9\\text{ cm} \\implies A = 2\\pi(2)(2+9) = 44\\pi$।"},{"number":18,"board":"রা. বো. ২০২০","question":"$3\\text{ cm}$ ব্যাসের একটি গোলক কোনো সিলিন্ডার বাক্সে ঠিকভাবে আঁটলে বাক্সটির বক্রতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$4.5\\pi\\text{ cm}^2$"},{"label":"খ","text":"$6\\pi\\text{ cm}^2$"},{"label":"গ","text":"$9\\pi\\text{ cm}^2$"},{"label":"ঘ","text":"$12\\pi\\text{ cm}^2$"}],"correctIndex":2,"explanation":"$r = 1.5, h = 3\\text{ cm} \\implies 2\\pi(1.5)(3) = 9\\pi\\text{ cm}^2$।"},{"number":19,"board":"রা. বো. ২০২০","question":"১৮ নং প্রশ্নের সিলিন্ডার বাক্সটির অনধিকৃত অংশের আয়তন কত?","options":[{"label":"ক","text":"$2.25\\pi\\text{ cm}^3$"},{"label":"খ","text":"$4.5\\pi\\text{ cm}^3$"},{"label":"গ","text":"$6.75\\pi\\text{ cm}^3$"},{"label":"ঘ","text":"$9\\pi\\text{ cm}^3$"}],"correctIndex":0,"explanation":"$V_{\\text{unoccupied}} = \\frac{2}{3}\\pi r^3 = \\frac{2}{3}\\pi(1.5)^3 = 2.25\\pi\\text{ cm}^3$।"},{"number":20,"board":"ঢা. বো. ২০২৫","question":"$22\\text{ cm}$ ধারের ঘনকে বৃহত্তম গোলক আঁটলে গোলকের পৃষ্ঠতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$484\\pi\\text{ cm}^2$"},{"label":"খ","text":"$242\\pi\\text{ cm}^2$"},{"label":"গ","text":"$121\\pi\\text{ cm}^2$"},{"label":"ঘ","text":"$968\\pi\\text{ cm}^2$"}],"correctIndex":0,"explanation":"$r = \\frac{22}{2} = 11\\text{ cm} \\implies 4\\pi(11)^2 = 484\\pi\\text{ cm}^2$।"},{"number":21,"board":"ঢা. বো. ২০২৫","question":"২০ নং ঘনক বাক্সটির অনধিকৃত অংশের আয়তন কত?","options":[{"label":"ক","text":"$5575.29\\text{ cm}^3$"},{"label":"খ","text":"$5072.71\\text{ cm}^3$"},{"label":"গ","text":"$10648\\text{ cm}^3$"},{"label":"ঘ","text":"$4840.25\\text{ cm}^3$"}],"correctIndex":1,"explanation":"$22^3 - \\frac{4}{3}\\pi(11)^3 = 10648 - 5575.29 = 5072.71\\text{ cm}^3$।"},{"number":22,"board":"দি. বো. ২০১৬","question":"$4\\text{ cm}$ ব্যাসার্ধের অর্ধবৃত্তকে ব্যাসের চতুর্দিকে ঘোরালে —","subStatements":["i. একটি কোণক উৎপন্ন হয়","ii. একটি গোলক উৎপন্ন হয়","iii. পৃষ্ঠতলের ক্ষেত্রফল $64\\pi\\text{ cm}^2$"],"options":[{"label":"ক","text":"i ও ii"},{"label":"খ","text":"i ও iii"},{"label":"গ","text":"ii ও iii"},{"label":"ঘ","text":"i, ii ও iii"}],"correctIndex":2,"explanation":"অর্ধবৃত্ত ঘূর্ণনে গোলক তৈরি হয়; ক্ষেত্রফল $= 4\\pi(4)^2 = 64\\pi\\text{ cm}^2$।"}]},{"id":"mcq-group-4","title":"MCQ অনুশীলন — কোণক ও অনুপাত (২৩–৩৩)","pageTag":"Page: 19","items":[{"number":23,"board":"ব. বো. ২০২৫","question":"কোণকের উচ্চতা $15\\text{ cm}$ ও ব্যাস $16\\text{ cm}$ হলে বক্রতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$120\\pi\\text{ cm}^2$"},{"label":"খ","text":"$136\\pi\\text{ cm}^2$"},{"label":"গ","text":"$200\\pi\\text{ cm}^2$"},{"label":"ঘ","text":"$272\\pi\\text{ cm}^2$"}],"correctIndex":1,"explanation":"$r = 8, h = 15 \\implies l = 17\\text{ cm} \\implies \\pi rl = \\pi(8)(17) = 136\\pi\\text{ cm}^2$।"},{"number":24,"board":"চ. বো. ২০২৫","question":"একটি কোণকের উচ্চতা $24\\text{ cm}$ ও আয়তন $512\\pi\\text{ cm}^3$ হলে হেলানো উচ্চতা কত?","options":[{"label":"ক","text":"$24.5\\text{ cm}$"},{"label":"খ","text":"$25.30\\text{ cm}$"},{"label":"গ","text":"$26.00\\text{ cm}$"},{"label":"ঘ","text":"$28.00\\text{ cm}$"}],"correctIndex":1,"explanation":"$\\frac{1}{3}\\pi r^2(24) = 512\\pi \\implies r^2 = 64 \\implies l = \\sqrt{24^2+64} = \\sqrt{640} \\approx 25.30\\text{ cm}$।"},{"number":25,"board":"দি. বো. ২০২০","question":"$10\\text{ cm}$ ব্যাসের কোণকের উচ্চতা $10\\text{ cm}$ হলে হেলানো উচ্চতা কত?","options":[{"label":"ক","text":"$10\\sqrt{2}\\text{ cm}$"},{"label":"খ","text":"$5\\sqrt{5}\\text{ cm}$"},{"label":"গ","text":"$5\\sqrt{3}\\text{ cm}$"},{"label":"ঘ","text":"$15\\text{ cm}$"}],"correctIndex":1,"explanation":"$r = 5, h = 10 \\implies l = \\sqrt{10^2 + 5^2} = \\sqrt{125} = 5\\sqrt{5}\\text{ cm}$।"},{"number":26,"board":"দি. বো. ২০২০","question":"২৫ নং কোণকটির সমগ্রতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$25\\pi(\\sqrt{5}+1)\\text{ cm}^2$"},{"label":"খ","text":"$25\\pi\\sqrt{5}\\text{ cm}^2$"},{"label":"গ","text":"$50\\pi(\\sqrt{5}+1)\\text{ cm}^2$"},{"label":"ঘ","text":"$5\\pi(\\sqrt{5}+5)\\text{ cm}^2$"}],"correctIndex":0,"explanation":"$\\pi r(r+l) = 5\\pi(5 + 5\\sqrt{5}) = 25\\pi(\\sqrt{5}+1)\\text{ cm}^2$।"},{"number":27,"board":"দি. বো. ২০২৪","question":"কোণকের ব্যাসার্ধ $6\\text{ cm}$ ও হেলানো উচ্চতা $10\\text{ cm}$ হলে আয়তন কত?","options":[{"label":"ক","text":"$60\\pi\\text{ cm}^3$"},{"label":"খ","text":"$72\\pi\\text{ cm}^3$"},{"label":"গ","text":"$120\\pi\\text{ cm}^3$"},{"label":"ঘ","text":"$96\\pi\\text{ cm}^3$"}],"correctIndex":3,"explanation":"$h = \\sqrt{10^2 - 6^2} = 8\\text{ cm} \\implies V = \\frac{1}{3}\\pi(36)(8) = 96\\pi\\text{ cm}^3$।"},{"number":28,"board":"রা. বো. ২০১৫","question":"$5\\text{ cm}$ ও $3\\text{ cm}$ সমকোণ-সংলগ্ন বাহুর ত্রিভুজকে বৃহত্তর বাহু ঘিরে ঘোরালে —","subStatements":["i. এটি একটি সমবৃত্তভূমিক কোণক","ii. আয়তন $15\\pi\\text{ cm}^3$","iii. ভূমির ক্ষেত্রফল $9\\pi\\text{ cm}^2$"],"options":[{"label":"ক","text":"i ও ii"},{"label":"খ","text":"i ও iii"},{"label":"গ","text":"ii ও iii"},{"label":"ঘ","text":"i, ii ও iii"}],"correctIndex":3,"explanation":"$h=5, r=3 \\implies V = \\frac{1}{3}\\pi(9)(5) = 15\\pi$ ও ভূমি $\\pi(3)^2 = 9\\pi$।"},{"number":29,"board":"কু. বো. ২০২৫","question":"$4\\text{ cm}$ ও $3\\text{ cm}$ সমকোণ-সংলগ্ন বাহুবিশিষ্ট ত্রিভুজকে বৃহত্তর বাহু ঘিরে ঘোরালে উৎপন্ন কোণকের আয়তন কত?","options":[{"label":"ক","text":"$12\\pi\\text{ cm}^3$"},{"label":"খ","text":"$16\\pi\\text{ cm}^3$"},{"label":"গ","text":"$24\\pi\\text{ cm}^3$"},{"label":"ঘ","text":"$36\\pi\\text{ cm}^3$"}],"correctIndex":0,"explanation":"$h=4, r=3 \\implies V = \\frac{1}{3}\\pi(3)^2(4) = 12\\pi\\text{ cm}^3$।"},{"number":30,"board":"ঢা. বো. ২০২৪","question":"সমান উচ্চতা ও সমান ভূমির ব্যাসার্ধবিশিষ্ট একটি সিলিন্ডার ও একটি কোণকের আয়তনের অনুপাত কত?","options":[{"label":"ক","text":"$1:2$"},{"label":"খ","text":"$1:3$"},{"label":"গ","text":"$2:3$"},{"label":"ঘ","text":"$3:1$"}],"correctIndex":3,"explanation":"$\\pi r^2h : \\frac{1}{3}\\pi r^2h = 3:1$।"},{"number":31,"board":"দি. বো. ২০২৫","question":"একই ভূমি ও একই উচ্চতাবিশিষ্ট অর্ধগোলক, কোণক ও সিলিন্ডারের আয়তনের অনুপাত কত?","options":[{"label":"ক","text":"$1:2:3$"},{"label":"খ","text":"$3:2:1$"},{"label":"গ","text":"$2:3:1$"},{"label":"ঘ","text":"$2:1:3$"}],"correctIndex":3,"explanation":"সাবধান! প্রশ্নের ক্রম অর্ধগোলক : কোণক : সিলিন্ডার $\\implies \\frac{2}{3}:\\frac{1}{3}:1 = 2:1:3$।"},{"number":32,"board":"চ. বো. ২০১৯","question":"ফাঁপা সিলিন্ডারের ভেতর সমউচ্চতা ও সমব্যাসার্ধের কোণকের $h=12, l=13\\text{ cm}$ হলে কোণকের ভূমির ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$78.54\\text{ cm}^2$"},{"label":"খ","text":"$157.08\\text{ cm}^2$"},{"label":"গ","text":"$314.16\\text{ cm}^2$"},{"label":"ঘ","text":"$204.20\\text{ cm}^2$"}],"correctIndex":0,"explanation":"$r = \\sqrt{13^2 - 12^2} = 5\\text{ cm} \\implies \\pi(5)^2 = 25\\pi \\approx 78.54\\text{ cm}^2$।"},{"number":33,"board":"চ. বো. ২০১৯","question":"৩২ নং প্রশ্নের বেলনটির অনধিকৃত অংশের আয়তন কত?","options":[{"label":"ক","text":"$314.16\\text{ cm}^3$"},{"label":"খ","text":"$942.48\\text{ cm}^3$"},{"label":"গ","text":"$628.32\\text{ cm}^3$"},{"label":"ঘ","text":"$471.24\\text{ cm}^3$"}],"correctIndex":2,"explanation":"অনধিকৃত আয়তন $= \\frac{2}{3}\\pi r^2 h = \\frac{2}{3}\\pi(25)(12) = 200\\pi \\approx 628.32\\text{ cm}^3$।"}]},{"id":"mcq-group-5","title":"MCQ অনুশীলন — ক্যাপসুল, প্রিজম, পিরামিড ও সুষম চতুস্তলক (৩৪–৪৬)","pageTag":"Page: 20","items":[{"number":34,"board":"রা. বো. ২০২৪","question":"একটি ক্যাপসুলের মোট দৈর্ঘ্য $14\\text{ cm}$ ও ব্যাসার্ধ $3\\text{ cm}$ হলে এর সমগ্রতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$226.19\\text{ cm}^2$"},{"label":"খ","text":"$263.89\\text{ cm}^2$"},{"label":"গ","text":"$301.59\\text{ cm}^2$"},{"label":"ঘ","text":"$339.29\\text{ cm}^2$"}],"correctIndex":1,"explanation":"$A = 2\\pi r L = 2\\pi(3)(14) = 84\\pi \\approx 263.89\\text{ cm}^2$ (বা $4\\pi r^2 + 2\\pi r(8)$)।"},{"number":35,"board":"রা. বো. ২০২৪","question":"৩৪ নং ক্যাপসুলটির আয়তন কত?","options":[{"label":"ক","text":"$339.29\\text{ cm}^3$"},{"label":"খ","text":"$226.19\\text{ cm}^3$"},{"label":"গ","text":"$452.39\\text{ cm}^3$"},{"label":"ঘ","text":"$113.10\\text{ cm}^3$"}],"correctIndex":0,"explanation":"$h = 14 - 6 = 8\\text{ cm} \\implies V = \\frac{4}{3}\\pi(3)^3 + \\pi(3)^2(8) = 36\\pi + 72\\pi = 108\\pi \\approx 339.29\\text{ cm}^3$।"},{"number":36,"board":"ঢা. বো. ২০১৯","question":"ক্যাপসুলের দৈর্ঘ্য $21\\text{ cm}$ ও ব্যাসার্ধ $3\\text{ cm}$ হলে সিলিন্ডার অংশের দৈর্ঘ্য কত?","options":[{"label":"ক","text":"$18\\text{ cm}$"},{"label":"খ","text":"$12\\text{ cm}$"},{"label":"গ","text":"$15\\text{ cm}$"},{"label":"ঘ","text":"$9\\text{ cm}$"}],"correctIndex":2,"explanation":"$h = L - 2r = 21 - 6 = 15\\text{ cm}$।"},{"number":37,"board":"ঢা. বো. ২০১৯","question":"৩৬ নং ক্যাপসুলটির আয়তন কত?","options":[{"label":"ক","text":"$135\\pi\\text{ cm}^3$"},{"label":"খ","text":"$171\\pi\\text{ cm}^3$"},{"label":"গ","text":"$153\\pi\\text{ cm}^3$"},{"label":"ঘ","text":"$207\\pi\\text{ cm}^3$"}],"correctIndex":1,"explanation":"$V = 36\\pi + \\pi(9)(15) = 36\\pi + 135\\pi = 171\\pi\\text{ cm}^3$।"},{"number":38,"board":"ম. বো. ২০২৪","question":"$4\\text{ cm}$ বাহুবিশিষ্ট সুষম ষড়ভুজ ভূমির প্রিজমের ভূমির ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$12\\sqrt{3}\\text{ cm}^2$"},{"label":"খ","text":"$16\\sqrt{3}\\text{ cm}^2$"},{"label":"গ","text":"$24\\sqrt{3}\\text{ cm}^2$"},{"label":"ঘ","text":"$48\\sqrt{3}\\text{ cm}^2$"}],"correctIndex":2,"explanation":"$A_{\\text{base}} = 6 \\cdot \\frac{\\sqrt{3}}{4}(4)^2 = 24\\sqrt{3}\\text{ cm}^2$।"},{"number":39,"board":"সি. বো. ২০২৪","question":"$13, 12, 5\\text{ cm}$ বাহুর ত্রিভুজ ভূমির ওপর $15\\text{ cm}$ উচ্চতার প্রিজমের আয়তন কত?","options":[{"label":"ক","text":"$300\\text{ cm}^3$"},{"label":"খ","text":"$360\\text{ cm}^3$"},{"label":"গ","text":"$450\\text{ cm}^3$"},{"label":"ঘ","text":"$900\\text{ cm}^3$"}],"correctIndex":2,"explanation":"$5^2+12^2=13^2 \\implies A_{\\text{base}} = \\frac{1}{2}(5)(12) = 30\\text{ cm}^2 \\implies V = 30\\times 15 = 450\\text{ cm}^3$।"},{"number":40,"board":"ব. বো. ২০২৪","question":"$2\\text{ cm}$ বাহুর সুষম ষড়ভুজ ভূমি ও $4\\sqrt{3}\\text{ cm}$ উচ্চতার প্রিজমের আয়তন কত?","options":[{"label":"ক","text":"$24\\text{ cm}^3$"},{"label":"খ","text":"$48\\text{ cm}^3$"},{"label":"গ","text":"$72\\text{ cm}^3$"},{"label":"ঘ","text":"$36\\sqrt{3}\\text{ cm}^3$"}],"correctIndex":2,"explanation":"$A_{\\text{base}} = 6\\cdot\\frac{\\sqrt{3}}{4}(4) = 6\\sqrt{3} \\implies V = 6\\sqrt{3}\\times 4\\sqrt{3} = 72\\text{ cm}^3$।"},{"number":41,"board":"ঢা. বো. ২০১৫","question":"$4\\text{ cm}$ সমবাহু ত্রিভুজ ভূমি ও $4\\text{ cm}$ উচ্চতার সুষম প্রিজমের আয়তন ও সমগ্রতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$16\\sqrt{3}\\text{ cm}^3$ ও $61.86\\text{ cm}^2$"},{"label":"খ","text":"$8\\sqrt{3}\\text{ cm}^3$ ও $48\\text{ cm}^2$"},{"label":"গ","text":"$16\\sqrt{3}\\text{ cm}^3$ ও $48\\text{ cm}^2$"},{"label":"ঘ","text":"$12\\sqrt{3}\\text{ cm}^3$ ও $61.86\\text{ cm}^2$"}],"correctIndex":0,"explanation":"$A_{\\text{base}} = 4\\sqrt{3} \\implies V = 16\\sqrt{3}\\text{ cm}^3$; সমগ্রতল $= 8\\sqrt{3} + 12\\times 4 \\approx 13.86 + 48 = 61.86\\text{ cm}^2$।"},{"number":42,"board":"য. বো. ২০২৫","question":"ভূমির ক্ষেত্রফল $6\\text{ cm}^2$ ও উচ্চতা $8\\text{ cm}$ হলে প্রিজমের আয়তন কত?","options":[{"label":"ক","text":"$16\\text{ cm}^3$"},{"label":"খ","text":"$24\\text{ cm}^3$"},{"label":"গ","text":"$48\\text{ cm}^3$"},{"label":"ঘ","text":"$14\\text{ cm}^3$"}],"correctIndex":2,"explanation":"$V = A_{\\text{base}} \\cdot h = 6 \\times 8 = 48\\text{ cm}^3$।"},{"number":43,"board":"ম. বো. ২০২৫ ও দি. বো. ২০২০","question":"(১) $12\\text{ cm}$ বর্গভূমি ও $15\\text{ cm}$ উচ্চতার পিরামিডের আয়তন কত? (২) ভূমির ক্ষেত্রফল $4\\text{ cm}^2$ ও উচ্চতা $3\\text{ cm}$ পিরামিডের আয়তন কত?","options":[{"label":"ক","text":"$2160\\text{ cm}^3$ ও $12\\text{ cm}^3$"},{"label":"খ","text":"$720\\text{ cm}^3$ ও $4\\text{ cm}^3$"},{"label":"গ","text":"$360\\text{ cm}^3$ ও $4\\text{ cm}^3$"},{"label":"ঘ","text":"$720\\text{ cm}^3$ ও $6\\text{ cm}^3$"}],"correctIndex":1,"explanation":"(১) $\\frac{1}{3}(144)(15) = 720\\text{ cm}^3$ এবং (২) $\\frac{1}{3}(4)(3) = 4\\text{ cm}^3$।"},{"number":44,"board":"রা. বো. ২০১৯","question":"$3\\text{ cm}$ ধারবিশিষ্ট সুষম চতুস্তলকের সমগ্রতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$3\\sqrt{3}\\text{ cm}^2$"},{"label":"খ","text":"$6\\sqrt{3}\\text{ cm}^2$"},{"label":"গ","text":"$9\\sqrt{3}\\text{ cm}^2$"},{"label":"ঘ","text":"$18\\sqrt{3}\\text{ cm}^2$"}],"correctIndex":2,"explanation":"$\\sqrt{3}a^2 = \\sqrt{3}(3)^2 = 9\\sqrt{3}\\text{ cm}^2$।"},{"number":45,"board":"চ. বো. ২০২৫","question":"$6\\text{ cm}$ ধারবিশিষ্ট সুষম চতুস্তলকের পৃষ্ঠতলের ক্ষেত্রফল কত?","options":[{"label":"ক","text":"$9\\sqrt{3}\\text{ cm}^2$"},{"label":"খ","text":"$18\\sqrt{3}\\text{ cm}^2$"},{"label":"গ","text":"$24\\sqrt{3}\\text{ cm}^2$"},{"label":"ঘ","text":"$36\\sqrt{3}\\text{ cm}^2$"}],"correctIndex":3,"explanation":"$\\sqrt{3}a^2 = \\sqrt{3}(6)^2 = 36\\sqrt{3}\\text{ cm}^2$।"},{"number":46,"board":"চ. বো. ২০২৫","question":"$6\\text{ cm}$ ধারবিশিষ্ট সুষম চতুস্তলকের আয়তন কত?","options":[{"label":"ক","text":"$18\\sqrt{2}\\text{ cm}^3$"},{"label":"খ","text":"$36\\sqrt{2}\\text{ cm}^3$"},{"label":"গ","text":"$18\\sqrt{3}\\text{ cm}^3$"},{"label":"ঘ","text":"$9\\sqrt{2}\\text{ cm}^3$"}],"correctIndex":0,"explanation":"$V = \\frac{\\sqrt{2}}{12}a^3 = \\frac{\\sqrt{2}}{12}(216) = 18\\sqrt{2}\\text{ cm}^3$।"}]}],"checklist":[{"title":"বস্তু গলানো ও মাত্রা-রূপান্তর নিয়ম","items":[{"label":"আয়তন সংরক্ষণ:","detail":"কোনো কঠিন বস্তু গলিয়ে নতুন আকৃতি তৈরি করলে সর্বদা $V_{\\text{before}} = V_{\\text{after}}$ হবে; পৃষ্ঠতলের ক্ষেত্রফল কখনো সমান থাকে না।"},{"label":"পুরুত্ব ও একক:","detail":"বদ্ধ বাক্সের ভেতরের মাপ বের করতে প্রতিটি মাত্রা থেকে $2t$ বিয়োগ করো এবং প্রথমে সব তথ্য একই এককে ($\\text{cm}$ বা $\\text{m}$) রূপান্তর করে নাও।"},{"label":"ব্যাস বনাম ব্যাসার্ধ:","detail":"প্রশ্নে ব্যাস ($d$) দেওয়া নাকি চাওয়া—উভয় জায়গায় সতর্ক থাকো। অনুপাতের অঙ্কে $x$ ধরলে শেষে নির্দিষ্ট মাত্রা ($2r, a, b, c$) যাচাই করো।"}]},{"title":"সূত্র ও পরীক্ষার সাধারণ ফাঁদ","items":[{"label":"“কত গুণ বৃদ্ধি” সতর্কতা:","detail":"বাহু $k$ গুণ হলে ক্ষেত্রফল $k^2$ গুণ হবে, কিন্তু বৃদ্ধি পাবে $(k^2 - 1)$ গুণ! আয়তনের ক্ষেত্রে বৃদ্ধি $(k^3 - 1)$ গুণ।"},{"label":"হেলানো উচ্চতা ($l$) বনাম লম্ব উচ্চতা ($h$):","detail":"কোণকে $l=\\sqrt{h^2+r^2}$, পিরামিডে $l=\\sqrt{h^2+x^2}$ (বর্গে $x=\\frac{a}{2}$, সুষম ষড়ভুজে $x=\\frac{\\sqrt{3}a}{2}$, চতুস্তলকে $h=\\sqrt{\\frac{2}{3}}a$)।"},{"label":"যৌগিক ও খোলা তল:","detail":"খোলা জলাধারে ছাদ $ab$ বাদ যাবে; তাঁবুর ক্যানভাসে কেবল $\\pi rl$; এবং যৌগিক ঘনবস্তুতে সংযোগস্থলের অদৃশ্য তলগুলো ক্ষেত্রফলে যোগ হবে না।"}]}],"sectionAnimMap":{"sec-dimensions":"dimensions","sec-cuboid":"cuboid","sec-cube":"cube-scale","sec-sphere":"sphere-section","sec-cylinder":"cylinder-unroll","sec-cone":"cone-ratio","sec-prism":"prism-extrude","sec-pyramid":"pyramid-slant","sec-compound":"compound-assembly"},"svgs":{"cover":"<svg viewBox=\"0 0 560 150\" class=\"svg-hero\" aria-label=\"Solid geometry cover illustration\">\n    <g transform=\"translate(45, 28)\">\n      <polygon points=\"15,28 85,28 108,10 38,10\" fill=\"#DBEAFE\" stroke=\"#1E40AF\" stroke-width=\"1.8\" />\n      <rect x=\"15\" y=\"28\" width=\"70\" height=\"62\" fill=\"#EFF6FF\" stroke=\"#1E40AF\" stroke-width=\"1.8\" />\n      <polygon points=\"85,28 108,10 108,72 85,90\" fill=\"#BFDBFE\" stroke=\"#1E40AF\" stroke-width=\"1.8\" />\n      <line x1=\"15\" y1=\"90\" x2=\"108\" y2=\"10\" stroke=\"#DC2626\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" />\n      <text x=\"50\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-weight=\"600\">আয়তাকার ঘনবস্তু</text>\n    </g>\n    <g transform=\"translate(215, 20)\">\n      <circle cx=\"52\" cy=\"52\" r=\"42\" fill=\"#F0FDF4\" stroke=\"#0F766E\" stroke-width=\"1.8\" />\n      <ellipse cx=\"52\" cy=\"52\" rx=\"42\" ry=\"13\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\" />\n      <line x1=\"52\" y1=\"52\" x2=\"94\" y2=\"52\" stroke=\"#DC2626\" stroke-width=\"1.6\" />\n      <circle cx=\"52\" cy=\"52\" r=\"2.5\" fill=\"#0F766E\" />\n      <text x=\"72\" y=\"47\" font-size=\"11\" fill=\"#DC2626\" font-weight=\"600\">r</text>\n      <text x=\"52\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-weight=\"600\">গোলক</text>\n    </g>\n    <g transform=\"translate(385, 22)\">\n      <polygon points=\"55,8 15,88 95,88\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.8\" />\n      <ellipse cx=\"55\" cy=\"88\" rx=\"40\" ry=\"10\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"1.8\" />\n      <line x1=\"55\" y1=\"8\" x2=\"55\" y2=\"88\" stroke=\"#1E40AF\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\" />\n      <line x1=\"55\" y1=\"88\" x2=\"95\" y2=\"88\" stroke=\"#DC2626\" stroke-width=\"1.5\" />\n      <text x=\"61\" y=\"54\" font-size=\"11\" fill=\"#1E40AF\" font-weight=\"600\">h</text>\n      <text x=\"75\" y=\"83\" font-size=\"11\" fill=\"#DC2626\" font-weight=\"600\">r</text>\n      <text x=\"80\" y=\"48\" font-size=\"11\" fill=\"#B45309\" font-weight=\"600\">l</text>\n      <text x=\"55\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-weight=\"600\">সমবৃত্তভূমিক কোণক</text>\n    </g>\n  </svg>","dimensions":"<svg viewBox=\"0 0 600 118\" class=\"svg-section\" aria-label=\"0D 1D 2D 3D dimensions\">\n    <g transform=\"translate(45, 20)\">\n      <circle cx=\"30\" cy=\"36\" r=\"4\" fill=\"#1D4ED8\" />\n      <text x=\"30\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">0D · বিন্দু</text>\n      <text x=\"30\" y=\"91\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748B\">মাত্রা নেই</text>\n    </g>\n    <g transform=\"translate(160, 20)\">\n      <line x1=\"5\" y1=\"36\" x2=\"85\" y2=\"36\" stroke=\"#1D4ED8\" stroke-width=\"2.5\" />\n      <circle cx=\"5\" cy=\"36\" r=\"3\" fill=\"#1D4ED8\" />\n      <circle cx=\"85\" cy=\"36\" r=\"3\" fill=\"#1D4ED8\" />\n      <text x=\"45\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">1D · সরলরেখা</text>\n      <text x=\"45\" y=\"91\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748B\">কেবল দৈর্ঘ্য</text>\n    </g>\n    <g transform=\"translate(300, 16)\">\n      <rect x=\"8\" y=\"12\" width=\"76\" height=\"44\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"2\" />\n      <text x=\"46\" y=\"69\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1E40AF\">দৈর্ঘ্য</text>\n      <text x=\"46\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">2D · সমতল ক্ষেত্র</text>\n      <text x=\"46\" y=\"97\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748B\">দৈর্ঘ্য ও প্রস্থ</text>\n    </g>\n    <g transform=\"translate(455, 10)\">\n      <polygon points=\"15,24 65,24 82,11 32,11\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.8\" />\n      <rect x=\"15\" y=\"24\" width=\"50\" height=\"42\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.8\" />\n      <polygon points=\"65,24 82,11 82,53 65,66\" fill=\"#BFDBFE\" stroke=\"#1D4ED8\" stroke-width=\"1.8\" />\n      <text x=\"48\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">3D · ঘনবস্তু</text>\n      <text x=\"48\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748B\">দৈর্ঘ্য, প্রস্থ ও উচ্চতা</text>\n    </g>\n  </svg>","cuboid":"<svg viewBox=\"0 0 600 185\" class=\"svg-section\" aria-label=\"Cuboid diagonal and net diagram\">\n    <g transform=\"translate(24, 18)\">\n      <rect x=\"20\" y=\"42\" width=\"130\" height=\"82\" fill=\"#F8FAFC\" stroke=\"#0F172A\" stroke-width=\"1.8\" />\n      <polygon points=\"20,42 58,15 188,15 150,42\" fill=\"#EFF6FF\" stroke=\"#0F172A\" stroke-width=\"1.8\" />\n      <polygon points=\"150,42 188,15 188,97 150,124\" fill=\"#E2E8F0\" stroke=\"#0F172A\" stroke-width=\"1.8\" />\n      <line x1=\"58\" y1=\"15\" x2=\"58\" y2=\"97\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" />\n      <line x1=\"20\" y1=\"124\" x2=\"58\" y2=\"97\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" />\n      <line x1=\"58\" y1=\"97\" x2=\"188\" y2=\"97\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" />\n      <line x1=\"20\" y1=\"124\" x2=\"188\" y2=\"97\" stroke=\"#0F766E\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" />\n      <line x1=\"20\" y1=\"124\" x2=\"188\" y2=\"15\" stroke=\"#DC2626\" stroke-width=\"2.2\" />\n      <text x=\"85\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">দৈর্ঘ্য (a)</text>\n      <text x=\"176\" y=\"116\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">প্রস্থ (b)</text>\n      <text x=\"195\" y=\"60\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">উচ্চতা (c)</text>\n      <text x=\"95\" y=\"60\" font-size=\"10.5\" fill=\"#DC2626\" font-weight=\"700\" transform=\"rotate(-32 95 60)\">√(a² + b² + c²)</text>\n      <text x=\"108\" y=\"116\" font-size=\"10\" fill=\"#0F766E\" font-weight=\"600\">√(a² + b²)</text>\n    </g>\n    <g transform=\"translate(310, 12)\">\n      <text x=\"125\" y=\"12\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\" font-weight=\"600\">৬টি তলের বিস্তার (Net Diagram)</text>\n      <rect x=\"85\" y=\"22\" width=\"76\" height=\"32\" fill=\"#FCE7F3\" stroke=\"#9D174D\" stroke-width=\"1.3\" />\n      <text x=\"123\" y=\"42\" text-anchor=\"middle\" font-size=\"10\" fill=\"#831843\">a · b</text>\n      <rect x=\"85\" y=\"54\" width=\"76\" height=\"38\" fill=\"#DBEAFE\" stroke=\"#1E40AF\" stroke-width=\"1.3\" />\n      <text x=\"123\" y=\"77\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1E3A8A\">a · c</text>\n      <rect x=\"43\" y=\"92\" width=\"42\" height=\"34\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.3\" />\n      <text x=\"64\" y=\"113\" text-anchor=\"middle\" font-size=\"10\" fill=\"#92400E\">b · c</text>\n      <rect x=\"85\" y=\"92\" width=\"76\" height=\"34\" fill=\"#FCE7F3\" stroke=\"#9D174D\" stroke-width=\"1.3\" />\n      <text x=\"123\" y=\"113\" text-anchor=\"middle\" font-size=\"10\" fill=\"#831843\">a · b</text>\n      <rect x=\"161\" y=\"92\" width=\"42\" height=\"34\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.3\" />\n      <text x=\"182\" y=\"113\" text-anchor=\"middle\" font-size=\"10\" fill=\"#92400E\">b · c</text>\n      <rect x=\"85\" y=\"126\" width=\"76\" height=\"38\" fill=\"#DBEAFE\" stroke=\"#1E40AF\" stroke-width=\"1.3\" />\n      <text x=\"123\" y=\"149\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1E3A8A\">a · c</text>\n    </g>\n  </svg>","sphere":"<svg viewBox=\"0 0 600 175\" class=\"svg-section\" aria-label=\"Solid sphere, cross-section, and hollow sphere\">\n    <g transform=\"translate(20, 18)\">\n      <circle cx=\"68\" cy=\"68\" r=\"54\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.8\" />\n      <ellipse cx=\"68\" cy=\"68\" rx=\"54\" ry=\"15\" fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\" />\n      <circle cx=\"68\" cy=\"68\" r=\"2.8\" fill=\"#0F172A\" />\n      <line x1=\"68\" y1=\"68\" x2=\"122\" y2=\"68\" stroke=\"#DC2626\" stroke-width=\"1.8\" />\n      <text x=\"95\" y=\"62\" font-size=\"11\" fill=\"#DC2626\" font-weight=\"700\">r</text>\n      <text x=\"68\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">নিরেট গোলক (r)</text>\n    </g>\n    <g transform=\"translate(215, 18)\">\n      <circle cx=\"68\" cy=\"68\" r=\"54\" fill=\"#F8FAFC\" stroke=\"#0F172A\" stroke-width=\"1.8\" />\n      <ellipse cx=\"68\" cy=\"68\" rx=\"54\" ry=\"13\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\" />\n      <ellipse cx=\"68\" cy=\"36\" rx=\"43\" ry=\"10\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"1.8\" />\n      <line x1=\"68\" y1=\"68\" x2=\"68\" y2=\"36\" stroke=\"#1D4ED8\" stroke-width=\"1.8\" />\n      <line x1=\"68\" y1=\"36\" x2=\"111\" y2=\"36\" stroke=\"#0F766E\" stroke-width=\"1.8\" />\n      <line x1=\"68\" y1=\"68\" x2=\"111\" y2=\"36\" stroke=\"#DC2626\" stroke-width=\"1.8\" />\n      <circle cx=\"68\" cy=\"68\" r=\"2.5\" fill=\"#0F172A\" />\n      <text x=\"60\" y=\"55\" font-size=\"10.5\" fill=\"#1D4ED8\" font-weight=\"700\">h</text>\n      <text x=\"89\" y=\"32\" font-size=\"10.5\" fill=\"#0F766E\" font-weight=\"700\">r'</text>\n      <text x=\"93\" y=\"57\" font-size=\"10.5\" fill=\"#DC2626\" font-weight=\"700\">r</text>\n      <text x=\"68\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">তলচ্ছেদে বৃত্ত: r'=√(r²−h²)</text>\n    </g>\n    <g transform=\"translate(415, 18)\">\n      <circle cx=\"68\" cy=\"68\" r=\"54\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.8\" />\n      <circle cx=\"68\" cy=\"68\" r=\"35\" fill=\"#FFFFFF\" stroke=\"#0F172A\" stroke-width=\"1.6\" />\n      <circle cx=\"68\" cy=\"68\" r=\"2.5\" fill=\"#0F172A\" />\n      <line x1=\"68\" y1=\"68\" x2=\"116\" y2=\"43\" stroke=\"#B45309\" stroke-width=\"1.7\" />\n      <line x1=\"68\" y1=\"68\" x2=\"96\" y2=\"89\" stroke=\"#1D4ED8\" stroke-width=\"1.7\" />\n      <text x=\"93\" y=\"49\" font-size=\"10.5\" fill=\"#B45309\" font-weight=\"700\">r₁</text>\n      <text x=\"74\" y=\"88\" font-size=\"10.5\" fill=\"#1D4ED8\" font-weight=\"700\">r₂</text>\n      <text x=\"68\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">ফাঁপা গোলক (পুরুত্ব r₁−r₂)</text>\n    </g>\n  </svg>","cylinder":"<svg viewBox=\"0 0 600 175\" class=\"svg-section\" aria-label=\"Cylinder and unrolled surface diagram\">\n    <g transform=\"translate(45, 18)\">\n      <rect x=\"25\" y=\"25\" width=\"90\" height=\"96\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.8\" />\n      <ellipse cx=\"70\" cy=\"25\" rx=\"45\" ry=\"12\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.8\" />\n      <ellipse cx=\"70\" cy=\"121\" rx=\"45\" ry=\"12\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.8\" />\n      <line x1=\"70\" y1=\"25\" x2=\"115\" y2=\"25\" stroke=\"#DC2626\" stroke-width=\"1.7\" />\n      <line x1=\"70\" y1=\"25\" x2=\"70\" y2=\"121\" stroke=\"#0F766E\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\" />\n      <text x=\"92\" y=\"21\" font-size=\"11\" fill=\"#DC2626\" font-weight=\"700\">r</text>\n      <text x=\"75\" y=\"76\" font-size=\"11\" fill=\"#0F766E\" font-weight=\"700\">h</text>\n      <text x=\"70\" y=\"150\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">সমবৃত্তভূমিক সিলিন্ডার</text>\n    </g>\n    <g transform=\"translate(195, 78)\">\n      <line x1=\"0\" y1=\"0\" x2=\"48\" y2=\"0\" stroke=\"#64748B\" stroke-width=\"1.6\" />\n      <polygon points=\"48,-4 56,0 48,4\" fill=\"#64748B\" />\n      <text x=\"26\" y=\"-8\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748B\">খুলে ফেললে</text>\n    </g>\n    <g transform=\"translate(275, 10)\">\n      <circle cx=\"145\" cy=\"22\" r=\"18\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n      <line x1=\"145\" y1=\"22\" x2=\"163\" y2=\"22\" stroke=\"#DC2626\" stroke-width=\"1.4\" />\n      <text x=\"153\" y=\"19\" font-size=\"9.5\" fill=\"#DC2626\" font-weight=\"700\">r</text>\n      <rect x=\"45\" y=\"46\" width=\"200\" height=\"66\" fill=\"#FCE7F3\" stroke=\"#9D174D\" stroke-width=\"1.6\" />\n      <text x=\"145\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"#831843\" font-weight=\"600\">বক্রতল = 2πr × h</text>\n      <text x=\"145\" y=\"94\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#9D174D\">দৈর্ঘ্য (পরিধি) = 2πr</text>\n      <text x=\"255\" y=\"83\" font-size=\"11\" fill=\"#0F766E\" font-weight=\"700\">h</text>\n      <circle cx=\"145\" cy=\"136\" r=\"18\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n      <line x1=\"145\" y1=\"136\" x2=\"163\" y2=\"136\" stroke=\"#DC2626\" stroke-width=\"1.4\" />\n      <text x=\"153\" y=\"133\" font-size=\"9.5\" fill=\"#DC2626\" font-weight=\"700\">r</text>\n    </g>\n  </svg>","cone":"<svg viewBox=\"0 0 600 170\" class=\"svg-section\" aria-label=\"Right circular cone and 1:2:3 volume comparison\">\n    <g transform=\"translate(30, 14)\">\n      <polygon points=\"75,10 25,112 125,112\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.8\" />\n      <ellipse cx=\"75\" cy=\"112\" rx=\"50\" ry=\"13\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"1.8\" />\n      <line x1=\"75\" y1=\"10\" x2=\"75\" y2=\"112\" stroke=\"#1D4ED8\" stroke-width=\"1.7\" />\n      <line x1=\"75\" y1=\"112\" x2=\"125\" y2=\"112\" stroke=\"#DC2626\" stroke-width=\"1.7\" />\n      <rect x=\"75\" y=\"103\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"1.1\" />\n      <text x=\"64\" y=\"66\" font-size=\"11\" fill=\"#1D4ED8\" font-weight=\"700\">h</text>\n      <text x=\"100\" y=\"106\" font-size=\"11\" fill=\"#DC2626\" font-weight=\"700\">r</text>\n      <text x=\"108\" y=\"58\" font-size=\"11\" fill=\"#B45309\" font-weight=\"700\">l = √(h²+r²)</text>\n      <text x=\"75\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">সমবৃত্তভূমিক কোণক</text>\n    </g>\n    <g transform=\"translate(225, 16)\">\n      <text x=\"170\" y=\"10\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\" font-weight=\"600\">সমান ভূমি (r) ও সমান উচ্চতা (h = r)-এ আয়তনের অনুপাত = 1 : 2 : 3</text>\n      <g transform=\"translate(20, 28)\">\n        <polygon points=\"36,8 6,76 66,76\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.5\" />\n        <ellipse cx=\"36\" cy=\"76\" rx=\"30\" ry=\"8\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"1.5\" />\n        <text x=\"36\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F172A\" font-weight=\"600\">কোণক (⅓πr³)</text>\n        <text x=\"36\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"#B45309\" font-weight=\"700\">1 ভাগ</text>\n      </g>\n      <g transform=\"translate(135, 28)\">\n        <path d=\"M 6,76 A 30,34 0 0,1 66,76 Z\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"1.5\" />\n        <ellipse cx=\"36\" cy=\"76\" rx=\"30\" ry=\"8\" fill=\"#99F6E4\" stroke=\"#0F766E\" stroke-width=\"1.5\" />\n        <text x=\"36\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F172A\" font-weight=\"600\">অর্ধগোলক (⅔πr³)</text>\n        <text x=\"36\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F766E\" font-weight=\"700\">2 ভাগ</text>\n      </g>\n      <g transform=\"translate(250, 28)\">\n        <rect x=\"6\" y=\"14\" width=\"60\" height=\"62\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n        <ellipse cx=\"36\" cy=\"14\" rx=\"30\" ry=\"8\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n        <ellipse cx=\"36\" cy=\"76\" rx=\"30\" ry=\"8\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n        <text x=\"36\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F172A\" font-weight=\"600\">সিলিন্ডার (πr³)</text>\n        <text x=\"36\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1D4ED8\" font-weight=\"700\">3 ভাগ</text>\n      </g>\n    </g>\n  </svg>","prism-pyramid":"<svg viewBox=\"0 0 600 185\" class=\"svg-section\" aria-label=\"Triangular prism, square pyramid, and regular tetrahedron\">\n    <g transform=\"translate(16, 16)\">\n      <polygon points=\"30,36 75,14 95,46\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.7\" />\n      <polygon points=\"30,118 75,96 95,128\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.7\" />\n      <line x1=\"30\" y1=\"36\" x2=\"30\" y2=\"118\" stroke=\"#1D4ED8\" stroke-width=\"1.7\" />\n      <line x1=\"95\" y1=\"46\" x2=\"95\" y2=\"128\" stroke=\"#1D4ED8\" stroke-width=\"1.7\" />\n      <line x1=\"75\" y1=\"14\" x2=\"75\" y2=\"96\" stroke=\"#94A3B8\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\" />\n      <text x=\"18\" y=\"80\" font-size=\"11\" fill=\"#0F766E\" font-weight=\"700\">h</text>\n      <text x=\"62\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">খাড়া ত্রিভুজাকার প্রিজম</text>\n    </g>\n    <g transform=\"translate(205, 12)\">\n      <polygon points=\"20,122 105,122 135,96 50,96\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.6\" />\n      <line x1=\"78\" y1=\"16\" x2=\"20\" y2=\"122\" stroke=\"#B45309\" stroke-width=\"1.7\" />\n      <line x1=\"78\" y1=\"16\" x2=\"105\" y2=\"122\" stroke=\"#B45309\" stroke-width=\"1.7\" />\n      <line x1=\"78\" y1=\"16\" x2=\"135\" y2=\"96\" stroke=\"#B45309\" stroke-width=\"1.7\" />\n      <line x1=\"78\" y1=\"16\" x2=\"50\" y2=\"96\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" />\n      <line x1=\"78\" y1=\"16\" x2=\"78\" y2=\"109\" stroke=\"#1D4ED8\" stroke-width=\"1.7\" />\n      <line x1=\"78\" y1=\"109\" x2=\"120\" y2=\"109\" stroke=\"#0F766E\" stroke-width=\"1.7\" />\n      <line x1=\"78\" y1=\"16\" x2=\"120\" y2=\"109\" stroke=\"#DC2626\" stroke-width=\"1.8\" />\n      <circle cx=\"78\" cy=\"109\" r=\"2.2\" fill=\"#1D4ED8\" />\n      <text x=\"68\" y=\"72\" font-size=\"10.5\" fill=\"#1D4ED8\" font-weight=\"700\">h</text>\n      <text x=\"98\" y=\"106\" font-size=\"10.5\" fill=\"#0F766E\" font-weight=\"700\">x</text>\n      <text x=\"104\" y=\"64\" font-size=\"10.5\" fill=\"#DC2626\" font-weight=\"700\">l</text>\n      <text x=\"62\" y=\"136\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F172A\">a (x = a/2)</text>\n      <text x=\"78\" y=\"154\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">বর্গাকার পিরামিড (l² = h² + x²)</text>\n    </g>\n    <g transform=\"translate(425, 14)\">\n      <polygon points=\"75,16 25,112 115,122\" fill=\"#F0FDF4\" stroke=\"#0F766E\" stroke-width=\"1.7\" />\n      <line x1=\"75\" y1=\"16\" x2=\"132\" y2=\"90\" stroke=\"#0F766E\" stroke-width=\"1.7\" />\n      <line x1=\"115\" y1=\"122\" x2=\"132\" y2=\"90\" stroke=\"#0F766E\" stroke-width=\"1.7\" />\n      <line x1=\"25\" y1=\"112\" x2=\"132\" y2=\"90\" stroke=\"#94A3B8\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" />\n      <line x1=\"75\" y1=\"16\" x2=\"90\" y2=\"105\" stroke=\"#1D4ED8\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\" />\n      <text x=\"42\" y=\"64\" font-size=\"10.5\" fill=\"#0F766E\" font-weight=\"700\">a</text>\n      <text x=\"80\" y=\"74\" font-size=\"10.5\" fill=\"#1D4ED8\" font-weight=\"700\">h</text>\n      <text x=\"80\" y=\"150\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F172A\" font-weight=\"600\">সুষম চতুস্তলক (৪টি সমবাহু ত্রিভুজ)</text>\n    </g>\n  </svg>","wooden-box":"<svg viewBox=\"0 0 210 120\" class=\"svg-mini\">\n    <rect x=\"20\" y=\"16\" width=\"160\" height=\"86\" fill=\"#FEE2E2\" stroke=\"#991B1B\" stroke-width=\"1.5\" />\n    <rect x=\"34\" y=\"28\" width=\"132\" height=\"62\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"1.6\" />\n    <text x=\"100\" y=\"12\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0F172A\">বাইরে: 1.6 × 1.2 × 0.8 m</text>\n    <text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0F766E\" font-weight=\"600\">ভিতরে: 1.54 × 1.14 × 0.74</text>\n    <text x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#991B1B\">কাঠের পুরুত্ব = 0.03 m (দুপাশে 0.06 m)</text>\n  </svg>","garden-wall":"<svg viewBox=\"0 0 210 125\" class=\"svg-mini\">\n    <rect x=\"22\" y=\"18\" width=\"166\" height=\"88\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.6\" />\n    <rect x=\"34\" y=\"30\" width=\"142\" height=\"64\" fill=\"#ECFDF5\" stroke=\"#0F766E\" stroke-width=\"1.4\" />\n    <text x=\"105\" y=\"13\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0F172A\" font-weight=\"600\">120 m (দৈর্ঘ্য বরাবর পূর্ণ)</text>\n    <text x=\"105\" y=\"65\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0F766E\" font-weight=\"600\">প্রস্থ = 90 − 2(0.25) = 89.5 m</text>\n    <text x=\"105\" y=\"118\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#B45309\">প্রাচীর: উচ্চতা 2 m, পুরুত্ব 0.25 m</text>\n  </svg>","sphere-in-cube":"<svg viewBox=\"0 0 180 120\" class=\"svg-mini\">\n    <rect x=\"44\" y=\"12\" width=\"92\" height=\"92\" fill=\"#F8FAFC\" stroke=\"#1D4ED8\" stroke-width=\"1.6\" />\n    <circle cx=\"90\" cy=\"58\" r=\"46\" fill=\"#EFF6FF\" stroke=\"#DC2626\" stroke-width=\"1.6\" />\n    <line x1=\"44\" y1=\"58\" x2=\"136\" y2=\"58\" stroke=\"#0F172A\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\" />\n    <text x=\"90\" y=\"53\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0F172A\" font-weight=\"600\">ব্যাস 2r = বাহু a</text>\n    <text x=\"90\" y=\"116\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">অনধিকৃত অংশ = a³ − ⁴⁄₃πr³</text>\n  </svg>","sphere-in-cylinder":"<svg viewBox=\"0 0 180 120\" class=\"svg-mini\">\n    <rect x=\"48\" y=\"16\" width=\"84\" height=\"84\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.6\" />\n    <ellipse cx=\"90\" cy=\"16\" rx=\"42\" ry=\"8\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.4\" />\n    <ellipse cx=\"90\" cy=\"100\" rx=\"42\" ry=\"8\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.4\" />\n    <circle cx=\"90\" cy=\"58\" r=\"42\" fill=\"#FEF3C7\" fill-opacity=\"0.7\" stroke=\"#B45309\" stroke-width=\"1.6\" />\n    <text x=\"148\" y=\"60\" font-size=\"10\" fill=\"#1D4ED8\" font-weight=\"600\">h = 2r</text>\n    <text x=\"90\" y=\"117\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">বাক্সের ব্যাসার্ধ = r, উচ্চতা = 2r</text>\n  </svg>","pentagonal-prism":"<svg viewBox=\"0 0 200 115\" class=\"svg-mini\">\n    <rect x=\"28\" y=\"18\" width=\"76\" height=\"76\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.6\" />\n    <polygon points=\"104,18 152,56 104,94\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.6\" />\n    <text x=\"66\" y=\"14\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1D4ED8\">10</text>\n    <text x=\"18\" y=\"60\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1D4ED8\">10</text>\n    <text x=\"66\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1D4ED8\">10</text>\n    <text x=\"134\" y=\"34\" font-size=\"9.5\" fill=\"#B45309\">6</text>\n    <text x=\"134\" y=\"84\" font-size=\"9.5\" fill=\"#B45309\">8</text>\n    <text x=\"66\" y=\"60\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0F172A\" font-weight=\"600\">100 + 24 = 124</text>\n  </svg>","hexagonal-base":"<svg viewBox=\"0 0 180 115\" class=\"svg-mini\">\n    <polygon points=\"90,14 130,36 130,78 90,100 50,78 50,36\" fill=\"#F0FDF4\" stroke=\"#0F766E\" stroke-width=\"1.6\" />\n    <line x1=\"90\" y1=\"14\" x2=\"90\" y2=\"100\" stroke=\"#94A3B8\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\" />\n    <line x1=\"50\" y1=\"36\" x2=\"130\" y2=\"78\" stroke=\"#94A3B8\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\" />\n    <line x1=\"130\" y1=\"36\" x2=\"50\" y2=\"78\" stroke=\"#94A3B8\" stroke-width=\"1.1\" stroke-dasharray=\"3 2\" />\n    <line x1=\"90\" y1=\"57\" x2=\"110\" y2=\"89\" stroke=\"#DC2626\" stroke-width=\"1.6\" />\n    <text x=\"106\" y=\"74\" font-size=\"9.5\" fill=\"#DC2626\" font-weight=\"700\">x</text>\n    <text x=\"136\" y=\"60\" font-size=\"9.5\" fill=\"#0F766E\" font-weight=\"600\">a</text>\n    <text x=\"90\" y=\"112\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">৬টি সমবাহু ত্রিভুজ · x = (√3/2)a</text>\n  </svg>","capsule":"<svg viewBox=\"0 0 180 120\" class=\"svg-mini\">\n    <path d=\"M 55,34 A 30,24 0 0,1 115,34\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.6\" />\n    <rect x=\"55\" y=\"34\" width=\"70\" height=\"48\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.6\" />\n    <path d=\"M 55,82 A 30,24 0 0,0 115,82\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.6\" />\n    <line x1=\"85\" y1=\"34\" x2=\"115\" y2=\"34\" stroke=\"#DC2626\" stroke-width=\"1.4\" />\n    <text x=\"100\" y=\"30\" font-size=\"9.5\" fill=\"#DC2626\" font-weight=\"700\">r</text>\n    <text x=\"136\" y=\"62\" font-size=\"9.5\" fill=\"#0F172A\" font-weight=\"600\">L = h + 2r</text>\n    <text x=\"85\" y=\"62\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#1E40AF\">সিলিন্ডার h</text>\n  </svg>","compound-house":"<svg viewBox=\"0 0 210 125\" class=\"svg-mini\">\n    <rect x=\"35\" y=\"54\" width=\"120\" height=\"52\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n    <polygon points=\"35,54 95,18 155,54\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.6\" />\n    <polygon points=\"155,54 185,40 185,92 155,106\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n    <polygon points=\"95,18 125,4 185,40 155,54\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"1.5\" />\n    <text x=\"58\" y=\"35\" font-size=\"9.5\" fill=\"#B45309\" font-weight=\"600\">14</text>\n    <text x=\"128\" y=\"35\" font-size=\"9.5\" fill=\"#B45309\" font-weight=\"600\">14</text>\n    <text x=\"95\" y=\"66\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#0F172A\">18 m</text>\n    <text x=\"23\" y=\"84\" font-size=\"9.5\" fill=\"#1D4ED8\">5</text>\n    <text x=\"176\" y=\"106\" font-size=\"9.5\" fill=\"#1D4ED8\">25 m</text>\n  </svg>","pyramid-on-cuboid":"<svg viewBox=\"0 0 180 125\" class=\"svg-mini\">\n    <rect x=\"44\" y=\"58\" width=\"72\" height=\"50\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n    <polygon points=\"116,58 136,44 136,94 116,108\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"1.5\" />\n    <polygon points=\"44,58 90,14 116,58\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"1.6\" />\n    <polygon points=\"90,14 136,44 116,58\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"1.6\" />\n    <line x1=\"90\" y1=\"14\" x2=\"90\" y2=\"51\" stroke=\"#DC2626\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\" />\n    <text x=\"80\" y=\"38\" font-size=\"9.5\" fill=\"#DC2626\" font-weight=\"700\">3</text>\n    <text x=\"80\" y=\"119\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#0F172A\">2 m × 2 m × 3 m</text>\n  </svg>"}}</script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+  <script>
+    (function () {
+      var DATA = JSON.parse(document.getElementById('ch13-data').textContent);
+      var STORAGE_KEY = 'hm_ch13_student_state_v1';
+
+      var ANIM_LABELS = {
+        dimensions: '০D বিন্দু → ১D রেখা → ২D তল → ৩D ঘনবস্তু রূপান্তর',
+        cuboid: 'দুই ধাপে পিথাগোরাস কর্ণ ও ৬ তলের বিস্তার (Net Unfold)',
+        'cube-scale': 'ধার k গুণ করলে ক্ষেত্রফল k² ও আয়তন k³ বৃদ্ধির কারণ',
+        'sphere-section': 'গোলকের কেন্দ্র থেকে h উচ্চতায় তলচ্ছেদ (r′ = √(r² − h²))',
+        'cylinder-unroll': 'আয়তের ঘূর্ণন ও বক্রতল খুলে 2πr × h আয়তক্ষেত্র তৈরি',
+        'cone-ratio': 'সমকোণী ত্রিভুজের ঘূর্ণন এবং ১ : ২ : ৩ আয়তন অনুপাত প্রমাণ',
+        'prism-extrude': 'বহুভুজ ভূমি প্রসারণে আয়তন ও পার্শ্বতলের বিস্তার',
+        'pyramid-slant': 'পিরামিডের লম্ব উচ্চতা h, অন্তর্ব্যসার্ধ x ও হেলানো উচ্চতা l',
+        'compound-assembly': 'ক্যাপসুল সংযোজন ও সংযোগস্থলের লুকানো তল বর্জন',
+        'wooden-box': 'বাইরের মাপ থেকে উভয় দিকে 2t পুরুত্ব বিয়োগ',
+        'garden-wall': 'কোণায় দ্বিগুণ গণনা এড়িয়ে প্রাচীরের আয়তন হিসাব',
+        'sphere-in-cube': 'ঘনকের ভেতরে পূর্ণ গোলক ও অনধিকৃত ফাঁকা স্থান',
+        'sphere-in-cylinder': 'সিলিন্ডারে (h = 2r) গোলক ও ⅓ অংশ অনধিকৃত স্থান',
+        'pentagonal-prism': 'পঞ্চভুজ ভূমি = ১০×১০ বর্গ + (৬,৮,১০) সমকোণী ত্রিভুজ',
+        'compound-house': 'নিচের আয়তাকার ঘর + উপরের ত্রিভুজাকার প্রিজম চালা'
+      };
+
+      var state = {
+        fullStudyMode: false,
+        cqInputs: {},
+        cqChecked: {},
+        cqRevealed: {},
+        mcqSelected: {}
+      };
+
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            state.cqInputs = parsed.cqInputs || {};
+            state.cqChecked = parsed.cqChecked || {};
+            state.cqRevealed = parsed.cqRevealed || {};
+            state.mcqSelected = parsed.mcqSelected || {};
+          }
+        }
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            cqInputs: state.cqInputs,
+            cqChecked: state.cqChecked,
+            cqRevealed: state.cqRevealed,
+            mcqSelected: state.mcqSelected
+          }));
+        } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderLatex(latex, displayMode) {
+        var cleaned = String(latex || '').replace(/^\$+|\$+$/g, '').trim();
+        if (!cleaned) return '';
+        if (window.katex && window.katex.renderToString) {
+          try {
+            return window.katex.renderToString(cleaned, {
+              displayMode: !!displayMode,
+              throwOnError: false,
+              strict: false,
+              output: 'htmlAndMathml'
+            });
+          } catch (e) {}
+        }
+        return '<code>' + esc(cleaned) + '</code>';
+      }
+
+      var MATH_RE = /(\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\\])+\$)/g;
+      function renderMathText(input) {
+        if (!input) return '';
+        var str = String(input);
+        var out = '';
+        var lastIndex = 0;
+        MATH_RE.lastIndex = 0;
+        var match;
+        while ((match = MATH_RE.exec(str)) !== null) {
+          if (match.index > lastIndex) {
+            out += esc(str.slice(lastIndex, match.index));
+          }
+          var raw = match[0];
+          if (raw.slice(0, 2) === '$$' && raw.slice(-2) === '$$') {
+            out += '<span style="display:block;margin:6px 0;overflow-x:auto;">' + renderLatex(raw.slice(2, -2), true) + '</span>';
+          } else {
+            out += '<span style="display:inline-block;margin:0 2px;">' + renderLatex(raw.slice(1, -1), false) + '</span>';
+          }
+          lastIndex = MATH_RE.lastIndex;
+        }
+        if (lastIndex < str.length) {
+          out += esc(str.slice(lastIndex));
+        }
+        return out;
+      }
+
+      function normalizeBanglaNum(raw) {
+        var digits = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
+        var cleaned = String(raw || '').trim().replace(/[০-৯]/g, function (d) { return digits[d] || d; }).replace(/,/g, '');
+        return Number.parseFloat(cleaned);
+      }
+
+      function isProbCorrect(prob) {
+        if (!state.cqChecked[prob.number] || !prob.cqInputs || !prob.cqInputs.length) return false;
+        return prob.cqInputs.every(function (field, idx) {
+          var key = prob.number + '-' + idx;
+          var num = normalizeBanglaNum(state.cqInputs[key] || '');
+          var tol = field.tolerance != null ? field.tolerance : 0.2;
+          return !Number.isNaN(num) && Math.abs(num - field.expected) <= tol;
+        });
+      }
+
+      function updateScoreboard() {
+        var cqOk = 0;
+        DATA.problems.forEach(function (p) { if (isProbCorrect(p)) cqOk++; });
+        var totalMcq = 0;
+        var mcqOk = 0;
+        DATA.mcqGroups.forEach(function (g) {
+          g.items.forEach(function (m) {
+            totalMcq++;
+            if (state.mcqSelected[m.number] === m.correctIndex) mcqOk++;
+          });
+        });
+        document.getElementById('cq-score').textContent = cqOk + ' / ' + DATA.problems.length;
+        document.getElementById('mcq-score').textContent = mcqOk + ' / ' + totalMcq;
+      }
+
+      function buildDocumentHtml() {
+        var meta = DATA.meta;
+        var parts = [];
+
+        parts.push('<section id="cover" class="cover-box">');
+        parts.push('<span class="badge-pill badge-amber">' + esc(meta.gradeBadge) + '</span>');
+        parts.push('<h2 class="font-serif-bn cover-subject">' + esc(meta.subjectTitle) + '</h2>');
+        parts.push('<span class="badge-pill badge-emerald">' + esc(meta.chapterBadge) + '</span>');
+        parts.push('<h1 class="font-serif-bn cover-title">' + esc(meta.mainTitle) + '</h1>');
+        parts.push('<div class="cover-divider"></div>');
+        parts.push('<div class="cover-en">' + esc(meta.englishSubtitle) + '</div>');
+        parts.push('<div class="hero-formulas">');
+        meta.heroFormulas.forEach(function (hf) {
+          parts.push('<div class="hero-f-card"><div class="hero-f-label">' + esc(hf.label) + '</div><div>' + renderLatex(hf.latex, false) + '</div></div>');
+        });
+        parts.push('</div>');
+        parts.push('<div class="svg-frame" style="margin:18px 0;">' + (DATA.svgs.cover || '') + '</div>');
+        parts.push('<div style="margin-bottom:14px;" class="no-print"><button type="button" class="btn btn-anim" data-anim="dimensions" data-title="ঘন জ্যামিতির মাত্রা ও মূল ধারণা">▶ অধ্যায়ের সূচনা এনিমেশন দেখো</button></div>');
+        parts.push('<div class="cover-topics">');
+        meta.coverTopics.forEach(function (t) {
+          parts.push('<span class="topic-tag">' + esc(t) + '</span>');
+        });
+        parts.push('</div></section>');
+
+        parts.push('<div id="theory" class="print-page-break">');
+        DATA.theory.forEach(function (sec) {
+          var animKey = DATA.sectionAnimMap[sec.id] || 'cuboid';
+          parts.push('<section id="' + esc(sec.id) + '" class="sec-block">');
+          parts.push('<div class="sec-head"><div><h2 class="sec-title">' + esc(sec.number + '. ' + sec.title) + '</h2><p class="sec-sub">' + esc(sec.subtitle) + '</p></div>');
+          parts.push('<div class="sec-right"><button type="button" class="btn btn-anim no-print" data-anim="' + esc(animKey) + '" data-title="' + esc(sec.title) + '">▶ এনিমেশন</button><span class="page-tag font-mono-num">' + esc(sec.pageTag) + '</span></div></div>');
+          parts.push('<p class="sec-lead">' + renderMathText(sec.lead) + '</p>');
+          sec.definitions.forEach(function (d) {
+            parts.push('<div class="def-row"><span class="def-term">' + esc(d.term) + ' : </span>' + renderMathText(d.text) + '</div>');
+          });
+          if (sec.diagramKey && DATA.svgs[sec.diagramKey]) {
+            parts.push('<div class="diagram-box">' + DATA.svgs[sec.diagramKey] + '</div>');
+          }
+          sec.derivations.forEach(function (dv) {
+            parts.push('<div class="deriv-box"><h3 class="deriv-title">' + renderMathText(dv.title) + '</h3><ul class="deriv-list">');
+            dv.steps.forEach(function (st) { parts.push('<li>' + renderMathText(st) + '</li>'); });
+            parts.push('</ul>');
+            if (dv.conclusion) parts.push('<div class="deriv-concl">' + renderMathText(dv.conclusion) + '</div>');
+            parts.push('</div>');
+          });
+          parts.push('<div class="formula-grid">');
+          sec.formulas.forEach(function (f) {
+            parts.push('<div class="formula-card"><div class="formula-label">' + esc(f.label) + '</div><div>' + renderLatex(f.latex, false) + '</div><div class="formula-note">' + renderMathText(f.note) + '</div></div>');
+          });
+          parts.push('</div>');
+          parts.push('<div class="callout-intuition"><strong class="c-lbl">উপলব্ধি : </strong>' + renderMathText(sec.intuition) + '</div>');
+          if (sec.caution) {
+            parts.push('<div class="callout-caution"><strong class="c-lbl">সতর্কতা : </strong>' + renderMathText(sec.caution) + '</div>');
+          }
+          parts.push('</section>');
+        });
+        parts.push('</div>');
+
+        parts.push('<section id="formula-sheet" class="sec-block print-page-break">');
+        parts.push('<div class="sec-head"><div><h2 class="sec-title">সকল ঘনবস্তুর মাস্টার সূত্র সারণি (এক নজরে)</h2><p class="sec-sub">সৃজনশীল ও MCQ সমাধানের আগে এক নজরে তুলনামূলক সূত্র যাচাই</p></div>');
+        parts.push('<div class="sec-right"><button type="button" class="btn btn-anim no-print" data-anim="cone-ratio" data-title="কোণক, অর্ধগোলক ও সিলিন্ডার সম্পর্ক">▶ এনিমেশন</button><span class="page-tag font-mono-num">Page: 10</span></div></div>');
+        parts.push('<div class="table-wrap"><table><thead><tr><th>ঘনবস্তু</th><th>ভূমি / বৈশিষ্ট্য</th><th>বক্র / পার্শ্বতল</th><th>সমগ্রতলের ক্ষেত্রফল</th><th>আয়তন (' + renderLatex('V', false) + ')</th><th>বিশেষ সূত্র</th></tr></thead><tbody>');
+        DATA.formulaRows.forEach(function (r) {
+          parts.push('<tr><td class="td-solid">' + renderMathText(r.solid) + '</td><td>' + renderMathText(r.baseOrShape) + '</td><td>' + renderMathText(r.lateralArea) + '</td><td style="font-weight:600;">' + renderMathText(r.totalArea) + '</td><td style="font-weight:600;">' + renderMathText(r.volume) + '</td><td>' + renderMathText(r.extra) + '</td></tr>');
+        });
+        parts.push('</tbody></table></div>');
+        parts.push('<div class="callout-intuition"><strong class="c-lbl">দ্রুত শনাক্তকরণ সূত্র : </strong>যেকোনো সুষম খাড়া বস্তু (সিলিন্ডার ও প্রিজম)-র আয়তন ' + renderMathText('$= A_{\\text{base}} \\times h$') + ', আর শীর্ষবিন্দুতে মিলিত সূক্ষ্মাগ্ৰ বস্তু (কোণক ও পিরামিড)-র আয়তন ' + renderMathText('$= \\frac{1}{3} A_{\\text{base}} \\times h$') + '।</div>');
+        parts.push('</section>');
+
+        parts.push('<section id="problems" class="sec-block print-page-break">');
+        parts.push('<div class="sec-head"><div><h2 class="sec-title">গাণিতিক সমস্যা ও সেলফ-টেস্ট (০১–২৬)</h2><p class="sec-sub">আগে খাতায় সমাধান করে নিচে উত্তর লিখে যাচাই করো, প্রয়োজনে এনিমেশন বা পূর্ণ সমাধান দেখো</p></div><span class="page-tag font-mono-num">Page: 11–15</span></div>');
+
+        DATA.problems.forEach(function (prob) {
+          var isChecked = !!state.cqChecked[prob.number];
+          var showSol = state.fullStudyMode || !!state.cqRevealed[prob.number];
+          parts.push('<article class="cq-card" data-cq="' + esc(prob.number) + '">');
+          parts.push('<div class="cq-header"><div style="display:flex;align-items:center;gap:8px;"><span class="cq-badge">গাণিতিক সমস্যা ' + esc(prob.number) + '</span><span class="cq-topic">' + esc(prob.topicTag) + '</span></div>');
+          parts.push('<div style="display:flex;align-items:center;gap:8px;">');
+          if (prob.animKey) {
+            parts.push('<button type="button" class="btn btn-anim no-print" data-anim="' + esc(prob.animKey) + '" data-title="গাণিতিক সমস্যা ' + esc(prob.number) + ' — ' + esc(prob.topicTag) + '">▶ এনিমেশন</button>');
+          }
+          parts.push('<span class="cq-ref">' + esc(prob.sourceRef) + '</span></div></div>');
+
+          parts.push('<p class="cq-statement">' + renderMathText(prob.statement) + '</p>');
+
+          if (prob.cqInputs && prob.cqInputs.length) {
+            parts.push('<div class="cq-test-box no-print"><div class="cq-test-title">খাতায় সমাধান করে চূড়ান্ত উত্তর ইনপুট দাও ও যাচাই করো:</div><div class="cq-fields">');
+            prob.cqInputs.forEach(function (field, fIdx) {
+              var key = prob.number + '-' + fIdx;
+              var val = state.cqInputs[key] || '';
+              var num = normalizeBanglaNum(val);
+              var tol = field.tolerance != null ? field.tolerance : 0.2;
+              var valid = !Number.isNaN(num) && Math.abs(num - field.expected) <= tol;
+              var cls = isChecked ? (valid ? 'cq-input ok' : 'cq-input bad') : 'cq-input';
+              parts.push('<div class="cq-field"><label>' + esc(field.label) + ' (' + esc(field.unit) + ')</label>');
+              parts.push('<input type="text" inputmode="decimal" class="' + cls + '" data-cq-key="' + esc(key) + '" data-cq-num="' + esc(prob.number) + '" value="' + esc(val) + '" placeholder="উত্তর লিখো..." />');
+              if (isChecked) {
+                parts.push('<div class="cq-feedback ' + (valid ? 'ok' : 'bad') + '">' + (valid ? '✓ সঠিক উত্তর' : '✗ সঠিক: ' + esc(field.expected) + ' ' + esc(field.unit)) + '</div>');
+              } else {
+                parts.push('<div class="cq-feedback" style="display:none;"></div>');
+              }
+              parts.push('</div>');
+            });
+            parts.push('</div><div class="cq-test-actions">');
+            parts.push('<button type="button" class="btn btn-emerald" data-verify-cq="' + esc(prob.number) + '">উত্তর যাচাই করো</button>');
+            parts.push('<button type="button" class="btn" data-toggle-cq-sol="' + esc(prob.number) + '">' + (showSol ? 'সমাধান লুকাও' : 'পূর্ণ সমাধান দেখো') + '</button>');
+            parts.push('</div></div>');
+          }
+
+          parts.push('<div class="cq-solution' + (showSol ? '' : ' hidden') + '" id="cq-sol-' + esc(prob.number) + '">');
+          var hasDiag = prob.diagramKey && DATA.svgs[prob.diagramKey];
+          parts.push('<div class="cq-sol-grid' + (hasDiag ? ' has-diagram' : '') + '"><div>');
+          parts.push('<div class="cq-given"><strong>প্রদত্ত : </strong>' + renderMathText(prob.given) + '</div>');
+          prob.solutionBlocks.forEach(function (blk) {
+            if (blk.heading) parts.push('<div class="cq-step-h">' + renderMathText(blk.heading) + '</div>');
+            blk.lines.forEach(function (ln) {
+              parts.push('<div class="cq-step-l">' + renderMathText(ln) + '</div>');
+            });
+          });
+          parts.push('<div class="ans-box">' + renderMathText('∴ ' + prob.finalAnswer) + '</div></div>');
+          if (hasDiag) {
+            parts.push('<div class="cq-mini-box">' + DATA.svgs[prob.diagramKey] + '</div>');
+          }
+          parts.push('</div>');
+          if (prob.alternativeOrCheck) {
+            parts.push('<div class="callout-caution" style="margin-top:10px;"><strong class="c-lbl">বিকল্প ও যাচাই : </strong>' + renderMathText(prob.alternativeOrCheck) + '</div>');
+          }
+          if (prob.intuitionNote) {
+            parts.push('<div class="callout-intuition" style="margin-top:8px;"><strong class="c-lbl">উপলব্ধি : </strong>' + renderMathText(prob.intuitionNote) + '</div>');
+          }
+          parts.push('</div></article>');
+        });
+        parts.push('</section>');
+
+        parts.push('<section id="mcq" class="sec-block print-page-break">');
+        DATA.mcqGroups.forEach(function (grp, gIdx) {
+          parts.push('<div style="' + (gIdx > 0 ? 'margin-top:24px;padding-top:18px;border-top:1px solid var(--border);' : '') + '">');
+          parts.push('<div class="sec-head"><div><h2 class="sec-title" style="font-size:18px;">' + esc(grp.title) + '</h2></div><span class="page-tag font-mono-num">' + esc(grp.pageTag) + '</span></div>');
+          parts.push('<div class="mcq-grid">');
+          grp.items.forEach(function (mcq) {
+            var chosen = state.mcqSelected[mcq.number];
+            var hasChosen = chosen !== undefined;
+            var revealMcq = state.fullStudyMode || hasChosen;
+            parts.push('<div class="mcq-card" data-mcq="' + mcq.number + '">');
+            parts.push('<div class="mcq-top"><span class="mcq-num font-mono-num">' + mcq.number + '</span><div class="mcq-q">' + renderMathText(mcq.question) + (mcq.board ? ' <span class="mcq-board">[' + esc(mcq.board) + ']</span>' : '') + '</div></div>');
+            if (mcq.subStatements && mcq.subStatements.length) {
+              parts.push('<div class="mcq-sub">');
+              mcq.subStatements.forEach(function (s) { parts.push('<div>' + renderMathText(s) + '</div>'); });
+              parts.push('</div>');
+            }
+            parts.push('<div class="mcq-opts">');
+            mcq.options.forEach(function (opt, oIdx) {
+              var cls = 'mcq-opt-btn';
+              if (revealMcq) {
+                if (oIdx === mcq.correctIndex) cls += ' correct';
+                else if (hasChosen && chosen === oIdx) cls += ' wrong';
+              }
+              parts.push('<button type="button" class="' + cls + '" data-mcq-num="' + mcq.number + '" data-opt-idx="' + oIdx + '"><span class="opt-lbl">' + esc(opt.label) + '</span><span>' + renderMathText(opt.text) + '</span></button>');
+            });
+            parts.push('</div>');
+            parts.push('<div class="mcq-expl' + (revealMcq ? '' : ' hidden') + '"><strong>ব্যাখ্যা : </strong>' + renderMathText(mcq.explanation) + '</div>');
+            parts.push('</div>');
+          });
+          parts.push('</div></div>');
+        });
+        parts.push('</section>');
+
+        parts.push('<section id="checklist" class="sec-block">');
+        parts.push('<div class="sec-head"><div><h2 class="sec-title" style="font-size:18px;">অধ্যায় সমাপনী — পরীক্ষার পূর্বমুহূর্তে চূড়ান্ত রিভিশন চেকলিস্ট</h2></div></div>');
+        parts.push('<div class="check-grid">');
+        DATA.checklist.forEach(function (col) {
+          parts.push('<div class="check-col"><div class="check-col-title">' + esc(col.title) + '</div><ul class="check-list">');
+          col.items.forEach(function (it) {
+            parts.push('<li><span class="check-mark">✓</span><span><strong>' + esc(it.label) + ' </strong>' + renderMathText(it.detail) + '</span></li>');
+          });
+          parts.push('</ul></div>');
+        });
+        parts.push('</div></section>');
+
+        document.getElementById('app-sheet').innerHTML = parts.join('');
+        updateScoreboard();
+      }
+
+      buildDocumentHtml();
+
+      var sheetEl = document.getElementById('app-sheet');
+
+      sheetEl.addEventListener('input', function (e) {
+        var inp = e.target.closest('input[data-cq-key]');
+        if (!inp) return;
+        var key = inp.getAttribute('data-cq-key');
+        var num = inp.getAttribute('data-cq-num');
+        state.cqInputs[key] = inp.value;
+        state.cqChecked[num] = false;
+        saveState();
+        updateScoreboard();
+      });
+
+      sheetEl.addEventListener('click', function (e) {
+        var animBtn = e.target.closest('button[data-anim]');
+        if (animBtn) {
+          openAnimator(animBtn.getAttribute('data-anim'), animBtn.getAttribute('data-title'));
+          return;
+        }
+
+        var verifyBtn = e.target.closest('button[data-verify-cq]');
+        if (verifyBtn) {
+          var num = verifyBtn.getAttribute('data-verify-cq');
+          state.cqChecked[num] = true;
+          saveState();
+          var prob = DATA.problems.find(function (p) { return p.number === num; });
+          var card = verifyBtn.closest('.cq-card');
+          if (prob && card) {
+            var fields = card.querySelectorAll('.cq-field');
+            prob.cqInputs.forEach(function (field, fIdx) {
+              var fEl = fields[fIdx];
+              var inp = fEl.querySelector('input');
+              var fb = fEl.querySelector('.cq-feedback');
+              var numVal = normalizeBanglaNum(inp.value);
+              var tol = field.tolerance != null ? field.tolerance : 0.2;
+              var valid = !Number.isNaN(numVal) && Math.abs(numVal - field.expected) <= tol;
+              inp.className = valid ? 'cq-input ok' : 'cq-input bad';
+              fb.style.display = 'block';
+              fb.className = 'cq-feedback ' + (valid ? 'ok' : 'bad');
+              fb.textContent = valid ? '✓ সঠিক উত্তর' : ('✗ সঠিক: ' + field.expected + ' ' + field.unit);
+            });
+          }
+          updateScoreboard();
+          return;
+        }
+
+        var toggleSolBtn = e.target.closest('button[data-toggle-cq-sol]');
+        if (toggleSolBtn) {
+          var num = toggleSolBtn.getAttribute('data-toggle-cq-sol');
+          state.cqRevealed[num] = !state.cqRevealed[num];
+          saveState();
+          var solDiv = document.getElementById('cq-sol-' + num);
+          var isNowShown = state.fullStudyMode || !!state.cqRevealed[num];
+          if (solDiv) solDiv.classList.toggle('hidden', !isNowShown);
+          toggleSolBtn.textContent = isNowShown ? 'সমাধান লুকাও' : 'পূর্ণ সমাধান দেখো';
+          return;
+        }
+
+        var mcqBtn = e.target.closest('button[data-mcq-num]');
+        if (mcqBtn) {
+          var qNum = Number(mcqBtn.getAttribute('data-mcq-num'));
+          var oIdx = Number(mcqBtn.getAttribute('data-opt-idx'));
+          state.mcqSelected[qNum] = oIdx;
+          saveState();
+          var card = mcqBtn.closest('.mcq-card');
+          var mcqObj = null;
+          DATA.mcqGroups.forEach(function (g) {
+            g.items.forEach(function (m) { if (m.number === qNum) mcqObj = m; });
+          });
+          if (card && mcqObj) {
+            var optBtns = card.querySelectorAll('.mcq-opt-btn');
+            optBtns.forEach(function (b, idx) {
+              b.classList.remove('correct', 'wrong');
+              if (idx === mcqObj.correctIndex) b.classList.add('correct');
+              else if (idx === oIdx) b.classList.add('wrong');
+            });
+            var expl = card.querySelector('.mcq-expl');
+            if (expl) expl.classList.remove('hidden');
+          }
+          updateScoreboard();
+        }
+      });
+
+      document.getElementById('btn-toggle-solutions').addEventListener('click', function () {
+        state.fullStudyMode = !state.fullStudyMode;
+        this.textContent = state.fullStudyMode ? 'সেলফ-টেস্ট মোডে ফেরো' : 'পূর্ণ সমাধান দেখাও (PDF মোড)';
+        this.classList.toggle('btn-emerald', state.fullStudyMode);
+        buildDocumentHtml();
+      });
+
+      document.getElementById('btn-reset-test').addEventListener('click', function () {
+        state.cqInputs = {};
+        state.cqChecked = {};
+        state.cqRevealed = {};
+        state.mcqSelected = {};
+        saveState();
+        buildDocumentHtml();
+      });
+
+      var modal = document.getElementById('anim-modal');
+      var canvas = document.getElementById('anim-canvas');
+      var ctx = canvas.getContext('2d');
+      var nativeFillText = ctx.fillText.bind(ctx);
+      ctx.fillText = function (text, tx, ty) {
+        var curTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        if (curTheme.indexOf('dark') === 0) {
+          var fsCol = String(ctx.fillStyle).toLowerCase();
+          if (fsCol === '#0f172a' || fsCol === '#334155') ctx.fillStyle = '#ECFDF5';
+          else if (fsCol === '#991b1b') ctx.fillStyle = '#FDA4AF';
+          else if (fsCol === '#0f766e') ctx.fillStyle = '#5EEAD4';
+          else if (fsCol === '#1d4ed8') ctx.fillStyle = '#60A5FA';
+          else if (fsCol === '#dc2626') ctx.fillStyle = '#FB7185';
+        }
+        return nativeFillText(text, tx, ty);
+      };
+      var playBtn = document.getElementById('anim-play-btn');
+      var resetBtn = document.getElementById('anim-reset-btn');
+      var slider = document.getElementById('anim-slider');
+      var scaleGroup = document.getElementById('cube-scale-controls');
+
+      var animState = {
+        key: 'cuboid',
+        playing: true,
+        progress: 0,
+        paramVal: 0.5,
+        raf: 0,
+        lastTime: 0
+      };
+
+      function openAnimator(key, title) {
+        animState.key = key || 'cuboid';
+        animState.progress = 0;
+        animState.playing = true;
+        animState.lastTime = performance.now();
+        document.getElementById('anim-modal-title').textContent = title || 'জ্যামিতিক এনিমেশন';
+        document.getElementById('anim-modal-desc').textContent = ANIM_LABELS[animState.key] || '';
+        scaleGroup.style.display = animState.key === 'cube-scale' ? 'flex' : 'none';
+        playBtn.textContent = 'বিরতি';
+        modal.classList.add('open');
+        startLoop();
+      }
+
+      function closeAnimator() {
+        modal.classList.remove('open');
+        if (animState.raf) cancelAnimationFrame(animState.raf);
+      }
+
+      document.getElementById('anim-close').addEventListener('click', closeAnimator);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeAnimator(); });
+      window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeAnimator(); });
+
+      playBtn.addEventListener('click', function () {
+        animState.playing = !animState.playing;
+        playBtn.textContent = animState.playing ? 'বিরতি' : 'চালান';
+        if (animState.playing) {
+          animState.lastTime = performance.now();
+          startLoop();
+        }
+      });
+
+      resetBtn.addEventListener('click', function () {
+        animState.progress = 0;
+        slider.value = '0';
+        drawAnimFrame();
+      });
+
+      slider.addEventListener('input', function () {
+        animState.playing = false;
+        playBtn.textContent = 'চালান';
+        animState.progress = Number(this.value);
+        drawAnimFrame();
+      });
+
+      scaleGroup.addEventListener('click', function (e) {
+        var btn = e.target.closest('.scale-k-btn');
+        if (!btn) return;
+        animState.paramVal = Number(btn.getAttribute('data-k'));
+        scaleGroup.querySelectorAll('.scale-k-btn').forEach(function (b) { b.classList.remove('btn-primary'); });
+        btn.classList.add('btn-primary');
+        drawAnimFrame();
+      });
+
+      function startLoop() {
+        if (animState.raf) cancelAnimationFrame(animState.raf);
+        function tick(now) {
+          if (!animState.playing || !modal.classList.contains('open')) return;
+          var dt = (now - animState.lastTime) / 1000;
+          animState.lastTime = now;
+          animState.progress = (animState.progress + dt * 0.22) % 1;
+          slider.value = String(animState.progress.toFixed(2));
+          drawAnimFrame();
+          animState.raf = requestAnimationFrame(tick);
+        }
+        drawAnimFrame();
+        animState.raf = requestAnimationFrame(tick);
+      }
+
+      var THEME_KEY = 'hm_ch13_theme_v1';
+      function applyTheme(t) {
+        if (t === 'light') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', t);
+        document.querySelectorAll('.theme-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-theme-set') === t);
+        });
+        try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+        if (modal && modal.classList.contains('open')) drawAnimFrame();
+      }
+      document.querySelectorAll('.theme-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyTheme(this.getAttribute('data-theme-set'));
+        });
+      });
+      try {
+        var savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme) applyTheme(savedTheme);
+      } catch (e) {}
+
+      function drawAnimFrame() {
+        var W = canvas.width;
+        var H = canvas.height;
+        var activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        var isDark = activeTheme.indexOf('dark') === 0;
+        var bgCol = activeTheme === 'dark-green' ? '#071712' : activeTheme === 'dark-ocean' ? '#0b1324' : activeTheme === 'dark-amber' ? '#17120c' : '#F8FAFC';
+        var gridCol = activeTheme === 'dark-green' ? '#14382b' : activeTheme === 'dark-ocean' ? '#1e2c48' : activeTheme === 'dark-amber' ? '#332818' : '#E2E8F0';
+        var txtMain = isDark ? '#ECFDF5' : '#0F172A';
+        var txtSub = isDark ? '#CBD5E1' : '#334155';
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = gridCol;
+        ctx.lineWidth = 1;
+        for (var x = 0; x < W; x += 32) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (var y = 0; y < H; y += 32) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        var t = animState.progress;
+        var osc = 0.5 - 0.5 * Math.cos(t * Math.PI * 2);
+        var key = animState.key;
+
+        ctx.font = '600 13px "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif';
+        ctx.textBaseline = 'middle';
+
+        if (key === 'dimensions') {
+          var stage = Math.min(3, Math.floor(t * 4));
+          var local = (t * 4) % 1;
+          var cx = W / 2 - 40, cy = H / 2 + 10;
+          var len = stage === 0 ? 0 : stage === 1 ? 150 * local : 150;
+          var ht = stage <= 1 ? 0 : stage === 2 ? 95 * local : 95;
+          var depth = stage <= 2 ? 0 : 48 * local;
+
+          ctx.strokeStyle = '#1D4ED8';
+          ctx.lineWidth = 2.5;
+          if (stage === 0) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, 5 + 3 * Math.sin(local * Math.PI * 4), 0, Math.PI * 2);
+            ctx.fillStyle = '#1D4ED8'; ctx.fill();
+          } else if (stage === 1) {
+            ctx.beginPath(); ctx.moveTo(cx - 75, cy); ctx.lineTo(cx - 75 + len, cy); ctx.stroke();
+            ctx.fillStyle = '#1D4ED8';
+            ctx.beginPath(); ctx.arc(cx - 75, cy, 4, 0, Math.PI * 2); ctx.arc(cx - 75 + len, cy, 4, 0, Math.PI * 2); ctx.fill();
+          } else {
+            var x0 = cx - 75, y0 = cy - ht / 2;
+            if (depth > 1) {
+              var dx = depth, dy = -depth * 0.65;
+              ctx.fillStyle = 'rgba(147, 197, 253, 0.35)';
+              ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + dx, y0 + dy); ctx.lineTo(x0 + len + dx, y0 + dy); ctx.lineTo(x0 + len, y0); ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = 'rgba(96, 165, 250, 0.45)';
+              ctx.beginPath(); ctx.moveTo(x0 + len, y0); ctx.lineTo(x0 + len + dx, y0 + dy); ctx.lineTo(x0 + len + dx, y0 + ht + dy); ctx.lineTo(x0 + len, y0 + ht); ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+            ctx.fillStyle = 'rgba(219, 234, 254, 0.65)';
+            ctx.fillRect(x0, y0, len, ht); ctx.strokeRect(x0, y0, len, ht);
+          }
+          var badges = ['0D: বিন্দু (শুধু অবস্থান)', '1D: রেখা (দৈর্ঘ্য a)', '2D: সমতল (ক্ষেত্রফল = a × b)', '3D: ঘনবস্তু (আয়তন = a × b × c)'];
+          ctx.fillStyle = '#0F172A'; ctx.fillText(badges[stage], 24, 28);
+        } else if (key === 'cuboid' || key === 'wooden-box') {
+          var unfold = osc;
+          var bx = 56, by = 115, w = 125, h = 82, dx = 42, dy = -28;
+          ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1.6;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(bx + dx, by + dy); ctx.lineTo(bx + dx, by + h + dy);
+          ctx.moveTo(bx, by + h); ctx.lineTo(bx + dx, by + h + dy); ctx.lineTo(bx + w + dx, by + h + dy);
+          ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(239, 246, 255, 0.72)'; ctx.fillRect(bx, by, w, h); ctx.strokeRect(bx, by, w, h);
+          ctx.fillStyle = 'rgba(219, 234, 254, 0.75)';
+          ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + dx, by + dy); ctx.lineTo(bx + w + dx, by + dy); ctx.lineTo(bx + w, by); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = 'rgba(191, 219, 254, 0.8)';
+          ctx.beginPath(); ctx.moveTo(bx + w, by); ctx.lineTo(bx + w + dx, by + dy); ctx.lineTo(bx + w + dx, by + h + dy); ctx.lineTo(bx + w, by + h); ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (key === 'wooden-box') {
+            var inset = 12 * osc + 4;
+            ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2;
+            ctx.strokeRect(bx + inset, by + inset, w - 2 * inset, h - 2 * inset);
+            ctx.fillStyle = '#991B1B'; ctx.fillText('ভিতরে প্রতিটি মাপ = বাইরের মাপ − 2t', 24, 28);
+          } else {
+            var p1 = Math.min(1, t * 2), p2 = Math.max(0, (t - 0.5) * 2);
+            ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.moveTo(bx, by + h); ctx.lineTo(bx + (w + dx) * p1, by + h + dy * p1); ctx.stroke();
+            if (p2 > 0) {
+              ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.moveTo(bx, by + h); ctx.lineTo(bx + (w + dx) * p2, by + h + (-h + dy) * p2); ctx.stroke();
+            }
+            ctx.fillStyle = '#0F766E'; ctx.fillText('১) ভূমির কর্ণ = √(a² + b²)', 24, 26);
+            ctx.fillStyle = '#DC2626'; ctx.fillText('২) ঘনবস্তুর কর্ণ = √(a² + b² + c²)', 24, 48);
+          }
+          var nx = 345, ny = 125, nw = 64, nh = 34, nd = 30, fold = 1 - unfold, gap = 4 * unfold;
+          ctx.fillStyle = '#FCE7F3'; ctx.strokeStyle = '#9D174D'; ctx.lineWidth = 1.5;
+          ctx.fillRect(nx, ny, nw, nh); ctx.strokeRect(nx, ny, nw, nh);
+          ctx.fillStyle = '#DBEAFE'; ctx.strokeStyle = '#1E40AF';
+          ctx.fillRect(nx, ny - (nh + gap) * unfold, nw, nh * (0.25 + 0.75 * unfold));
+          ctx.strokeRect(nx, ny - (nh + gap) * unfold, nw, nh * (0.25 + 0.75 * unfold));
+          ctx.fillRect(nx, ny + nh + gap * unfold, nw, nh * (0.25 + 0.75 * unfold));
+          ctx.strokeRect(nx, ny + nh + gap * unfold, nw, nh * (0.25 + 0.75 * unfold));
+          ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#B45309';
+          ctx.fillRect(nx - (nd + gap) * unfold, ny, nd * (0.25 + 0.75 * unfold), nh);
+          ctx.strokeRect(nx - (nd + gap) * unfold, ny, nd * (0.25 + 0.75 * unfold), nh);
+          ctx.fillRect(nx + nw + gap * unfold, ny, nd * (0.25 + 0.75 * unfold), nh);
+          ctx.strokeRect(nx + nw + gap * unfold, ny, nd * (0.25 + 0.75 * unfold), nh);
+          ctx.fillStyle = '#334155';
+          ctx.fillText(fold > 0.5 ? '৬টি তল ভাঁজ হচ্ছে...' : '৬টি আয়তাকার তল = 2(ab+bc+ca)', nx - 45, 28);
+        } else if (key === 'cube-scale') {
+          var k = animState.paramVal < 0.34 ? 1 : animState.paramVal < 0.67 ? 2 : 3;
+          var sep = osc * 10, sz = 28;
+          var startX = W / 2 - (k * sz) / 2 - 20, startY = H / 2 + 25;
+          for (var ix = 0; ix < k; ix++) {
+            for (var iy = 0; iy < k; iy++) {
+              for (var iz = 0; iz < k; iz++) {
+                var px = startX + ix * (sz + sep) + iz * (sz * 0.45 + sep * 0.4);
+                var py = startY - iy * (sz + sep) - iz * (sz * 0.3 + sep * 0.3);
+                ctx.fillStyle = '#EFF6FF'; ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 1.4;
+                ctx.fillRect(px, py, sz, sz); ctx.strokeRect(px, py, sz, sz);
+                ctx.fillStyle = '#DBEAFE';
+                ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + sz * 0.45, py - sz * 0.3); ctx.lineTo(px + sz + sz * 0.45, py - sz * 0.3); ctx.lineTo(px + sz, py); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#BFDBFE';
+                ctx.beginPath(); ctx.moveTo(px + sz, py); ctx.lineTo(px + sz + sz * 0.45, py - sz * 0.3); ctx.lineTo(px + sz + sz * 0.45, py + sz - sz * 0.3); ctx.lineTo(px + sz, py + sz); ctx.closePath(); ctx.fill(); ctx.stroke();
+              }
+            }
+          }
+          ctx.fillStyle = '#0F172A';
+          ctx.fillText('ধার ' + k + ' গুণ → ক্ষেত্রফল ' + (k * k) + ' গুণ (বৃদ্ধি ' + (k * k - 1) + ' গুণ) | ছোট ঘনক = ' + (k * k * k) + 'টি', 24, 28);
+        } else if (key === 'sphere-section') {
+          var cx = 190, cy = H / 2 + 12, R = 78, hFrac = osc * 0.85, hPx = R * hFrac;
+          var rPrime = Math.sqrt(Math.max(0, R * R - hPx * hPx));
+          ctx.fillStyle = '#EFF6FF'; ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.ellipse(cx, cy, R, 16, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(20, 184, 166, 0.32)'; ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(cx, cy - hPx, rPrime, Math.max(5, rPrime * 0.22), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - hPx); ctx.lineTo(cx + rPrime, cy - hPx); ctx.closePath(); ctx.stroke();
+          ctx.fillStyle = '#0F172A'; ctx.fillText('h / r = ' + hFrac.toFixed(2) + ' → তলচ্ছেদের ব্যাসার্ধ r′ = √(r² − h²)', 24, 28);
+          ctx.fillStyle = '#0F766E'; ctx.fillText('রঙিন তলচ্ছেদ ক্ষেত্রফল = π(r² − h²)', 315, cy);
+        } else if (key === 'cylinder-unroll') {
+          var cx = 135, topY = 66, h = 115, r = 46, unroll = osc;
+          ctx.fillStyle = '#EFF6FF'; ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 1.8;
+          ctx.fillRect(cx - r, topY, r * 2, h); ctx.strokeRect(cx - r, topY, r * 2, h);
+          ctx.fillStyle = '#DBEAFE';
+          ctx.beginPath(); ctx.ellipse(cx, topY, r, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, topY + h, r, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          var sheetX = 270, sheetW = 30 + 190 * unroll;
+          ctx.fillStyle = '#FCE7F3'; ctx.strokeStyle = '#9D174D'; ctx.lineWidth = 2;
+          ctx.fillRect(sheetX, topY, sheetW, h); ctx.strokeRect(sheetX, topY, sheetW, h);
+          ctx.fillStyle = '#831843';
+          if (unroll > 0.45) {
+            ctx.fillText('দৈর্ঘ্য = 2πr', sheetX + sheetW / 2 - 36, topY + h + 22);
+            ctx.fillText('বক্রতল = 2πrh', sheetX + sheetW / 2 - 42, topY + h / 2);
+          }
+          ctx.fillStyle = '#0F172A'; ctx.fillText('বক্রতল কেটে মেলে ধরলে দৈর্ঘ্য 2πr ও প্রস্থ h-এর আয়তক্ষেত্র হয়', 24, 28);
+        } else if (key === 'cone-ratio') {
+          var fill = osc, baseY = 195, h = 105, r = 36;
+          var c1 = 105;
+          ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#B45309'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(c1, baseY - h); ctx.lineTo(c1 - r, baseY); ctx.lineTo(c1 + r, baseY); ctx.closePath(); ctx.fill(); ctx.stroke();
+          var ch = h * fill * 0.7;
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath(); ctx.moveTo(c1 - r * (1 - ch / h), baseY - ch); ctx.lineTo(c1 - r, baseY); ctx.lineTo(c1 + r, baseY); ctx.lineTo(c1 + r * (1 - ch / h), baseY - ch); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#0F172A'; ctx.fillText('কোণক: ⅓πr³ (1 ভাগ)', c1 - 52, baseY + 24);
+          var c2 = 275;
+          ctx.fillStyle = '#CCFBF1'; ctx.strokeStyle = '#0F766E';
+          ctx.beginPath(); ctx.arc(c2, baseY, r * 1.15, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0F172A'; ctx.fillText('অর্ধগোলক: ⅔πr³ (2 ভাগ)', c2 - 62, baseY + 24);
+          var c3 = 450;
+          ctx.fillStyle = '#EFF6FF'; ctx.strokeStyle = '#1D4ED8';
+          ctx.fillRect(c3 - r, baseY - h, r * 2, h); ctx.strokeRect(c3 - r, baseY - h, r * 2, h);
+          var conePart = (h / 3) * fill, hemiPart = ((2 * h) / 3) * fill;
+          ctx.fillStyle = '#FBBF24'; ctx.fillRect(c3 - r + 1, baseY - conePart, r * 2 - 2, conePart);
+          ctx.fillStyle = '#14B8A6'; ctx.fillRect(c3 - r + 1, baseY - conePart - hemiPart, r * 2 - 2, hemiPart);
+          ctx.fillStyle = '#0F172A'; ctx.fillText('সিলিন্ডার: πr³ (3 ভাগ)', c3 - 54, baseY + 24);
+          ctx.fillText('সমান ভূমি (r) ও উচ্চতা (h = r): ১টি কোণক + ১টি অর্ধগোলক = ১টি সিলিন্ডার', 24, 28);
+        } else if (key === 'prism-extrude' || key === 'pentagonal-prism') {
+          var cx = 195, cy = 165, lift = 85 * osc + 15;
+          function drawPoly(oy) {
+            ctx.beginPath(); ctx.moveTo(cx - 55, oy); ctx.lineTo(cx + 15, oy + 20); ctx.lineTo(cx + 65, oy - 8); ctx.lineTo(cx + 20, oy - 30); ctx.lineTo(cx - 40, oy - 22); ctx.closePath(); ctx.fill(); ctx.stroke();
+          }
+          ctx.fillStyle = 'rgba(219, 234, 254, 0.7)'; ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 2; drawPoly(cy);
+          ctx.fillStyle = 'rgba(147, 197, 253, 0.65)'; drawPoly(cy - lift);
+          [[cx - 55, 0], [cx + 15, 20], [cx + 65, -8], [cx + 20, -30], [cx - 40, -22]].forEach(function (pt) {
+            ctx.beginPath(); ctx.moveTo(pt[0], cy + pt[1]); ctx.lineTo(pt[0], cy - lift + pt[1]); ctx.stroke();
+          });
+          ctx.fillStyle = '#0F172A';
+          ctx.fillText(key === 'pentagonal-prism' ? 'পঞ্চভুজ ভূমি (100 + 24 = 124 cm²) × উচ্চতা h = আয়তন' : 'ভূমির ক্ষেত্রফল × উচ্চতা h = প্রিজমের আয়তন', 24, 28);
+        } else if (key === 'pyramid-slant') {
+          var cx = 240, cy = 190, tilt = Math.sin(t * Math.PI * 2) * 18;
+          ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#B45309'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(cx - 85 + tilt, cy); ctx.lineTo(cx + 65 + tilt, cy); ctx.lineTo(cx + 100 - tilt * 0.5, cy - 36); ctx.lineTo(cx - 50 - tilt * 0.5, cy - 36); ctx.closePath(); ctx.fill(); ctx.stroke();
+          var apexX = cx + 8 + tilt * 0.25, apexY = 58, centerX = apexX, centerY = cy - 18, edgeMidX = cx + 82 + tilt * 0.25, edgeMidY = cy - 18;
+          [[cx - 85 + tilt, cy], [cx + 65 + tilt, cy], [cx + 100 - tilt * 0.5, cy - 36], [cx - 50 - tilt * 0.5, cy - 36]].forEach(function (pt) {
+            ctx.beginPath(); ctx.moveTo(apexX, apexY); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+          });
+          ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(apexX, apexY); ctx.lineTo(centerX, centerY); ctx.stroke();
+          ctx.strokeStyle = '#0F766E'; ctx.beginPath(); ctx.moveTo(centerX, centerY); ctx.lineTo(edgeMidX, edgeMidY); ctx.stroke();
+          ctx.strokeStyle = '#DC2626'; ctx.beginPath(); ctx.moveTo(apexX, apexY); ctx.lineTo(edgeMidX, edgeMidY); ctx.stroke();
+          ctx.fillStyle = '#1D4ED8'; ctx.fillText('h (লম্ব উচ্চতা)', apexX - 105, 118);
+          ctx.fillStyle = '#DC2626'; ctx.fillText('l = √(h² + x²) (হেলানো)', apexX + 52, 118);
+          ctx.fillStyle = '#0F766E'; ctx.fillText('x', (centerX + edgeMidX) / 2, edgeMidY + 14);
+          ctx.fillStyle = '#0F172A'; ctx.fillText('l² = h² + x² সমকোণী ত্রিভুজ (লম্ব h কেন্দ্র বরাবর, l দেয়াল বরাবর)', 24, 28);
+        } else if (key === 'compound-assembly' || key === 'compound-house') {
+          var gap = 36 * (1 - osc), cx = 250;
+          if (key === 'compound-house') {
+            ctx.fillStyle = '#EFF6FF'; ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 1.8;
+            ctx.fillRect(cx - 75, 125, 150, 70); ctx.strokeRect(cx - 75, 125, 150, 70);
+            ctx.fillStyle = '#FEF3C7'; ctx.strokeStyle = '#B45309';
+            ctx.beginPath(); ctx.moveTo(cx - 75, 125 - gap); ctx.lineTo(cx, 62 - gap); ctx.lineTo(cx + 75, 125 - gap); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0F172A'; ctx.fillText('দোচালা গুদামঘর: নিচের ঘর (abc) + উপরের প্রিজম চালা', 24, 28);
+          } else {
+            var r = 34, cw = 96;
+            ctx.fillStyle = '#EFF6FF'; ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 1.8;
+            ctx.fillRect(cx - cw / 2, 105, cw, r * 2); ctx.strokeRect(cx - cw / 2, 105, cw, r * 2);
+            ctx.fillStyle = '#DBEAFE';
+            ctx.beginPath(); ctx.arc(cx - cw / 2 - gap, 105 + r, r, Math.PI / 2, (3 * Math.PI) / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(cx + cw / 2 + gap, 105 + r, r, -Math.PI / 2, Math.PI / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0F172A'; ctx.fillText(gap < 6 ? 'যুক্ত হলে সংযোগ বৃত্ত ২টি ভেতরে লুকায় → বাইরের তল = 4πr² + 2πrh' : 'সিলিন্ডার (h) + ২টি অর্ধগোলক যুক্ত হয়ে ক্যাপসুল গঠিত হচ্ছে...', 24, 28);
+          }
+        } else if (key === 'garden-wall') {
+          var p = osc;
+          ctx.strokeStyle = '#B45309'; ctx.lineWidth = 2; ctx.fillStyle = '#ECFDF5';
+          ctx.fillRect(150, 62, 260, 145); ctx.strokeRect(150, 62, 260, 145);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.55)';
+          ctx.fillRect(150, 62, 260 * Math.min(1, p * 2), 18);
+          ctx.fillRect(150, 189, 260 * Math.min(1, p * 2), 18);
+          var pSide = Math.max(0, (p - 0.5) * 2);
+          ctx.fillStyle = 'rgba(217, 119, 6, 0.75)';
+          ctx.fillRect(150, 80, 18, 109 * pSide);
+          ctx.fillRect(392, 80, 18, 109 * pSide);
+          ctx.fillStyle = '#0F172A'; ctx.fillText('দৈর্ঘ্য = L (পূর্ণ), প্রস্থ = B − 2t (কোণা বাদ দিতে)', 24, 28);
+        } else {
+          var cx = W / 2, cy = H / 2 + 12, r = 64 * (0.4 + 0.6 * osc);
+          ctx.fillStyle = '#F8FAFC'; ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 2;
+          ctx.fillRect(cx - 64, cy - 64, 128, 128); ctx.strokeRect(cx - 64, cy - 64, 128, 128);
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.85)'; ctx.strokeStyle = '#B45309';
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0F172A';
+          ctx.fillText(key === 'sphere-in-cylinder' ? 'সিলিন্ডারে গোলক ঠিকভাবে আঁটলে উচ্চতা h = 2r এবং অনধিকৃত অংশ = ⅔πr³' : 'ঘনকে গোলক ঠিকভাবে আঁটলে বাহু a = 2r এবং অনধিকৃত অংশ = a³ − ⁴⁄₃πr³', 24, 28);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
